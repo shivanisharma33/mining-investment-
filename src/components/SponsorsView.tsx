@@ -1284,7 +1284,6 @@ export default function SponsorsView({ year = 2027, sponsors }: SponsorsViewProp
   const { t, lang } = useLanguage();
   const isFr = lang === "FR";
   const [selectedYear, setSelectedYear] = useState<number>(year);
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [fetched2027Sponsors, setFetched2027Sponsors] = useState<SponsorItem[] | null>(null);
 
   useEffect(() => {
@@ -1331,68 +1330,90 @@ export default function SponsorsView({ year = 2027, sponsors }: SponsorsViewProp
     return staticSponsorsFor(selectedYear);
   }, [sponsors, selectedYear, fetched2027Sponsors]);
 
-  const filterOptions = useMemo(() => {
-    const baseOptions = [
-      { id: "all", label: t("sp-all", "All Sponsors") },
-      { id: "gold", label: t("sp-gold", "Gold Sponsors") },
-      { id: "platinum", label: t("sp-platinum", "Platinum Sponsors") },
-      { id: "silver", label: t("sp-silver", "Silver Sponsors") },
-      { id: "copper", label: t("sp-copper", "Copper Sponsors") },
-      { id: "media", label: t("sp-partners", "Partners") },
-      { id: "government", label: selectedYear === 2023 ? t("sp-special-participant", "Special Participants") : selectedYear === 2025 ? t("sp-special", "Special Sponsors") : t("sp-government", "Government / Special") },
-    ];
-
-    const hasPresenting = activeList.some((s) => s.tier === "presenting");
-    const hasGreen = activeList.some((s) => s.tier === "green");
-    const hasSustainable = activeList.some((s) => s.tier === "sustainable");
-    const hasBronze = activeList.some((s) => s.tier === "bronze");
-    const hasBattery = activeList.some((s) => s.tier === "battery_critical");
-
-    // Only offer tiers this edition actually has.
-    const options = baseOptions.filter(
-      (opt) => opt.id === "all" || activeList.some((s) => s.tier === opt.id)
-    );
-
-    if (hasPresenting) {
-      options.splice(1, 0, { id: "presenting", label: t("sp-premier", "Premier Sponsor") });
-    }
-    if (hasGreen) {
-      options.splice(options.findIndex(o => o.id === "gold") + 1, 0, { id: "green", label: t("sp-green", "Green Sponsors") });
-    }
-    if (hasSustainable) {
-      options.splice(options.findIndex(o => o.id === "gold") + 1, 0, { id: "sustainable", label: t("sp-sustainable", "Sustainable") });
-    }
-    if (hasBronze) {
-      const copperIdx = options.findIndex((o) => o.id === "copper");
-      const insertAt = copperIdx >= 0 ? copperIdx + 1 : options.length;
-      options.splice(insertAt, 0, { id: "bronze", label: t("sp-bronze", "Bronze Sponsors") });
-    }
-    if (hasBattery) {
-      const copperIdx = options.findIndex((o) => o.id === "copper" || o.id === "bronze");
-      const insertAt = copperIdx >= 0 ? copperIdx + 1 : options.length;
-      options.splice(insertAt, 0, { id: "battery_critical", label: t("sp-battery", "Battery & Critical Metals") });
-    }
-
-    return options;
-  }, [selectedYear, activeList, t]);
-
   const [searchQuery, setSearchQuery] = useState<string>("");
 
-  const filteredSponsors = useMemo(() => {
-    let list = selectedCategory === "all" ? activeList : activeList.filter((s) => s.tier === selectedCategory);
+  const handleYearChange = (year: number) => {
+    setSelectedYear(year);
+    setSearchQuery("");
+  };
+
+  interface TierSectionDefinition {
+    id: string;
+    titleEn: string;
+    titleFr: string;
+    tierKeys: string[];
+  }
+
+  const TIER_SECTIONS: TierSectionDefinition[] = [
+    {
+      id: "presenting",
+      titleEn: "Premier Sponsors",
+      titleFr: "Commanditaires Premier",
+      tierKeys: ["presenting"],
+    },
+    {
+      id: "gold",
+      titleEn: "Gold Sponsors",
+      titleFr: "Commanditaires Or",
+      tierKeys: ["gold"],
+    },
+    {
+      id: "platinum",
+      titleEn: "Platinum Sponsors",
+      titleFr: "Commanditaires Platine",
+      tierKeys: ["platinum"],
+    },
+    {
+      id: "silver",
+      titleEn: "Silver Sponsors",
+      titleFr: "Commanditaires Argent",
+      tierKeys: ["silver"],
+    },
+    {
+      id: "copper",
+      titleEn: "Copper & Bronze Sponsors",
+      titleFr: "Commanditaires Cuivre & Bronze",
+      tierKeys: ["copper", "bronze"],
+    },
+    {
+      id: "sustainable",
+      titleEn: "ESG & Sustainable Sponsors",
+      titleFr: "Commanditaires ESG & Durables",
+      tierKeys: ["green", "sustainable"],
+    },
+    {
+      id: "battery_critical",
+      titleEn: "Battery & Critical Metals",
+      titleFr: "Métaux pour Batteries & Critiques",
+      tierKeys: ["battery_critical"],
+    },
+    {
+      id: "government",
+      titleEn: selectedYear === 2023 ? "Special Participants & Government" : "Government & Special Participants",
+      titleFr: selectedYear === 2023 ? "Participants Spéciaux & Gouvernement" : "Gouvernement & Participants Spéciaux",
+      tierKeys: ["government", "special", "special_participant"],
+    },
+    {
+      id: "media",
+      titleEn: "Media & Partners",
+      titleFr: "Médias & Partenaires",
+      tierKeys: ["media"],
+    },
+    {
+      id: "other",
+      titleEn: "Additional Partners",
+      titleFr: "Autres Partenaires",
+      tierKeys: [],
+    },
+  ];
+
+  const groupedSections = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (q) {
-      list = list.filter(
-        (s) =>
-          s.name.toLowerCase().includes(q) ||
-          (s.tier && s.tier.toLowerCase().includes(q))
-      );
-    }
-    // Deduplicate cards by name to prevent showing duplicate sponsor logo cards
+
+    // Deduplicate activeList first by name
     const seenNames = new Set<string>();
     const uniqueList: SponsorItem[] = [];
-
-    for (const item of list) {
+    for (const item of activeList) {
       const cleanName = (item.name || "").toLowerCase().trim();
       if (cleanName && !seenNames.has(cleanName)) {
         seenNames.add(cleanName);
@@ -1400,87 +1421,52 @@ export default function SponsorsView({ year = 2027, sponsors }: SponsorsViewProp
       }
     }
 
-    // The grid reads A-Z by name; each card's tier badge still carries the ranking.
-    return uniqueList.sort((a, b) =>
-      a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+    const matchedList = q
+      ? uniqueList.filter(
+          (s) =>
+            s.name.toLowerCase().includes(q) ||
+            (s.tier && s.tier.toLowerCase().includes(q))
+        )
+      : uniqueList;
+
+    const assignedTierKeys = TIER_SECTIONS.filter((s) => s.id !== "other").flatMap(
+      (s) => s.tierKeys
     );
-  }, [activeList, selectedCategory, searchQuery]);
 
-  const handleYearChange = (year: number) => {
-    setSelectedYear(year);
-    setSelectedCategory("all");
-    setSearchQuery("");
-  };
+    return TIER_SECTIONS.map((def) => {
+      let items: SponsorItem[] = [];
+      if (def.id === "other") {
+        items = matchedList.filter(
+          (s) => !assignedTierKeys.includes((s.tier || "").toLowerCase().trim())
+        );
+      } else {
+        items = matchedList.filter((s) =>
+          def.tierKeys.includes((s.tier || "").toLowerCase().trim())
+        );
+      }
 
-  const getTierBadgeStyle = (tier: string) => {
-    switch (tier) {
-      case "presenting":
-        return "bg-rose-500/10 text-[#C6112F] border-[#C6112F]/40";
-      case "platinum":
-        return "bg-amber-500/10 text-amber-800 border-amber-500/30";
-      case "gold":
-        return "bg-yellow-500/10 text-yellow-800 border-yellow-500/30";
-      case "green":
-        return "bg-emerald-500/10 text-emerald-800 border-emerald-500/30";
-      case "sustainable":
-        return "bg-teal-500/10 text-teal-800 border-teal-500/30";
-      case "silver":
-        return "bg-slate-500/10 text-slate-800 border-slate-500/30";
-      case "copper":
-        return "bg-orange-500/10 text-orange-800 border-orange-500/30";
-      case "bronze":
-        return "bg-amber-700/10 text-amber-900 border-amber-700/30";
-      case "battery_critical":
-        return "bg-cyan-500/10 text-cyan-800 border-cyan-500/30";
-      case "government":
-      case "special":
-      case "special_participant":
-        return "bg-indigo-500/10 text-indigo-800 border-indigo-500/30";
-      case "media":
-      default:
-        return "bg-purple-500/10 text-purple-800 border-purple-500/30";
-    }
-  };
+      // Sort items alphabetically within tier section
+      items.sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+      );
 
-  const getTierLabel = (tier: string) => {
-    switch (tier) {
-      case "presenting":
-        return "PREMIER MEDIA & PARTNER";
-      case "platinum":
-        return "PLATINUM MEDIA & PARTNER";
-      case "gold":
-        return "GOLD MEDIA & PARTNER";
-      case "green":
-        return "GREEN MEDIA & PARTNER";
-      case "sustainable":
-        return "ESG MEDIA & PARTNER";
-      case "silver":
-        return "SILVER MEDIA & PARTNER";
-      case "copper":
-        return "COPPER MEDIA & PARTNER";
-      case "bronze":
-        return "BRONZE MEDIA & PARTNER";
-      case "battery_critical":
-        return "BATTERY & CRITICAL METALS";
-      case "government":
-      case "special_participant":
-        return selectedYear === 2023 ? "SPECIAL PARTICIPANT & GOVERNMENT" : "GOVERNMENT & SPECIAL";
-      case "media":
-      default:
-        return "MEDIA & PARTNER";
-    }
-  };
+      return {
+        ...def,
+        items,
+      };
+    }).filter((section) => section.items.length > 0);
+  }, [activeList, searchQuery, selectedYear]);
 
   return (
     <div className="w-full text-left font-sans">
       {/* ════════ REFINED EDITION SELECTOR & SEARCH TOOLBAR ════════ */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 sm:gap-4 mb-5 bg-white dark:bg-[#141824] p-3.5 sm:p-4 rounded-2xl border border-neutral-200/90 dark:border-zinc-800 shadow-2xs">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 sm:gap-4 mb-6 bg-white dark:bg-[#141824] p-3.5 sm:p-4 rounded-2xl border border-neutral-200/90 dark:border-zinc-800 shadow-2xs">
         {/* Left Side: Edition Label & Buttons (Strictly in 1 line) */}
         <div className="flex items-center gap-2.5 flex-nowrap overflow-x-auto no-scrollbar shrink-0 py-0.5">
           <div className="flex items-center gap-2 shrink-0">
             <span className="w-2 h-2 rounded-full bg-[#C6112F] animate-pulse shrink-0" />
             <span className="text-[11px] font-black tracking-wider uppercase text-neutral-500 dark:text-zinc-400 whitespace-nowrap">
-              {t("sp-edition", "Media & Partner Edition:")}
+              {t("sp-edition", "Edition:")}
             </span>
           </div>
 
@@ -1492,7 +1478,7 @@ export default function SponsorsView({ year = 2027, sponsors }: SponsorsViewProp
               : "bg-neutral-100 dark:bg-zinc-800 text-neutral-700 dark:text-zinc-300 hover:bg-neutral-200/80 dark:hover:bg-zinc-700 border border-neutral-200/60 dark:border-zinc-700"
               }`}
           >
-            {year} {t("sp-sponsors", "Media & Partners")}
+            {year} {t("sp-sponsors", "Sponsors & Partners")}
           </button>
 
           {/* Other Editions Dropdown */}
@@ -1521,7 +1507,7 @@ export default function SponsorsView({ year = 2027, sponsors }: SponsorsViewProp
                     value={yearOption}
                     className="bg-white text-neutral-900 dark:bg-zinc-800 dark:text-white font-bold"
                   >
-                    {yearOption} {t("sp-sponsors", "Media & Partners")}
+                    {yearOption} {t("sp-sponsors", "Sponsors & Partners")}
                   </option>
                 ))}
             </select>
@@ -1554,7 +1540,7 @@ export default function SponsorsView({ year = 2027, sponsors }: SponsorsViewProp
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={isFr ? "Rechercher…" : "Search partners…"}
+            placeholder={isFr ? "Rechercher…" : "Search sponsors…"}
             className="w-full bg-neutral-50 dark:bg-zinc-800 border border-neutral-200/90 dark:border-zinc-700 rounded-xl py-2 pl-9 pr-8 text-xs font-semibold text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#C6112F] focus:ring-2 focus:ring-[#C6112F]/15 transition-all shadow-2xs"
           />
           {searchQuery && (
@@ -1569,70 +1555,80 @@ export default function SponsorsView({ year = 2027, sponsors }: SponsorsViewProp
         </div>
       </div>
 
-      {/* ════════ CATEGORY FILTERS (FLEX-WRAP, NO SCROLLBAR ON DESKTOP) ════════ */}
-      <div className="flex flex-wrap items-center gap-2 mb-6">
-        {filterOptions.map((opt) => {
-          const isSelected = selectedCategory === opt.id;
-          return (
-            <button
-              key={opt.id}
-              onClick={() => setSelectedCategory(opt.id)}
-              className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-extrabold tracking-wide uppercase transition-all whitespace-nowrap border cursor-pointer ${isSelected
-                ? "bg-[#C6112F] text-white border-[#C6112F] shadow-xs"
-                : "bg-white dark:bg-zinc-800 text-neutral-700 dark:text-zinc-300 border-neutral-200/90 dark:border-zinc-700 hover:bg-neutral-100 hover:text-neutral-900"
-                }`}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
-
+      {/* ════════ ALL TIERS SEQUENTIALLY ON ONE PAGE ════════ */}
       <div>
-        <div className="flex items-center gap-4 mb-6">
+        <div className="flex items-center gap-4 mb-8">
           <div className="flex-grow h-[1px] bg-neutral-200 dark:bg-zinc-800" />
           <b className="text-[11px] sm:text-xs font-extrabold text-[#C6112F] tracking-[0.25em] uppercase whitespace-nowrap">
-            {t("sp-official-year", "OFFICIAL")} {selectedYear} {t("sp-sponsors-partners", "MEDIA & PARTNERS")}
+            {t("sp-official-year", "OFFICIAL")} {selectedYear} {t("sp-sponsors-partners", "SPONSORS & PARTNERS")}
           </b>
           <div className="flex-grow h-[1px] bg-neutral-200 dark:bg-zinc-800" />
         </div>
 
-        {filteredSponsors.length === 0 ? (
-          <div className="text-center py-16 bg-neutral-50 rounded-2xl border border-neutral-200/60">
-            <p className="text-neutral-500 text-sm font-bold">{t("sp-no-sponsors", "No sponsors found in this category.")}</p>
+        {groupedSections.length === 0 ? (
+          <div className="text-center py-16 bg-neutral-50 dark:bg-zinc-800/40 rounded-2xl border border-neutral-200/60 dark:border-zinc-800 mb-12">
+            <p className="text-neutral-500 dark:text-zinc-400 text-sm font-bold">
+              {t("sp-no-sponsors", "No sponsors found.")}
+            </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
-            {filteredSponsors.map((sponsor, idx) => (
-              <div
-                key={idx}
-                style={{ backgroundColor: "#ffffff" }}
-                className="border border-neutral-200 dark:border-neutral-300 rounded-2xl p-6 flex flex-col items-center justify-between text-center shadow-2xs hover:shadow-xl hover:border-[#C6112F]/40 hover:-translate-y-1.5 transition-all duration-300 group min-h-[240px]"
-              >
-
-                <div
-                  className="w-full h-24 flex items-center justify-center mb-4 p-2 rounded-xl border border-neutral-200 transition-colors"
-                >
-                  <SponsorLogo sponsor={sponsor} is2026={selectedYear === 2026} />
+          <div className="space-y-12 sm:space-y-16 mb-12">
+            {groupedSections.map((section) => (
+              <div key={section.id} id={`tier-${section.id}`} className="scroll-mt-28">
+                {/* Section Header */}
+                <div className="flex items-center gap-3 sm:gap-4 mb-6">
+                  <div className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-[#C6112F] shrink-0" />
+                  <h3 className="text-sm sm:text-base md:text-lg font-black tracking-wider uppercase text-neutral-900 dark:text-white">
+                    {isFr ? section.titleFr : section.titleEn}
+                  </h3>
+                  <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-zinc-800 text-[#C6112F] border border-neutral-200 dark:border-zinc-700 shadow-2xs">
+                    {section.items.length}
+                  </span>
+                  <div className="flex-grow h-[1px] bg-neutral-200 dark:bg-zinc-800" />
                 </div>
 
-                <div className="w-full">
-                  <h4 className="text-xs sm:text-sm font-extrabold !text-black dark:!text-black group-hover:!text-[#C6112F] dark:group-hover:!text-[#C6112F] transition-colors leading-snug mb-2">
-                    {sponsor.name}
-                  </h4>
-                  {sponsor.website && (
-                    <a
-                      href={sponsor.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[11px] font-bold text-[#C6112F] hover:underline inline-flex items-center gap-1"
+                {/* Section Cards Grid */}
+                <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                  {section.items.map((sponsor, idx) => (
+                    <div
+                      key={`${sponsor.name}-${idx}`}
+                      style={{ backgroundColor: "#ffffff" }}
+                      className={`border border-neutral-200 dark:border-neutral-300 rounded-2xl p-6 flex flex-col items-center text-center shadow-2xs hover:shadow-xl hover:border-[#C6112F]/40 hover:-translate-y-1.5 transition-all duration-300 group ${
+                        selectedYear >= 2027
+                          ? "justify-between min-h-[240px]"
+                          : "justify-center min-h-[160px] sm:min-h-[175px]"
+                      }`}
                     >
-                      <span>{t("sp-visit-website", "Visit Website")}</span>
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </a>
-                  )}
+                      <div
+                        className={`w-full h-24 flex items-center justify-center p-2 rounded-xl border border-neutral-200 transition-colors ${
+                          selectedYear >= 2027 ? "mb-4" : "mb-0"
+                        }`}
+                      >
+                        <SponsorLogo sponsor={sponsor} is2026={selectedYear === 2026} />
+                      </div>
+
+                      {selectedYear >= 2027 && (
+                        <div className="w-full">
+                          <h4 className="text-xs sm:text-sm font-extrabold !text-black dark:!text-black group-hover:!text-[#C6112F] dark:group-hover:!text-[#C6112F] transition-colors leading-snug mb-2">
+                            {sponsor.name}
+                          </h4>
+                          {sponsor.website && (
+                            <a
+                              href={sponsor.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[11px] font-bold text-[#C6112F] hover:underline inline-flex items-center gap-1"
+                            >
+                              <span>{t("sp-visit-website", "Visit Website")}</span>
+                              <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                              </svg>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}

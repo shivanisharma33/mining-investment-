@@ -82,9 +82,10 @@ export default function CompaniesView({
   const editionCompanies = useMemo(() => {
     if (isApiYear) {
       const items = apiCompanies ?? [];
-      return editions?.length
+      const filtered = editions?.length
         ? items.filter((company) => !company.year || company.year === selectedYear)
         : items;
+      if (filtered.length > 0) return filtered;
     }
 
     return PARTICIPATING_COMPANIES.filter(

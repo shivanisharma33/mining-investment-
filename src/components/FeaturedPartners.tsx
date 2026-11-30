@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useMemo } from "react";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
 type TierKey = "ALL" | "GOLD" | "PLATINUM" | "SILVER" | "COPPER" | "MEDIA";
-
-const tiers: TierKey[] = ["ALL", "GOLD", "PLATINUM", "SILVER", "COPPER", "MEDIA"];
 
 interface PartnerItem {
   name: string;
@@ -87,21 +86,17 @@ const getLogoClass = (aspect?: "wide" | "square" | "standard", name?: string) =>
 
 export default function FeaturedPartners() {
   const { t } = useLanguage();
-  const [activeTier, setActiveTier] = useState<TierKey>("ALL");
 
   const currentLogos = useMemo(() => {
-    if (activeTier === "ALL") {
-      // Hierarchical order: Gold -> Platinum -> Silver -> Copper -> Media
-      return [
-        ...partnerData.GOLD,
-        ...partnerData.PLATINUM,
-        ...partnerData.SILVER,
-        ...partnerData.COPPER,
-        ...partnerData.MEDIA,
-      ];
-    }
-    return partnerData[activeTier] || [];
-  }, [activeTier]);
+    // All partners for the continuous loop
+    return [
+      ...partnerData.GOLD,
+      ...partnerData.PLATINUM,
+      ...partnerData.SILVER,
+      ...partnerData.COPPER,
+      ...partnerData.MEDIA,
+    ];
+  }, []);
 
   /** Build an infinite seamless sliding loop track in ONE single row */
   const { marqueeTrack, duration } = useMemo(() => {
@@ -138,33 +133,13 @@ export default function FeaturedPartners() {
           <p className="max-w-xl mx-auto text-xs sm:text-sm text-neutral-600 dark:text-slate-400 font-medium leading-relaxed">
             {t(
               "partners-sub",
-              "A spotlight on the partners powering THE Mining Investment Event. Switch tiers to explore each circle of supporters."
+              "A spotlight on the world-class partners powering THE Mining Investment Event."
             )}
           </p>
         </div>
-
-        {/* Tier Selector Tabs Bar (Ordered: ALL, GOLD, PLATINUM, SILVER, COPPER, MEDIA) */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12 relative z-20">
-          {tiers.map((tier) => {
-            const isActive = tier === activeTier;
-            return (
-              <button
-                key={tier}
-                onClick={() => setActiveTier(tier)}
-                className={`px-4 sm:px-6 py-2 rounded-full text-xs font-extrabold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "bg-[#C6112F] text-white shadow-md scale-105"
-                    : "bg-white dark:bg-[#131b2e] text-neutral-700 dark:text-slate-200 hover:bg-neutral-100 dark:hover:bg-[#1e293b] hover:text-neutral-900 dark:hover:text-white border border-neutral-200/80 dark:border-[#233049] shadow-2xs"
-                }`}
-              >
-                {tier === "ALL" ? t("news-filter-all", "ALL") : tier}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
-      {/* ═══════════════ ONE SINGLE SLIDER ROW ═══════════════ */}
+      {/* ═══════════════ ONE SINGLE SLIDER ROW (KEEP SCROLLING BAR WHERE IT IS) ═══════════════ */}
       <div className="w-full">
         <div className="sponsor-marquee-container relative w-full overflow-hidden py-2">
           {/* Edge Vignette Overlays for smooth entry/exit */}
@@ -172,7 +147,6 @@ export default function FeaturedPartners() {
           <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 md:w-36 bg-gradient-to-l from-[#f0f4f8] dark:from-[#090d16] to-transparent z-10" />
 
           <div
-            key={activeTier}
             className="animate-sponsor-roll flex items-center gap-4 sm:gap-5 md:gap-6"
             style={{ "--marquee-duration": `${duration}s` } as React.CSSProperties}
           >
@@ -193,6 +167,25 @@ export default function FeaturedPartners() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* ═══════════════ AFTER THAT: JUST ONE TAB THAT SAYS SPONSORS ═══════════════ */}
+      <div className="flex justify-center mt-8 sm:mt-10 relative z-20">
+        <Link
+          href="/sponsors"
+          className="group px-8 sm:px-10 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-black tracking-[0.2em] uppercase bg-[#C6112F] text-white shadow-lg shadow-[#C6112F]/25 hover:bg-[#a50e27] hover:scale-105 transition-all duration-300 inline-flex items-center gap-2.5 cursor-pointer"
+        >
+          <span>{t("nav-sponsors", "SPONSORS")}</span>
+          <svg
+            className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </Link>
       </div>
     </section>
   );

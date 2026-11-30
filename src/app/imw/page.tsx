@@ -90,19 +90,6 @@ export default function InternationalMiningWeekPage() {
       ),
     },
     {
-      id: "brochure",
-      title: isFr ? "Brochure" : "Brochure",
-      desc: isFr
-        ? "Téléchargez la brochure officielle et partagez-la avec votre réseau."
-        : "Download the official brochure and share with your network.",
-      href: "#",
-      icon: (
-        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 group-hover:text-[#C6112F] transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" />
-        </svg>
-      ),
-    },
-    {
       id: "about-imw",
       title: isFr ? "À propos de la SIM" : "About IMW",
       desc: isFr

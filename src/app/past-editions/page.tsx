@@ -114,8 +114,8 @@ export default function PastEditionsPage() {
                 {/* Main Headline */}
                 <h1 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] font-black text-neutral-900 dark:text-white tracking-tight mb-3 max-w-[540px]">
                   {isFr
-                    ? "Explorez des Années d'Excellence en Investissement Minier"
-                    : "Explore Years of Mining Investment Excellence"}
+                    ? "Explorez les Événements Passés d'Investissement Minier"
+                    : "Explore Past Mining Investment Events"}
                 </h1>
 
                 {/* Decorative Red Line */}
@@ -124,9 +124,47 @@ export default function PastEditionsPage() {
                 {/* Description Subtext */}
                 <p className="text-neutral-600 dark:text-neutral-300 text-xs sm:text-sm md:text-base font-medium leading-relaxed mb-6 max-w-[480px]">
                   {isFr
-                    ? "Revivez chaque édition à travers les programmes, les conférenciers, les entreprises participantes, les brochures et les rapports officiels."
-                    : "Relive every edition through agendas, speakers, participating companies, brochures and official snapshot reports."}
+                    ? "Revivez chaque édition à travers les programmes, les conférenciers, les entreprises participantes et les rapports officiels."
+                    : "Relive every edition through agendas, speakers, participating companies and official snapshot reports."}
                 </p>
+
+                {/* Explore Past Editions & Recaps — Moved Up Beside The Globe */}
+                <div className="w-full mb-6">
+                  <span className="text-[#C6112F] text-xs font-bold tracking-[0.25em] uppercase mb-1.5 block">
+                    {isFr ? "ÉDITIONS ANNUELLES" : "SELECT A YEAR"}
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-black text-[#1a1f2c] dark:text-white leading-[1.2] mb-3">
+                    {isFr ? "Explorez Nos Éditions Précédentes et Récapitulatifs" : "Explore Past Editions & Recaps"}
+                  </h2>
+
+                  {/* Year Navigation Pill Buttons */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {yearOptions.map((yr) =>
+                      yr === "ALL" ? (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setSelectedYear("ALL")}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-black tracking-wider transition-all duration-300 cursor-pointer ${
+                            selectedYear === "ALL"
+                              ? "bg-[#C6112F] text-white shadow-md shadow-[#C6112F]/25 scale-105"
+                              : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-[#C6112F]/10 hover:text-[#C6112F]"
+                          }`}
+                        >
+                          {isFr ? "TOUTES LES ANNÉES" : "ALL YEARS"}
+                        </button>
+                      ) : (
+                        <Link
+                          key={yr}
+                          href={`/past-editions/${yr}`}
+                          className="px-3.5 py-2 rounded-xl text-xs font-black tracking-wider transition-all duration-300 cursor-pointer bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-[#C6112F] hover:text-white hover:shadow-md hover:shadow-[#C6112F]/25 hover:scale-105"
+                        >
+                          {yr}
+                        </Link>
+                      )
+                    )}
+                  </div>
+                </div>
 
                 {/* Search Bar Input */}
                 <div className="relative w-full max-w-[460px]">
@@ -175,48 +213,9 @@ export default function PastEditionsPage() {
           </div>
         </section>
 
-        {/* Editions Grid & Year Navigation Buttons */}
-        <section className="pt-10 pb-16 bg-white dark:bg-[#0c0d12]">
+        {/* Editions Grid */}
+        <section className="pt-8 sm:pt-10 pb-16 bg-white dark:bg-[#0c0d12]">
           <div className="w-full max-w-[96%] xl:max-w-[1650px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Section Header & Year Navigation Buttons (Requirement 29) */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-              <div>
-                <span className="text-[#C6112F] text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-2 block">
-                  {isFr ? "ÉDITIONS ANNUELLES" : "SELECT A YEAR"}
-                </span>
-                <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-black text-[#1a1f2c] dark:text-white leading-[1.2] mb-3">
-                  {isFr ? "Explorez Nos Éditions Précédentes" : "Explore Past Editions & Recaps"}
-                </h2>
-                <div className="w-16 h-[3.5px] bg-[#C6112F] rounded-full" />
-              </div>
-
-              {/* Year Navigation Pill Buttons */}
-              <div className="flex flex-wrap items-center gap-2">
-                {yearOptions.map((yr) =>
-                  yr === "ALL" ? (
-                    <button
-                      key={yr}
-                      type="button"
-                      onClick={() => setSelectedYear("ALL")}
-                      className={`px-4 py-2.5 rounded-xl text-xs font-black tracking-wider transition-all duration-300 cursor-pointer ${selectedYear === "ALL"
-                          ? "bg-[#C6112F] text-white shadow-md shadow-[#C6112F]/25 scale-105"
-                          : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-[#C6112F]/10 hover:text-[#C6112F]"
-                        }`}
-                    >
-                      {isFr ? "TOUTES LES ANNÉES" : "ALL YEARS"}
-                    </button>
-                  ) : (
-                    <Link
-                      key={yr}
-                      href={`/past-editions/${yr}`}
-                      className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider transition-all duration-300 cursor-pointer bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-[#C6112F] hover:text-white hover:shadow-md hover:shadow-[#C6112F]/25 hover:scale-105"
-                    >
-                      {yr}
-                    </Link>
-                  )
-                )}
-              </div>
-            </div>
 
             {/* ════════════ 2027 FEATURED HERO CARD (YouTube UI Style) ════════════ */}
             {(selectedYear === "ALL" || selectedYear === "2027") && (

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState, useCallback } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -19,7 +20,7 @@ export default function Hero() {
     setIsVideoModalOpen(false);
     if (document.fullscreenElement) {
       if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
+        document.exitFullscreen().catch(() => { });
       } else if ((document as unknown as { webkitExitFullscreen?: () => void }).webkitExitFullscreen) {
         (document as unknown as { webkitExitFullscreen: () => void }).webkitExitFullscreen();
       }
@@ -28,7 +29,7 @@ export default function Hero() {
       modalVideoRef.current.pause();
     }
     if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
+      videoRef.current.play().catch(() => { });
     }
   }, []);
 
@@ -37,13 +38,13 @@ export default function Hero() {
     if (!elem) return;
     if (!document.fullscreenElement) {
       if (elem.requestFullscreen) {
-        elem.requestFullscreen().catch(() => {});
+        elem.requestFullscreen().catch(() => { });
       } else if ((elem as unknown as { webkitRequestFullscreen?: () => void }).webkitRequestFullscreen) {
         (elem as unknown as { webkitRequestFullscreen: () => void }).webkitRequestFullscreen();
       }
     } else {
       if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
+        document.exitFullscreen().catch(() => { });
       }
     }
   }, []);
@@ -87,14 +88,14 @@ export default function Hero() {
         }
       }
       if (video) {
-        video.play().catch(() => {});
+        video.play().catch(() => { });
       }
 
       // Auto-request native fullscreen on the container (needs user-gesture chain)
       const target = modalContainerRef.current;
       if (target) {
         if (target.requestFullscreen) {
-          target.requestFullscreen().catch(() => {});
+          target.requestFullscreen().catch(() => { });
         } else if ((target as unknown as { webkitRequestFullscreen?: () => void }).webkitRequestFullscreen) {
           (target as unknown as { webkitRequestFullscreen: () => void }).webkitRequestFullscreen();
         }
@@ -130,7 +131,7 @@ export default function Hero() {
             modalVideoRef.current.pause();
           }
           if (videoRef.current) {
-            videoRef.current.play().catch(() => {});
+            videoRef.current.play().catch(() => { });
           }
         }
       }
@@ -202,19 +203,21 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-20 max-w-[1100px] w-full text-center flex flex-col items-center px-4 sm:px-6 md:px-12 pt-6 pb-6 pointer-events-none">
-        {/* Main Title - THE Mining Investment Event (Always stays in English) */}
-        <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] font-extrabold text-white tracking-wide uppercase leading-[1.15] mb-3 md:mb-4 text-center">
-          <div className="flex flex-wrap sm:flex-nowrap justify-center items-center gap-x-1.5 xs:gap-x-2 sm:gap-x-3 md:gap-x-4 max-w-full text-center sm:whitespace-nowrap">
-            <span className="animate-text-reveal delay-1">THE</span>{" "}
-            <span className="animate-text-reveal delay-2">Mining</span>{" "}
-            <span className="animate-text-reveal delay-3">Investment</span>{" "}
-            <span className="animate-text-reveal delay-4">Event</span>
-          </div>
-        </h1>
+        {/* Main Logo - Front and Center (replaces text heading) */}
+        <div className="animate-fade-in-up delay-1 mb-3 md:mb-4 flex justify-center">
+          <Image
+            src="/MainPageLogo.webp"
+            alt="THE Mining Investment Event"
+            width={400}
+            height={400}
+            priority
+            className="object-contain w-auto h-[100px] xs:h-[120px] sm:h-[150px] md:h-[180px] lg:h-[210px] xl:h-[230px] 2xl:h-[250px] drop-shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+          />
+        </div>
 
         {/* Tier 1 Global Mining Conference Tagline (Moved down below main title) */}
         <p className="text-white text-xs xs:text-sm sm:text-base md:text-lg font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase mb-2.5 sm:mb-3 leading-relaxed max-w-2xl mx-auto text-center animate-fade-in-up delay-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-          {t("hero-eyebrow", "Canada's Only Tier 1 Global Mining Investment Conference")}
+          {t("hero-eyebrow", "Canada's Only Tier 1 Independent Global Mining Investment Conference")}
         </p>
 
         {/* Date & Location in Regular Font */}
@@ -240,7 +243,7 @@ export default function Hero() {
 
         {/* Hero Action Buttons */}
         <div className="flex flex-col items-center gap-3 sm:gap-4 w-full max-w-full animate-fade-in-up delay-5 pointer-events-auto">
-          {/* Top Row: Agenda, Brochure, Participating Companies */}
+          {/* Top Row: Agenda, Participating Companies */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 w-full sm:w-auto max-w-full">
             {/* Agenda */}
             <Link
@@ -259,27 +262,6 @@ export default function Hero() {
                 <line x1="16" y1="2" x2="16" y2="6" />
                 <line x1="8" y1="2" x2="8" y2="6" />
                 <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            </Link>
-
-            {/* Brochure */}
-            <Link
-              href="/brochure"
-              className="bg-black/60 hover:bg-black/80 text-white text-xs sm:text-sm font-extrabold tracking-wider px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg border border-white/25 hover:border-white/50 backdrop-blur-md flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 shadow-md shrink-0"
-            >
-              <span>{lang === "FR" ? "BROCHURE" : "BROCHURE"}</span>
-              <svg
-                className="w-4 h-4 text-[#ff4d6d] shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
               </svg>
             </Link>
 

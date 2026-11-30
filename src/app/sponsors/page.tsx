@@ -61,14 +61,14 @@ export default function SponsorsPage() {
               <span className="text-neutral-400">Event</span>
               <span className="text-[#C6112F]">›</span>
               <span className="text-white font-semibold">
-                {isFr ? "Médias & Partenaires 2027" : "THE Event 2027 Media & Partners"}
+                {isFr ? "Commanditaires & Partenaires 2027" : "THE Event 2027 Sponsors & Partners"}
               </span>
             </div>
             <span className="text-[#C6112F] text-xs sm:text-sm font-extrabold tracking-[0.25em] uppercase block mb-3">
-              2027 GLOBAL MINING LEADERSHIP & PARTNERS
+              2027 GLOBAL MINING LEADERSHIP & SPONSORS
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-none uppercase">
-              {isFr ? "Nos" : "Our"} <span className="text-[#C6112F]">{isFr ? "Médias & Partenaires 2027" : "Media & Partners 2027"}</span>
+              {isFr ? "Nos" : "Our"} <span className="text-[#C6112F]">{isFr ? "Commanditaires & Partenaires 2027" : "Sponsors & Partners 2027"}</span>
             </h1>
             <div className="w-20 h-[3.5px] bg-[#C6112F] mt-6 rounded-full" />
           </div>
@@ -81,13 +81,13 @@ export default function SponsorsPage() {
               SUPPORT & INDUSTRY PARTNERSHIPS 2027
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#1a1f2c] dark:text-white tracking-tight mb-3">
-              THE Event 2027 {isFr ? "Médias & Partenaires" : "Media & Partners"}
+              THE Event 2027 {isFr ? "Commanditaires & Partenaires" : "Sponsors & Partners"}
             </h2>
             <div className="w-16 h-[3px] bg-[#C6112F] rounded-full mb-4" />
             <p className="text-neutral-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed max-w-[720px] mb-10">
               {isFr
-                ? "Nous remercions nos médias et partenaires de classe mondiale pour leur soutien généreux afin de faire de THE Mining Investment Event une plateforme mondiale de premier plan pour la collaboration, l'innovation et la croissance durable des capitaux."
-                : "We thank our world-class media and partners for their generous support in making THE Mining Investment Event a premier global platform for collaboration, innovation and sustainable capital growth."}
+                ? "Nous remercions nos commanditaires et partenaires de classe mondiale pour leur soutien généreux afin de faire de THE Mining Investment Event une plateforme mondiale de premier plan pour la collaboration, l'innovation et la croissance durable des capitaux."
+                : "We thank our world-class sponsors and partners for their generous support in making THE Mining Investment Event a premier global platform for collaboration, innovation and sustainable capital growth."}
             </p>
 
             {/* Shared Sponsors Component */}
@@ -95,7 +95,7 @@ export default function SponsorsPage() {
               <div className="rounded-2xl border border-neutral-200 dark:border-zinc-800 bg-white dark:bg-[#141824] p-12 flex flex-col items-center justify-center gap-3">
                 <span className="w-8 h-8 rounded-full border-2 border-neutral-200 dark:border-zinc-700 border-t-[#C6112F] animate-spin" />
                 <span className="text-sm font-bold text-neutral-600 dark:text-zinc-300">
-                  {isFr ? "Chargement des médias & partenaires…" : "Loading Media & Partners..."}
+                  {isFr ? "Chargement des commanditaires…" : "Loading Sponsors..."}
                 </span>
               </div>
             ) : sponsorsError ? (

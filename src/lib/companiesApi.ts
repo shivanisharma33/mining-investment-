@@ -143,12 +143,17 @@ export interface FetchParticipatingCompaniesOptions {
 }
 
 /**
- * Checks if a company belongs strictly to THE Mining Investment Event.
+ * Checks if a company belongs to THE Mining Investment Event.
  */
 export function isMiningInvestmentEventCompany(publishTo: unknown): boolean {
-  if (publishTo === "Mining Investment Event") return true;
+  if (!publishTo) return true;
+  if (typeof publishTo === "string") {
+    return publishTo.toLowerCase().includes("mining investment event");
+  }
   if (Array.isArray(publishTo)) {
-    return publishTo.some((v) => v === "Mining Investment Event");
+    return publishTo.some(
+      (v) => typeof v === "string" && v.toLowerCase().includes("mining investment event")
+    );
   }
   return false;
 }
@@ -162,7 +167,7 @@ export async function fetchParticipatingCompanies(
   const search = !isSignal ? signalOrOptions?.search : undefined;
 
   const filters: Record<string, unknown> = {
-    publishTo: { $eq: "Mining Investment Event" },
+    publishTo: { $containsi: "Mining Investment Event" },
   };
 
   if (search?.trim()) {

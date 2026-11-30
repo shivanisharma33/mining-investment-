@@ -402,65 +402,31 @@ export default function AboutPage() {
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-black text-[#1a1f2c] dark:text-white tracking-tight mb-4">
-                    {isFr ? "Symposium des Entreprises Autochtones & Sessions Clés" : "Indigenous Business Symposium & Key Plenaries"}
+                    {isFr ? "Symposium des Entreprises Autochtones" : "Indigenous Business Symposium"}
                   </h3>
 
                   <p className="text-neutral-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
-                    {isFr ? (
-                      <>
-                        La Semaine Internationale de la Mine 2026 a mis en avant un <strong>Symposium des entreprises autochtones</strong>, abordant des thématiques telles que <em>« La réconciliation par la propriété »</em> animée par <strong>Madame Yvonne Jones</strong>, ancienne députée du Labrador. Le <strong>ministre Jagrup Brar</strong>, ministre des Mines et des Minéraux critiques de la Colombie-Britannique, a prononcé le discours d&apos;ouverture des panels.
-                      </>
-                    ) : (
-                      <>
-                        International Mining Week 2026 featured an <strong>Indigenous Business Symposium</strong>, covering topics such as <em>“Reconciliation through Ownership”</em> hosted by <strong>Madame Yvonne Jones</strong>, the former Member of Parliament from Labrador. <strong>Minister Jagrup Brar</strong>, British Columbia Minister of Mines and Critical Minerals was the opening keynote for the panels.
-                      </>
-                    )}
+                    {isFr
+                      ? "La Semaine Internationale de la Mine 2026 a présenté le Symposium inaugural des entreprises autochtones, dirigé par l'honorable Yvonne Rumbolt-Jones, ancienne députée du Labrador."
+                      : "International Mining Week 2026 featured the inaugural Indigenous Business Symposium, led by the Hon. Yvonne Rumbolt-Jones, former Member of Parliament from Labrador."}
                   </p>
 
-                  {/* Panel participants list */}
-                  <div className="mb-6 p-4 rounded-xl bg-neutral-50 dark:bg-[#161b29] border border-neutral-200/80 dark:border-zinc-800">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-zinc-400 block mb-2.5">
-                      {isFr ? "Intervenants & Panélistes Notables" : "Notable Panel Participants"}
-                    </span>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-neutral-800 dark:text-zinc-200 font-medium">
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C6112F] shrink-0" />
-                        <span>Sebastian Labelle (Canada Dev Agency)</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C6112F] shrink-0" />
-                        <span>Brendan Bell (CEO, West Kitikmeot)</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C6112F] shrink-0" />
-                        <span>Ehren Cory (CEO, Canada Infra Bank)</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C6112F] shrink-0" />
-                        <span>The Hon. Sandy Silver (Former Premier, Yukon)</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  {/* Plenary topics */}
-                  <div>
+                  {/* Plenary Agenda */}
+                  <div className="pt-2">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-zinc-400 block mb-2">
-                      {isFr ? "Thématiques des Panels 2026" : "2026 Panel Focus Areas"}
+                      {isFr ? "Ordre du jour plénier" : "Plenary Agenda"}
                     </span>
-                    <div className="flex flex-wrap gap-2">
-                      {[
-                        isFr ? "Investissement minier japonais" : "Japanese Mining Investment",
-                        isFr ? "Enjeux climatiques & géopolitiques" : "Geopolitical Climate Issues for Investment",
-                        isFr ? "Petits réacteurs modulaires (PRM)" : "Small Modular Reactors for Remote Mining",
-                      ].map((topic, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3 py-1 text-xs font-semibold rounded-lg bg-[#C6112F]/10 text-[#C6112F] dark:bg-[#C6112F]/20 dark:text-[#ff6b81]"
-                        >
-                          {topic}
-                        </span>
-                      ))}
-                    </div>
+                    <a
+                      href="https://static1.squarespace.com/static/695c62b92250ae6cd2bc370f/t/6a1d7c9e6d6a9d62f57d4e93/1780317342457/IMW+PLENNARY+SESSIONS+%283%29.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-zinc-800 hover:bg-[#C6112F] text-neutral-800 dark:text-zinc-200 hover:text-white dark:hover:text-white border border-neutral-200 dark:border-zinc-700 hover:border-[#C6112F] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300"
+                    >
+                      <span>{isFr ? "Consulter l'ordre du jour plénier" : "View Plenary Agenda"}</span>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>

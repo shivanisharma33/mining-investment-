@@ -76,13 +76,13 @@ export default function FeaturedEventCountdown() {
           {t("feat-event-tag", "FEATURED EVENT")}
         </span>
         <AnimatedHeading
-          text={t("feat-event-title", "THE MINING INVESTMENT EVENT 2027")}
-          className="text-xl xs:text-2xl sm:text-4xl md:text-5xl font-black text-[#1a1f2c] dark:text-white tracking-tight uppercase mb-3"
+          text={t("countdown-subtitle", "Where Global Mining Leaders Connect")}
+          className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-black text-[#1a1f2c] dark:text-white tracking-tight mb-3"
         />
         <div className="w-16 group-hover:w-24 h-[3.5px] heading-underline mx-auto rounded-full mb-10" />
 
         {/* Live Digital Countdown Timer Row */}
-        <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6 mb-10">
+        <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6 mb-10 sm:mb-12">
           {timerUnits.map((unit, i) => (
             <React.Fragment key={i}>
               <div className="flex flex-col items-center">
@@ -110,14 +110,6 @@ export default function FeaturedEventCountdown() {
               )}
             </React.Fragment>
           ))}
-        </div>
-
-        {/* Section Title - Single Line */}
-        <div className="w-full max-w-5xl mx-auto mt-4 mb-8 sm:mb-10 px-2">
-          <h3 className="text-xl xs:text-2xl sm:text-3xl md:text-[34px] lg:text-[38px] xl:text-[42px] font-black text-[#1a1f2c] dark:text-white tracking-tight leading-tight sm:whitespace-nowrap text-center">
-            {t("countdown-subtitle", "Where Global Mining Leaders Connect")}
-          </h3>
-          <div className="w-16 sm:w-20 h-[3.5px] bg-[#C6112F] rounded-full mx-auto mt-3.5 sm:mt-4" />
         </div>
 
         {/* 8 Action Buttons Grid */}

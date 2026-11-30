@@ -37,6 +37,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav-partnership": "Partnerships",
     "nav-partnership-desc": "Align your brand with Canada's only Tier 1 mining investment conference",
     "nav-speakers": "Speakers",
+    "nav-sponsors": "Sponsors",
     "nav-past-years": "Past Years",
     "nav-past-editions": "Past Editions",
     "nav-past-editions-desc": "View overview and summaries of our past editions",
@@ -47,7 +48,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav-register": "Register Here",
 
     // Hero
-    "hero-eyebrow": "Canada's Only Tier I Global Mining Investment Conference",
+    "hero-eyebrow": "Canada's Only Tier 1 Independent Global Mining Investment Conference",
     "hero-title-1": "THE",
     "hero-title-2": "Mining",
     "hero-title-3": "Investment",
@@ -601,6 +602,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav-partnership": "Partenariats",
     "nav-partnership-desc": "Associez votre marque à la seule conférence d'investissement minier de Niveau 1 au Canada",
     "nav-speakers": "Conférenciers",
+    "nav-sponsors": "Commanditaires",
     "nav-past-years": "Années Précédentes",
     "nav-past-editions": "Éditions Précédentes",
     "nav-past-editions-desc": "Voir l'aperçu et les résumés de nos éditions précédentes",
@@ -611,7 +613,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav-register": "Inscrivez-vous",
 
     // Hero
-    "hero-eyebrow": "La Seule Conférence d'Investissement Minier de Niveau I au Canada",
+    "hero-eyebrow": "La Seule Conférence Indépendante d'Investissement Minier de Niveau I au Canada",
     "hero-title-1": "THE",
     "hero-title-2": "Mining",
     "hero-title-3": "Investment",

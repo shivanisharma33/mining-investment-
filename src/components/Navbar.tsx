@@ -506,29 +506,31 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop & Action Buttons Container */}
-        <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2 xl:gap-2.5 2xl:gap-3.5 shrink-0 ml-2 lg:ml-3 xl:ml-4 2xl:ml-6">
-          {/* The Noble Mining Investment Conference Button - only visible on xl+ to keep mobile/tablet navbar uncrowded */}
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2 xl:gap-2.5 2xl:gap-3.5 shrink-0 ml-1.5 sm:ml-2 lg:ml-3 xl:ml-4 2xl:ml-6">
+          {/* The Noble Mining Investment Conference Button - always visible across screen sizes with responsive text */}
           <a
             href="https://www.thenoblemininginvestmentconference.com/"
             target="_blank"
             rel="noopener noreferrer"
             title="THE NOBLE MINING INVESTMENT CONFERENCE"
-            className="hidden xl:inline-flex xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-neutral-900 hover:bg-[#C6112F] dark:bg-zinc-800 dark:hover:bg-[#C6112F] text-white xl:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap"
+            className="inline-flex px-2 py-1.5 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-neutral-900 hover:bg-[#C6112F] dark:bg-zinc-800 dark:hover:bg-[#C6112F] text-white text-[9.5px] sm:text-[10px] md:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap"
           >
             <span className="hidden 2xl:inline">{t("nav-noble-btn", "THE NOBLE MINING INVESTMENT CONFERENCE")}</span>
-            <span className="inline 2xl:hidden">NOBLE CONFERENCE</span>
+            <span className="hidden md:inline 2xl:hidden">NOBLE CONFERENCE</span>
+            <span className="inline md:hidden">NOBLE</span>
           </a>
 
-          {/* International Mining Week Button - only visible on xl+ to keep mobile/tablet navbar uncrowded */}
+          {/* International Mining Week Button - always visible across screen sizes with responsive text */}
           <a
             href="https://mining-international-weekly.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             title={lang === "FR" ? "Semaine Internationale des Mines" : "International Mining Week"}
-            className="hidden xl:inline-flex xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-[#C6112F] hover:bg-[#a80d26] text-white xl:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap"
+            className="inline-flex px-2 py-1.5 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-[#C6112F] hover:bg-[#a80d26] text-white text-[9.5px] sm:text-[10px] md:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap"
           >
             <span className="hidden 2xl:inline">{t("nav-imw-btn", "International Mining Week")}</span>
-            <span className="inline 2xl:hidden">{lang === "FR" ? "SEMAINE DES MINES" : "MINING WEEK"}</span>
+            <span className="hidden md:inline 2xl:hidden">{lang === "FR" ? "SEMAINE DES MINES" : "MINING WEEK"}</span>
+            <span className="inline md:hidden">{lang === "FR" ? "MINES" : "IMW"}</span>
           </a>
 
           {/* English / French Language Switcher Button */}
