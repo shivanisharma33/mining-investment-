@@ -309,11 +309,11 @@ export default function AboutPage() {
                       </svg>
                     </span>
                     <h3 className="text-xl font-bold text-[#1a1f2c] dark:text-white tracking-tight">
-                      {isFr ? "Le Lancement & Les Partenaires Clés" : "The Launch & Strategic Support"}
+                      {isFr ? "Soutien Stratégique" : "Strategic Support"}
                     </h3>
                   </div>
 
-                  <p className="text-neutral-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                  <p className="text-neutral-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed font-normal">
                     {isFr ? (
                       <>
                         En octobre 2026, <strong>THE Event</strong> a lancé la « Semaine Internationale de la Mine » avec le soutien de l&apos;<strong>International Trade and Forfaiting Association (ITFA)</strong>, qui représente les droits et intérêts des banques, institutions financières et prestataires de services impliqués dans le risque commercial et l&apos;origination et distribution d&apos;actifs, et de l&apos;<strong>Association minière du Québec (AMQ)</strong> dont font partie certains des plus grands émetteurs miniers internationaux et fournisseurs adjacents tels que <strong>Rio Tinto, Glencore, Hecla Mining Company, IAMGOLD Corporation et Agnico Eagle</strong>.
@@ -324,23 +324,6 @@ export default function AboutPage() {
                       </>
                     )}
                   </p>
-                </div>
-
-                {/* Key Issuer Badges */}
-                <div className="pt-4 border-t border-neutral-100 dark:border-zinc-800">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-zinc-400 mb-2">
-                    {isFr ? "Membres Émetteurs & Fournisseurs Représentés" : "Represented Issuers & Adjacent Suppliers"}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {["Rio Tinto", "Glencore", "Hecla Mining Company", "IAMGOLD Corporation", "Agnico Eagle"].map((co, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1 text-xs font-semibold rounded-md bg-neutral-100 dark:bg-zinc-800 text-neutral-800 dark:text-zinc-200 border border-neutral-200 dark:border-zinc-700"
-                      >
-                        {co}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
 
@@ -355,7 +338,7 @@ export default function AboutPage() {
                       </svg>
                     </span>
                     <h3 className="text-xl font-bold text-[#1a1f2c] dark:text-white tracking-tight">
-                      {isFr ? "La Vision & L'Élargissement 2027" : "The Vision & 2027 Expansion"}
+                      {isFr ? "La Vision" : "THE Vision"}
                     </h3>
                   </div>
 
