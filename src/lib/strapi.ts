@@ -15,7 +15,9 @@ export const STRAPI_DEFAULT_SITE_NAME = "Mining Investment Event";
  * Returns the base URL for the Strapi instance.
  */
 export function getStrapiBaseUrl(): string {
-  const url = process.env.NEXT_PUBLIC_STRAPI_URL?.trim();
+  const url =
+    (typeof window === "undefined" ? process.env.STRAPI_URL?.trim() : undefined) ||
+    process.env.NEXT_PUBLIC_STRAPI_URL?.trim();
   return (url || STRAPI_DEFAULT_BASE_URL).replace(/\/+$/, "");
 }
 

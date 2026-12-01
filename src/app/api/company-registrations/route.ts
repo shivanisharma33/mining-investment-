@@ -1,46 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getStrapiUrl } from "@/lib/strapi";
+import { NextRequest } from "next/server";
+import { handleRegistrationProxy } from "@/lib/registrationProxy";
 
 /**
- * Server-side proxy for company registration submissions. The backend accepts
- * these unauthenticated but sends no CORS headers, so the browser cannot POST
- * to it directly — this keeps the request same-origin.
+ * Server-side proxy for company registration submissions.
+ * Requires STRAPI_API_TOKEN and enforces field allowlisting and validation.
  */
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const payload = {
-      ...body,
-      newsletterOptIn: body.newsletterOptIn ?? body.signUpForNews ?? false,
-    };
-
-    const res = await fetch(
-      getStrapiUrl("/api/Company-Registrations"),
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-        cache: "no-store",
-      }
-    );
-
-    // Pass the backend's payload straight through so validation errors survive.
-    const data = await res.json().catch(() => ({
-      success: false,
-      message: `Registration failed (${res.status})`,
-    }));
-
-    return NextResponse.json(data, { status: res.status });
-  } catch (error: unknown) {
-    console.error("Proxy Company Registration Error:", error);
-    return NextResponse.json(
-      {
-        success: false,
-        message: error instanceof Error ? error.message : "Internal Proxy Error",
-      },
-      { status: 500 }
-    );
-  }
+  return handleRegistrationProxy(request, "company");
 }

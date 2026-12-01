@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useState, useId, useEffect } from "react";
+import React, { useState, useId, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   submitStudentRegistration,
   uploadStudentFile,
   StudentRegistrationError,
-  MAX_UPLOAD_BYTES,
+  UploadedFile,
 } from "@/lib/studentRegistrationApi";
+import {
+  countWords,
+  validateStudentFileMeta,
+  validateStudentInput,
+} from "@/lib/registrationValidation";
 
 interface StudentApplicationFormProps {
   onSuccess?: (refNumber: string) => void;
@@ -77,10 +82,8 @@ const EMPTY_FORM = {
   signUpForNews: true,
 };
 
-function countWords(text: string): number {
-  const trimmed = text.trim();
-  if (!trimmed) return 0;
-  return trimmed.split(/\s+/).filter(Boolean).length;
+function getFileFingerprint(file: File): string {
+  return `${file.name}:${file.size}:${file.lastModified}`;
 }
 
 export default function StudentApplicationForm({
@@ -88,16 +91,27 @@ export default function StudentApplicationForm({
   className = "",
   showBackToOverview = true,
 }: StudentApplicationFormProps) {
-  const { lang, isFr } = useLanguage();
+  const { isFr } = useLanguage();
   const formId = useId();
 
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const uploadedResumeRef = useRef<{ key: string; file: UploadedFile } | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitPhase, setSubmitPhase] = useState<"idle" | "uploading" | "submitting">("idle");
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string>("");
   const [applicationRef, setApplicationRef] = useState<string>("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   // Sync initial language preference with current app language if untouched
   useEffect(() => {
@@ -123,16 +137,22 @@ export default function StudentApplicationForm({
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null;
-    if (file && file.size > MAX_UPLOAD_BYTES) {
-      setSubmitError(
-        isFr
-          ? `« ${file.name} » dépasse la limite de 10 Mo. Veuillez téléverser un fichier plus petit.`
-          : `"${file.name}" exceeds the 10MB limit. Please upload a smaller document.`
-      );
-      e.target.value = "";
-      setResumeFile(null);
-      return;
+    uploadedResumeRef.current = null;
+
+    if (file) {
+      const fileError = validateStudentFileMeta({
+        name: file.name,
+        size: file.size,
+        type: file.type,
+      });
+      if (fileError) {
+        setSubmitError(fileError);
+        e.target.value = "";
+        setResumeFile(null);
+        return;
+      }
     }
+
     setSubmitError("");
     setResumeFile(file);
   };
@@ -159,44 +179,89 @@ export default function StudentApplicationForm({
       return;
     }
 
+    const fileError = validateStudentFileMeta({
+      name: resumeFile.name,
+      size: resumeFile.size,
+      type: resumeFile.type,
+    });
+    if (fileError) {
+      setSubmitError(fileError);
+      return;
+    }
+
+    const draftPayload = {
+      fullName: formData.fullName.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      language: formData.language,
+      preferredLanguage: formData.language,
+      linkedinProfile: formData.linkedinProfile.trim(),
+      collegeUniversity: formData.collegeUniversity.trim(),
+      city: formData.city.trim(),
+      province: formData.province,
+      stateProvince: formData.province,
+      degreeLevel: formData.degreeLevel,
+      areaOfStudy: formData.areaOfStudy.trim(),
+      expectedGraduationDate: formData.expectedGraduationDate.trim(),
+      whyAttend: formData.whyAttend.trim(),
+      uniqueSkills: formData.uniqueSkills.trim(),
+      futureGoals: formData.futureGoals.trim(),
+      availableDates: formData.availableDates,
+      travelManagement: formData.travelManagement,
+      travelOrigin: formData.travelOrigin.trim(),
+      commitmentAgreed: formData.commitmentAgreed,
+      newsletterOptIn: formData.signUpForNews,
+    };
+
+    const validationErrors = validateStudentInput(
+      draftPayload as unknown as Record<string, unknown>,
+      { requireResumeMediaId: false }
+    );
+    if (validationErrors.length > 0) {
+      setSubmitError(validationErrors.map((item) => item.message).join(" · "));
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError("");
+    const signal = abortControllerRef.current?.signal;
 
     try {
-      // 1. Upload resume to Strapi Media Library
-      const resumeUpload = await uploadStudentFile(resumeFile);
+      // 1. Upload resume through the authenticated Next.js upload proxy
+      const fingerprint = getFileFingerprint(resumeFile);
+      let resumeUpload =
+        uploadedResumeRef.current?.key === fingerprint
+          ? uploadedResumeRef.current.file
+          : null;
+
+      if (!resumeUpload) {
+        setSubmitPhase("uploading");
+        resumeUpload = await uploadStudentFile(resumeFile, signal);
+        uploadedResumeRef.current = { key: fingerprint, file: resumeUpload };
+      }
 
       // 2. Submit student application
-      const result = await submitStudentRegistration({
-        fullName: formData.fullName.trim(),
-        email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        language: formData.language,
-        preferredLanguage: formData.language,
-        linkedinProfile: formData.linkedinProfile.trim(),
-        collegeUniversity: formData.collegeUniversity.trim(),
-        city: formData.city.trim(),
-        province: formData.province,
-        stateProvince: formData.province,
-        degreeLevel: formData.degreeLevel,
-        areaOfStudy: formData.areaOfStudy.trim(),
-        expectedGraduationDate: formData.expectedGraduationDate.trim(),
-        whyAttend: formData.whyAttend.trim(),
-        uniqueSkills: formData.uniqueSkills.trim(),
-        futureGoals: formData.futureGoals.trim(),
-        availableDates: formData.availableDates,
-        travelManagement: formData.travelManagement,
-        travelOrigin: formData.travelOrigin.trim(),
-        commitmentAgreed: formData.commitmentAgreed,
-        newsletterOptIn: formData.signUpForNews,
-        resumeCv: resumeUpload.id,
-      });
+      setSubmitPhase("submitting");
+      const result = await submitStudentRegistration(
+        {
+          ...draftPayload,
+          resumeCv: resumeUpload.id,
+        },
+        signal
+      );
 
       const refNum = result.registrationNumber || `STU-${Date.now().toString().slice(-6)}`;
       setApplicationRef(refNum);
       setSubmitted(true);
+      setFormData({
+        ...EMPTY_FORM,
+        language: isFr ? "French" : "English",
+      });
+      setResumeFile(null);
+      uploadedResumeRef.current = null;
       if (onSuccess) onSuccess(refNum);
     } catch (err) {
+      if (signal?.aborted) return;
       console.error("Student registration failed:", err);
       if (err instanceof StudentRegistrationError) {
         if (err.fieldErrors.length > 0) {
@@ -214,7 +279,10 @@ export default function StudentApplicationForm({
         );
       }
     } finally {
-      setIsSubmitting(false);
+      if (!signal?.aborted) {
+        setIsSubmitting(false);
+        setSubmitPhase("idle");
+      }
     }
   };
 
@@ -224,9 +292,11 @@ export default function StudentApplicationForm({
       language: isFr ? "French" : "English",
     });
     setResumeFile(null);
+    uploadedResumeRef.current = null;
     setSubmitted(false);
     setSubmitError("");
     setApplicationRef("");
+    setSubmitPhase("idle");
   };
 
   if (submitted) {
@@ -973,7 +1043,11 @@ export default function StudentApplicationForm({
             )}
             <span>
               {isSubmitting
-                ? isFr
+                ? submitPhase === "uploading"
+                  ? isFr
+                    ? "Téléversement du CV en cours…"
+                    : "Uploading Resume…"
+                  : isFr
                   ? "Envoi de la candidature en cours…"
                   : "Submitting Application…"
                 : isFr

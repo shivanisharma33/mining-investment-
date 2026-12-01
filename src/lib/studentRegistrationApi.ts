@@ -1,3 +1,15 @@
+import {
+  fetchRegistrationJson,
+  REGISTRATION_TIMEOUT_MS,
+  RegistrationError,
+} from "@/lib/registrationsApi";
+import {
+  MAX_UPLOAD_BYTES,
+  validateStudentFileMeta,
+} from "@/lib/registrationValidation";
+
+export { MAX_UPLOAD_BYTES };
+
 export interface StudentRegistrationPayload {
   firstName?: string;
   lastName?: string;
@@ -28,7 +40,7 @@ export interface StudentRegistrationPayload {
   newsletterOptIn?: boolean;
   /** Strapi upload id of the resume file, from uploadStudentFile(). */
   resumeCv?: number;
-  /** Strapi upload id of the letter of interest attachment. */
+  /** Strapi upload id of the transcript/letter attachment, from uploadStudentFile(). */
   transcript?: number;
 }
 
@@ -42,37 +54,20 @@ export interface StudentRegistrationResult {
 export interface UploadedFile {
   id: number;
   name: string;
-  url: string;
-}
-
-interface ApiResponse {
-  success?: boolean;
-  message?: string;
-  data?: StudentRegistrationResult;
-  errors?: Array<{ field?: string; message: string }>;
 }
 
 export const STUDENT_REGISTRATIONS_ENDPOINT = "/api/student-registrations";
+export const STUDENT_UPLOAD_ENDPOINT = "/api/student-registrations/upload";
+export const UPLOAD_TIMEOUT_MS = 45_000;
 
-/**
- * Strapi is reachable from the browser (it reflects the request origin in its
- * CORS headers), so files go straight there instead of through our own route —
- * that keeps large uploads clear of the serverless request body limit.
- */
-import { getStrapiBaseUrl } from "./strapi";
-
-export const STRAPI_BASE_URL = getStrapiBaseUrl();
-
-/** Matches the "Max 10MB" promise made on the application form. */
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-
-export class StudentRegistrationError extends Error {
-  readonly fieldErrors: Array<{ field?: string; message: string }>;
-
-  constructor(message: string, fieldErrors: Array<{ field?: string; message: string }> = []) {
-    super(message);
+export class StudentRegistrationError extends RegistrationError {
+  constructor(
+    message: string,
+    fieldErrors: Array<{ field?: string; message: string }> = [],
+    isTimeout = false
+  ) {
+    super(message, fieldErrors, isTimeout);
     this.name = "StudentRegistrationError";
-    this.fieldErrors = fieldErrors;
   }
 }
 
@@ -80,59 +75,83 @@ export async function uploadStudentFile(
   file: File,
   signal?: AbortSignal
 ): Promise<UploadedFile> {
-  if (file.size > MAX_UPLOAD_BYTES) {
-    throw new StudentRegistrationError(
-      `"${file.name}" is larger than 10MB. Please upload a smaller file.`
-    );
+  const metaError = validateStudentFileMeta({
+    name: file.name,
+    size: file.size,
+    type: file.type,
+  });
+  if (metaError) {
+    throw new StudentRegistrationError(metaError);
   }
 
   const body = new FormData();
-  body.append("files", file);
+  body.append("file", file);
 
-  const res = await fetch(`${STRAPI_BASE_URL}/api/upload`, {
-    method: "POST",
-    body,
-    signal,
-  });
+  try {
+    const uploaded = await fetchRegistrationJson<UploadedFile>(
+      STUDENT_UPLOAD_ENDPOINT,
+      {
+        method: "POST",
+        body,
+      },
+      {
+        signal,
+        timeoutMs: UPLOAD_TIMEOUT_MS,
+        fallbackErrorMessage: `Upload of "${file.name}" failed`,
+        timeoutErrorMessage: `Uploading "${file.name}" timed out. Please check your connection and try again.`,
+        networkErrorMessage: `Unable to upload "${file.name}" right now. Please check your connection and try again.`,
+      }
+    );
 
-  const json = await res.json().catch(() => null);
+    if (!uploaded || typeof uploaded.id !== "number") {
+      throw new StudentRegistrationError(
+        `Upload of "${file.name}" failed. Please try again.`
+      );
+    }
 
-  if (!res.ok) {
+    return { id: uploaded.id, name: uploaded.name || file.name };
+  } catch (err: unknown) {
+    if (err instanceof StudentRegistrationError) {
+      throw err;
+    }
+    if (err instanceof RegistrationError) {
+      throw new StudentRegistrationError(err.message, err.fieldErrors, err.isTimeout);
+    }
     throw new StudentRegistrationError(
-      json?.error?.message || `Upload of "${file.name}" failed (${res.status}).`
+      `Upload of "${file.name}" failed. Please try again.`
     );
   }
-
-  // Strapi returns an array, one entry per uploaded file.
-  const uploaded = Array.isArray(json) ? json[0] : null;
-  if (!uploaded?.id) {
-    throw new StudentRegistrationError(`Upload of "${file.name}" failed. Please try again.`);
-  }
-
-  return { id: uploaded.id, name: uploaded.name, url: uploaded.url };
 }
 
 export async function submitStudentRegistration(
   payload: StudentRegistrationPayload,
   signal?: AbortSignal
 ): Promise<StudentRegistrationResult> {
-  const res = await fetch(STUDENT_REGISTRATIONS_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-    signal,
-  });
-
-  const json: ApiResponse = await res
-    .json()
-    .catch(() => ({ success: false, message: `Application submission failed (${res.status})` }));
-
-  if (!res.ok || !json?.success) {
+  try {
+    return await fetchRegistrationJson<StudentRegistrationResult>(
+      STUDENT_REGISTRATIONS_ENDPOINT,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+      {
+        signal,
+        timeoutMs: REGISTRATION_TIMEOUT_MS,
+        fallbackErrorMessage: "Application submission failed",
+        networkErrorMessage:
+          "Unable to submit your application right now. Please check your connection and try again.",
+      }
+    );
+  } catch (err: unknown) {
+    if (err instanceof StudentRegistrationError) {
+      throw err;
+    }
+    if (err instanceof RegistrationError) {
+      throw new StudentRegistrationError(err.message, err.fieldErrors, err.isTimeout);
+    }
     throw new StudentRegistrationError(
-      json?.message || `Application submission failed (${res.status})`,
-      json?.errors ?? []
+      "Application submission failed. Please try again."
     );
   }
-
-  return json.data ?? {};
 }

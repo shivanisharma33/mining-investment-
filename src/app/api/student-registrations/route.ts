@@ -1,75 +1,100 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getStrapiUrl } from "@/lib/strapi";
-
-const getEndpoint = () => getStrapiUrl("/api/student-sponsorships");
-
-/** Empty strings are dropped so Strapi's enum/format checks only see real values. */
-function text(value: unknown): string | undefined {
-  if (typeof value !== "string") return undefined;
-  const trimmed = value.trim();
-  return trimmed.length > 0 ? trimmed : undefined;
-}
+import { getSiteName } from "@/lib/strapi";
+import {
+  formatValidationErrorResponse,
+  forwardJsonToStrapi,
+  parseJsonBody,
+  requireStrapiToken,
+  resolveNewsletterOptIn,
+} from "@/lib/registrationProxy";
+import {
+  trimNonEmpty,
+  validateStudentInput,
+} from "@/lib/registrationValidation";
 
 function normalizeLanguage(lang: unknown): string | undefined {
-  if (typeof lang !== "string") return undefined;
-  const l = lang.trim().toLowerCase();
-  if (l === "both" || l === "bilingual") return "Bilingual";
-  if (l === "french" || l === "français" || l === "francais") return "French";
-  if (l === "english") return "English";
-  return lang.trim();
+  const raw = trimNonEmpty(lang);
+  if (!raw) return undefined;
+  const lower = raw.toLowerCase();
+  if (lower === "both" || lower === "bilingual") return "Bilingual";
+  if (lower === "french" || lower === "français" || lower === "francais") return "French";
+  if (lower === "english") return "English";
+  return raw;
+}
+
+function parsePositiveMediaId(value: unknown): number | undefined {
+  if (typeof value === "number" && Number.isInteger(value) && value > 0) {
+    return value;
+  }
+  return undefined;
 }
 
 /**
- * Server-side proxy for student sponsorship applications, forwarded to the
- * Strapi collection https://typical-butterfly-3f86e59200.strapiapp.com/api/student-sponsorships
- *
- * The resume itself is uploaded to Strapi from the browser; `resumeCv` here is
- * the resulting upload id for the entry's media field.
+ * Server-side proxy for student sponsorship applications, forwarded to Strapi
+ * `/api/student-sponsorships`. Enforces STRAPI_API_TOKEN (fail-closed),
+ * explicit field allowlisting, server-side `sourceWebsite`, and validation.
  */
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
+  const tokenOrError = requireStrapiToken("student");
+  if (tokenOrError instanceof NextResponse) return tokenOrError;
 
-    // Parse or fallback firstName and lastName
-    let firstName = text(body.firstName);
-    let lastName = text(body.lastName);
-    const fullName = text(body.fullName);
-    if ((!firstName || !lastName) && fullName) {
-      const parts = fullName.split(/\s+/).filter(Boolean);
-      firstName = parts[0] || fullName;
-      lastName = parts.slice(1).join(" ") || parts[0];
-    }
+  const bodyOrError = await parseJsonBody(request);
+  if (bodyOrError instanceof NextResponse) return bodyOrError;
 
-    const collegeUniversity = text(body.collegeUniversity ?? body.schoolInstitution ?? body.currentSchool);
-    const city = text(body.city);
-    const province = text(body.province ?? body.stateProvince ?? body.state);
-    const degreeLevel = text(body.degreeLevel);
-    const areaOfStudy = text(body.areaOfStudy);
-    const expectedGraduationDate = text(body.expectedGraduationDate);
-    const linkedinProfile = text(body.linkedinProfile);
+  const errors = validateStudentInput(bodyOrError, {
+    requireResumeMediaId: true,
+  });
+  if (errors.length > 0) {
+    return formatValidationErrorResponse(errors);
+  }
 
-    const whyAttend = text(body.whyAttend);
-    const uniqueSkills = text(body.uniqueSkills);
-    const futureGoals = text(body.futureGoals);
+  let firstName = trimNonEmpty(bodyOrError.firstName);
+  let lastName = trimNonEmpty(bodyOrError.lastName);
+  const fullName = trimNonEmpty(bodyOrError.fullName);
+  if ((!firstName || !lastName) && fullName) {
+    const parts = fullName.split(/\s+/).filter(Boolean);
+    firstName = parts[0] || fullName;
+    lastName = parts.slice(1).join(" ") || parts[0];
+  }
 
-    const availableDates = text(body.availableDates);
-    const travelManagement = text(body.travelManagement);
-    const travelOrigin = text(body.travelOrigin);
-    const commitmentAgreed = body.commitmentAgreed === true || body.commitmentAgreed === "Yes" || body.commitmentAgreed === "yes";
+  const collegeUniversity = trimNonEmpty(
+    bodyOrError.collegeUniversity ?? bodyOrError.schoolInstitution ?? bodyOrError.currentSchool
+  );
+  const city = trimNonEmpty(bodyOrError.city);
+  const province = trimNonEmpty(
+    bodyOrError.province ?? bodyOrError.stateProvince ?? bodyOrError.state
+  );
+  const degreeLevel = trimNonEmpty(bodyOrError.degreeLevel);
+  const areaOfStudy = trimNonEmpty(bodyOrError.areaOfStudy);
+  const expectedGraduationDate = trimNonEmpty(bodyOrError.expectedGraduationDate);
+  const linkedinProfile = trimNonEmpty(bodyOrError.linkedinProfile);
 
-    // Format program and year summary
-    const programSummary = [degreeLevel, areaOfStudy].filter(Boolean).join(" in ");
-    const gradSummary = expectedGraduationDate ? ` (Expected: ${expectedGraduationDate})` : "";
-    const programYearOfStudy = text(body.programYearOfStudy ?? (programSummary ? `${programSummary}${gradSummary}` : undefined));
+  const whyAttend = trimNonEmpty(bodyOrError.whyAttend);
+  const uniqueSkills = trimNonEmpty(bodyOrError.uniqueSkills);
+  const futureGoals = trimNonEmpty(bodyOrError.futureGoals);
 
-    // Construct full structured dossier to ensure all answers are readable in Strapi letterOfInterest field
-    const dossierSections: string[] = [];
+  const availableDates = trimNonEmpty(bodyOrError.availableDates);
+  const travelManagement = trimNonEmpty(bodyOrError.travelManagement);
+  const travelOrigin = trimNonEmpty(bodyOrError.travelOrigin);
+  const commitmentAgreed =
+    bodyOrError.commitmentAgreed === true ||
+    bodyOrError.commitmentAgreed === "Yes" ||
+    bodyOrError.commitmentAgreed === "yes";
 
-    if (body.letterOfInterest) {
-      dossierSections.push(`### Candidate Cover Note\n${body.letterOfInterest}`);
-    }
+  const programSummary = [degreeLevel, areaOfStudy].filter(Boolean).join(" in ");
+  const gradSummary = expectedGraduationDate ? ` (Expected: ${expectedGraduationDate})` : "";
+  const programYearOfStudy = trimNonEmpty(
+    bodyOrError.programYearOfStudy ??
+      (programSummary ? `${programSummary}${gradSummary}` : undefined)
+  );
 
-    dossierSections.push(`### Schooling Details
+  const dossierSections: string[] = [];
+  const candidateNote = trimNonEmpty(bodyOrError.letterOfInterest);
+  if (candidateNote) {
+    dossierSections.push(`### Candidate Cover Note\n${candidateNote}`);
+  }
+
+  dossierSections.push(`### Schooling Details
 - College / University: ${collegeUniversity || "N/A"}
 - City: ${city || "N/A"}
 - State / Province: ${province || "N/A"}
@@ -78,7 +103,7 @@ export async function POST(request: NextRequest) {
 - Expected Graduation Date: ${expectedGraduationDate || "N/A"}
 - LinkedIn: ${linkedinProfile || "N/A"}`);
 
-    dossierSections.push(`### Application Questions
+  dossierSections.push(`### Application Questions
 1. Why do you want to attend THE Student Partnership Program?
 ${whyAttend || "N/A"}
 
@@ -88,99 +113,63 @@ ${uniqueSkills || "N/A"}
 3. Where do you see yourself in the future?
 ${futureGoals || "N/A"}`);
 
-    dossierSections.push(`### Availability & Logistics
+  dossierSections.push(`### Availability & Logistics
 - Available May 31 - June 3: ${availableDates || "N/A"}
 - Travel to/from Montreal manageable: ${travelManagement || "N/A"}
 - Traveling from (province / city / airport): ${travelOrigin || "N/A"}
 - Full program commitment agreed: ${commitmentAgreed ? "Yes" : "No"}`);
 
-    const compiledDossier = dossierSections.join("\n\n");
+  const data: Record<string, unknown> = {
+    firstName,
+    lastName,
+    fullName,
+    email: trimNonEmpty(bodyOrError.email),
+    phone: trimNonEmpty(bodyOrError.phone),
+    schoolInstitution: collegeUniversity,
+    programYearOfStudy,
+    preferredLanguage: normalizeLanguage(
+      bodyOrError.preferredLanguage ?? bodyOrError.language
+    ),
+    letterOfInterest: dossierSections.join("\n\n"),
+    newsletterOptIn: resolveNewsletterOptIn(bodyOrError),
+    sourceWebsite: getSiteName(),
+    collegeUniversity,
+    city,
+    province,
+    state: province,
+    stateProvince: province,
+    degreeLevel,
+    areaOfStudy,
+    expectedGraduationDate,
+    linkedinProfile,
+    whyAttend,
+    uniqueSkills,
+    futureGoals,
+    availableDates,
+    travelManagement,
+    travelOrigin,
+    commitmentAgreed,
+  };
 
-    const data: Record<string, unknown> = {
-      firstName,
-      lastName,
-      fullName,
-      email: text(body.email),
-      phone: text(body.phone),
-      schoolInstitution: collegeUniversity,
-      programYearOfStudy,
-      preferredLanguage: normalizeLanguage(body.preferredLanguage ?? body.language),
-      letterOfInterest: compiledDossier,
-      newsletterOptIn: body.newsletterOptIn ?? body.signUpForNews ?? false,
-
-      // Pass all granular fields as well for custom schema attributes
-      collegeUniversity,
-      city,
-      province,
-      state: province,
-      stateProvince: province,
-      degreeLevel,
-      areaOfStudy,
-      expectedGraduationDate,
-      linkedinProfile,
-      whyAttend,
-      uniqueSkills,
-      futureGoals,
-      availableDates,
-      travelManagement,
-      travelOrigin,
-      commitmentAgreed,
-    };
-
-    // Media fields take the id returned by Strapi's /api/upload.
-    if (typeof body.resumeCv === "number") {
-      data.resumeCv = body.resumeCv;
-    }
-    if (typeof body.transcript === "number") {
-      data.transcript = body.transcript;
-    }
-
-    for (const key of Object.keys(data)) {
-      if (data[key] === undefined) delete data[key];
-    }
-
-    const res = await fetch(getEndpoint(), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ data }),
-      cache: "no-store",
-    });
-
-    const payload = await res.json().catch(() => null);
-
-    if (!res.ok || payload?.success === false) {
-      // Keep the backend's per-field messages so the form can surface them.
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            payload?.message ||
-            payload?.error?.message ||
-            `Application failed (${res.status})`,
-          errors: payload?.errors ?? [],
-        },
-        { status: res.ok ? 400 : res.status }
-      );
-    }
-
-    return NextResponse.json(
-      {
-        success: true,
-        message: payload?.message ?? "Application received.",
-        data: payload?.data ?? {},
-      },
-      { status: res.status }
-    );
-  } catch (error: unknown) {
-    console.error("Proxy Student Sponsorship Error:", error);
-    return NextResponse.json(
-      {
-        success: false,
-        message: error instanceof Error ? error.message : "Internal Proxy Error",
-      },
-      { status: 500 }
-    );
+  const resumeId = parsePositiveMediaId(bodyOrError.resumeCv ?? bodyOrError.resumeCV);
+  if (resumeId !== undefined) {
+    data.resumeCv = resumeId;
   }
+
+  const transcriptId = parsePositiveMediaId(bodyOrError.transcript);
+  if (transcriptId !== undefined) {
+    data.transcript = transcriptId;
+  }
+
+  for (const key of Object.keys(data)) {
+    if (data[key] === undefined) delete data[key];
+  }
+
+  return forwardJsonToStrapi({
+    strapiPath: "/api/student-sponsorships",
+    payload: { data },
+    token: tokenOrError,
+    logLabel: "Student Sponsorship",
+    defaultSuccessMessage: "Application received.",
+  });
 }

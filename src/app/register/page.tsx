@@ -10,6 +10,10 @@ import {
   RegistrationError,
   ProjectStage,
 } from "@/lib/registrationsApi";
+import {
+  validateInvestorInput,
+  validateCompanyInput,
+} from "@/lib/registrationValidation";
 
 export default function RegisterPage() {
   const { t, lang } = useLanguage();
@@ -61,28 +65,36 @@ export default function RegisterPage() {
     e.preventDefault();
     if (isSubmitting) return;
 
+    const payload = {
+      companyName: investorFormData.companyName.trim(),
+      firstName: investorFormData.firstName.trim(),
+      lastName: investorFormData.lastName.trim(),
+      businessTitle: investorFormData.businessTitle.trim(),
+      city: investorFormData.city.trim(),
+      state: investorFormData.stateProvince.trim(),
+      country: investorFormData.country.trim(),
+      email: investorFormData.email.trim(),
+      phone: investorFormData.phone.trim(),
+      assetsUnderManagement: investorFormData.aum,
+      investorType: investorFormData.investorType,
+      tellUsAboutYourself: investorFormData.tellUsAboutYourself.trim(),
+      referral: investorFormData.referredBy.trim(),
+      newsletterOptIn: investorFormData.newsletterOptIn,
+    };
+
+    const validationErrors = validateInvestorInput(
+      payload as unknown as Record<string, unknown>
+    );
+    if (validationErrors.length > 0) {
+      setSubmitError(validationErrors.map((item) => item.message).join(" · "));
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError("");
 
     try {
-      const result = await submitInvestorRegistration({
-        companyName: investorFormData.companyName.trim(),
-        firstName: investorFormData.firstName.trim(),
-        lastName: investorFormData.lastName.trim(),
-        businessTitle: investorFormData.businessTitle.trim(),
-        city: investorFormData.city.trim(),
-        stateProvince: investorFormData.stateProvince.trim(),
-        state: investorFormData.stateProvince.trim(),
-        province: investorFormData.stateProvince.trim(),
-        country: investorFormData.country.trim(),
-        email: investorFormData.email.trim(),
-        phone: investorFormData.phone.trim(),
-        assetsUnderManagement: investorFormData.aum,
-        investorType: investorFormData.investorType,
-        tellUsAboutYourself: investorFormData.tellUsAboutYourself.trim(),
-        referredBy: investorFormData.referredBy.trim(),
-        signUpForNews: investorFormData.newsletterOptIn,
-      });
+      const result = await submitInvestorRegistration(payload);
 
       setRegistrationNumber(result.registrationNumber ?? "");
       setSubmitted(true);
@@ -120,33 +132,41 @@ export default function RegisterPage() {
     e.preventDefault();
     if (isSubmitting) return;
 
+    const locationString = [
+      companyFormData.city.trim(),
+      companyFormData.stateProvince.trim(),
+      companyFormData.country.trim(),
+    ].filter(Boolean).join(", ") || companyFormData.location.trim();
+
+    const payload = {
+      companyName: companyFormData.companyName.trim(),
+      marketCap: companyFormData.marketCap.trim(),
+      primaryExchangeTicker: companyFormData.ticker.trim(),
+      commodity: companyFormData.commodity.trim(),
+      projectStage: companyFormData.projectStage as ProjectStage,
+      city: companyFormData.city.trim(),
+      state: companyFormData.stateProvince.trim(),
+      country: companyFormData.country.trim(),
+      location: locationString,
+      email: companyFormData.email.trim(),
+      tellUsAboutYourself: companyFormData.tellUsAboutYourself.trim(),
+      referral: companyFormData.referredBy.trim(),
+      newsletterOptIn: companyFormData.newsletterOptIn,
+    };
+
+    const validationErrors = validateCompanyInput(
+      payload as unknown as Record<string, unknown>
+    );
+    if (validationErrors.length > 0) {
+      setSubmitError(validationErrors.map((item) => item.message).join(" · "));
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError("");
 
     try {
-      const locationString = [
-        companyFormData.city.trim(),
-        companyFormData.stateProvince.trim(),
-        companyFormData.country.trim(),
-      ].filter(Boolean).join(", ") || companyFormData.location.trim();
-
-      const result = await submitCompanyRegistration({
-        companyName: companyFormData.companyName.trim(),
-        marketCap: companyFormData.marketCap.trim(),
-        primaryExchangeTicker: companyFormData.ticker.trim(),
-        commodity: companyFormData.commodity.trim(),
-        projectStage: companyFormData.projectStage as ProjectStage,
-        city: companyFormData.city.trim(),
-        stateProvince: companyFormData.stateProvince.trim(),
-        state: companyFormData.stateProvince.trim(),
-        province: companyFormData.stateProvince.trim(),
-        country: companyFormData.country.trim(),
-        location: locationString,
-        email: companyFormData.email.trim(),
-        tellUsAboutYourself: companyFormData.tellUsAboutYourself.trim(),
-        referredBy: companyFormData.referredBy.trim(),
-        signUpForNews: companyFormData.newsletterOptIn,
-      });
+      const result = await submitCompanyRegistration(payload);
 
       setRegistrationNumber(result.registrationNumber ?? "");
       setSubmitted(true);
@@ -180,7 +200,10 @@ export default function RegisterPage() {
   };
 
   const selectTrack = (track: "investor" | "company") => {
+    if (isSubmitting) return;
     setActiveTrack(track);
+    setSubmitted(false);
+    setRegistrationNumber("");
     // The error banner is shared by both forms — don't carry it across.
     setSubmitError("");
   };
