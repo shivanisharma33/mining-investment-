@@ -211,7 +211,7 @@ export default function Hero() {
             width={400}
             height={400}
             priority
-            className="object-contain w-auto h-[100px] xs:h-[120px] sm:h-[150px] md:h-[180px] lg:h-[210px] xl:h-[230px] 2xl:h-[250px] drop-shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+            className="object-contain w-auto h-[clamp(150px,28vh,200px)] sm:h-[clamp(180px,30vh,260px)] md:h-[clamp(200px,32vh,300px)] lg:h-[clamp(220px,33vh,340px)] 2xl:h-[clamp(240px,34vh,380px)] drop-shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
           />
         </div>
 

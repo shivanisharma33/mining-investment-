@@ -6,114 +6,18 @@ import GetInTouchCTA from "@/components/GetInTouchCTA";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
 
-/* ─── Gallery tiles including Photo 2 to 10 ─── */
-const galleryTiles = [
-  {
-    img: "/photo-2.webp",
-    labelKey: "media-tile-photo-2",
-    labelDefault: "Keynote & Executive Fireside Discussions",
-  },
-  {
-    img: "/photo-3.webp",
-    labelKey: "media-tile-photo-3",
-    labelDefault: "Global Mining Leaders Collaboration & Strategic Sessions",
-  },
-  {
-    img: "/photo-4.webp",
-    labelKey: "media-tile-photo-4",
-    labelDefault: "High-Level Networking & 1-on-1 Meetings",
-  },
-  {
-    img: "/photo-5.webp",
-    labelKey: "media-tile-photo-5",
-    labelDefault: "Industry Innovation, ESG Leadership & Diversity in Mining",
-  },
-  {
-    img: "/photo-6.webp",
-    labelKey: "media-tile-photo-6",
-    labelDefault: "Exploration Community & Institutional Capital Discussions",
-  },
-  {
-    img: "/photo-7.webp",
-    labelKey: "media-tile-photo-7",
-    labelDefault: "Premier Tier-1 Global Conference Floor Experience",
-  },
-  {
-    img: "/photo-8.webp",
-    labelKey: "media-tile-photo-8",
-    labelDefault: "Delegates, Investors & Mining Executives Exchange",
-  },
-  {
-    img: "/photo-9.webp",
-    labelKey: "media-tile-photo-9",
-    labelDefault: "Industry Keynote & Market Strategy Showcase",
-  },
-  {
-    img: "/photo-10.webp",
-    labelKey: "media-tile-photo-10",
-    labelDefault: "SHE-Co Initiative Community Engagement",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/dab2da2f-ef86-4d9d-b2cb-43ceb53bd983/DSC00774.jpg",
-    labelKey: "media-tile-conference-floor",
-    labelDefault: "Conference Floor",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/4326bafc-0ccb-4261-b8b1-fa6e2f465a9a/DSC00126.jpg",
-    labelKey: "media-tile-keynote-speakers",
-    labelDefault: "Keynote Speakers",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/40f4782a-7966-4213-851f-4a3aca6be7fe/DSC00269.jpg",
-    labelKey: "media-tile-networking-events",
-    labelDefault: "Networking Events",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/f28a975d-7c53-4724-b186-5364a5d65adb/DSC00507.jpg",
-    labelKey: "media-tile-student-program",
-    labelDefault: "Student Program Gallery",
-    featured: true,
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/558e4c7e-7266-4cf0-bc1c-24f5c9f67b1f/DSC00686.jpg",
-    labelKey: "media-tile-sheco-events",
-    labelDefault: "SHE-CO Events",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/081e3e9a-8f21-4527-95b9-5c60b7edaa52/DSC00729.jpg",
-    labelKey: "media-tile-conference-sessions",
-    labelDefault: "Conference Sessions",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/2856599c-2aef-4b3b-b963-eabc646e2726/DSC00745.jpg",
-    labelKey: "media-tile-panel-discussions",
-    labelDefault: "Panel Discussions",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/c3f6875e-2b5f-487e-aad3-651ed8259f36/DSC01292.jpg",
-    labelKey: "media-tile-industry-leaders",
-    labelDefault: "Industry Leaders",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/89a3610e-4c5a-4aaa-988c-844f65a2cfeb/DSC01558.jpg",
-    labelKey: "media-tile-welcome-reception",
-    labelDefault: "Welcome Reception",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/cdec1516-d6a3-4c7b-9560-42b609d0b210/DSC01828.jpg",
-    labelKey: "media-tile-event-highlights",
-    labelDefault: "THE Event Highlights",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/74684f59-c1d4-405c-a7b0-981e8fa31184/DSC00104.jpg",
-    labelKey: "media-tile-investor-meetings",
-    labelDefault: "Investor Meetings",
-  },
-  {
-    img: "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/1dd38bad-bcd7-4007-8ae6-9c1fb9b2df6f/DSC05529.jpg",
-    labelKey: "media-tile-event-memories",
-    labelDefault: "THE Event Memories",
-  },
+/* ─── Gallery photos — THE Mining Investment Event 2026 (source: public/Gallery Photos copy, in folder order) ─── */
+const galleryTiles: { img: string; featured?: boolean }[] = [
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_GOLF-7.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_GOLF-13.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_GOLF-16.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_MAIN EVENT-4.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_MAIN EVENT-20.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_MAIN EVENT-39.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 3_MAIN EVENT-91.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 3_STUDENTS-6.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 4_MAIN EVENT-10.jpg" },
+  { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 4_MAIN EVENT-58.jpg" },
 ];
 
 /* ─── Day 1 to Day 3 Playlists Data matching YouTube Shelf Interface ─── */

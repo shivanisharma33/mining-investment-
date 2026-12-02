@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import HeroSplash from "@/components/HeroSplash";
 import StatsAndGlimpse from "@/components/StatsAndGlimpse";
 import ProgramsGrid from "@/components/ProgramsGrid";
 import SnapshotReportSection from "@/components/SnapshotReportSection";
@@ -12,6 +13,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      <HeroSplash />
       <Navbar />
       <main className="flex flex-col flex-grow w-full">
         <Hero />

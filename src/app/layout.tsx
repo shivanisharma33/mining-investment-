@@ -54,6 +54,11 @@ export default function RootLayout({
                   localStorage.setItem('theme', 'dark');
                   document.documentElement.classList.add('dark');
                 } catch (e) {}
+                try {
+                  if (sessionStorage.getItem('tmie-splash-seen')) {
+                    document.documentElement.classList.add('splash-seen');
+                  }
+                } catch (e) {}
               })();
             `,
           }}
