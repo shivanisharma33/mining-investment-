@@ -64,6 +64,7 @@ const partnerData: Record<Exclude<TierKey, "ALL">, PartnerItem[]> = {
     { name: "RefinedSubstance", logo: "/sponsors/trimmed/refinedsubstance.png", aspect: "wide" },
     { name: "Mining Hub", logo: "/sponsors/trimmed/mining_hub.png", aspect: "square", isTbd: true },
     { name: "DEL Communications", logo: "/sponsors/trimmed/del_communications.png", aspect: "square", isTbd: true },
+    { name: "WorldOils", logo: "/sponsors/trimmed/worldoils.jpeg", aspect: "wide" },
   ],
 };
 
