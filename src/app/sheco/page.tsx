@@ -370,7 +370,7 @@ export default function SheCoPage() {
                     onClick={() => setSelectedYear(yr)}
                     className={`px-4 py-2 rounded-xl text-xs font-black tracking-wider uppercase transition-all cursor-pointer ${selectedYear === yr
                         ? "bg-[#C6112F] text-white shadow-md shadow-[#C6112F]/20 scale-105"
-                        : "bg-neutral-100 dark:bg-[#182032] border border-neutral-200 dark:border-slate-800 text-neutral-700 dark:text-slate-300 hover:border-[#C6112F]"
+                        : "bg-neutral-100 dark:bg-[#182032] border border-neutral-200 dark:border-slate-800 text-neutral-700 dark:text-slate-300"
                       }`}
                   >
                     {yr === "ALL" ? (isFr ? "Tous les ans" : "All Years") : yr}
@@ -384,7 +384,7 @@ export default function SheCoPage() {
               {filteredDonations.map((item) => (
                 <div
                   key={item.year}
-                  className="bg-neutral-50 dark:bg-[#182032] border border-neutral-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-2xl hover:border-[#C6112F]/40 transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-neutral-50 dark:bg-[#182032] border border-neutral-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -400,7 +400,7 @@ export default function SheCoPage() {
                       {isFr ? item.categoryFr : item.category}
                     </span>
 
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#1a1f2c] dark:text-white mb-2 group-hover:text-[#C6112F] transition-colors">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#1a1f2c] dark:text-white mb-2 transition-colors">
                       {item.title}
                     </h3>
 

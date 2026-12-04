@@ -289,11 +289,11 @@ export default function Navbar() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative py-1 text-[11px] lg:text-[13px] xl:text-[14.5px] 2xl:text-[16px] font-extrabold tracking-tight lg:tracking-normal xl:tracking-wide 2xl:tracking-wider whitespace-nowrap uppercase transition-colors duration-200 group inline-flex items-center gap-1 xl:gap-1.5 2xl:gap-1.5 text-neutral-900 dark:text-slate-100 hover:text-[#C6112F] dark:hover:text-[#C6112F] shrink-0"
+                  className="relative py-1 text-[11px] lg:text-[13px] xl:text-[14.5px] 2xl:text-[16px] font-extrabold tracking-tight lg:tracking-normal xl:tracking-wide 2xl:tracking-wider whitespace-nowrap uppercase transition-colors duration-200 group inline-flex items-center gap-1 xl:gap-1.5 2xl:gap-1.5 text-neutral-900 dark:text-slate-100 shrink-0"
                 >
                   <span className="whitespace-nowrap">{link.name}</span>
                   <svg
-                    className="w-3 h-3 lg:w-3.5 lg:h-3.5 2xl:w-3.5 2xl:h-3.5 text-neutral-400 group-hover:text-[#C6112F] transition-colors shrink-0"
+                    className="w-3 h-3 lg:w-3.5 lg:h-3.5 2xl:w-3.5 2xl:h-3.5 text-neutral-400 transition-colors shrink-0"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2.5"
@@ -306,7 +306,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   href={link.href}
-                  className={`relative py-1 text-[11px] lg:text-[13px] xl:text-[14.5px] 2xl:text-[16px] font-extrabold tracking-tight lg:tracking-normal xl:tracking-wide 2xl:tracking-wider whitespace-nowrap uppercase transition-colors duration-200 group inline-flex items-center gap-1 xl:gap-1.5 2xl:gap-1.5 shrink-0 ${isLinkActive(link.href) ? "text-[#C6112F]" : "text-neutral-900 dark:text-slate-100 hover:text-[#C6112F] dark:hover:text-[#C6112F]"
+                  className={`relative py-1 text-[11px] lg:text-[13px] xl:text-[14.5px] 2xl:text-[16px] font-extrabold tracking-tight lg:tracking-normal xl:tracking-wide 2xl:tracking-wider whitespace-nowrap uppercase transition-colors duration-200 group inline-flex items-center gap-1 xl:gap-1.5 2xl:gap-1.5 shrink-0 ${isLinkActive(link.href) ? "text-[#C6112F]" : "text-neutral-900 dark:text-slate-100"
                     }`}
                 >
                   <span className="whitespace-nowrap">{link.name}</span>
@@ -348,9 +348,9 @@ export default function Navbar() {
                               href={item.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-start gap-3.5 p-3 rounded-lg hover:bg-[#fef2f2] dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item"
+                              className="flex items-start gap-3.5 p-3 rounded-lg dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item hover:brightness-95"
                             >
-                              <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 group-hover/item:bg-[#C6112F] group-hover/item:text-white group-hover/item:border-[#C6112F] transition-all duration-200 shrink-0 mt-0.5">
+                              <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 transition-all duration-200 shrink-0 mt-0.5 group-hover/item:brightness-95">
                                 {item.icon}
                               </div>
                               <div className="flex flex-col">
@@ -368,9 +368,9 @@ export default function Navbar() {
                           <Link
                             key={item.titleKey}
                             href={item.href}
-                            className="flex items-start gap-3.5 p-3 rounded-lg hover:bg-[#fef2f2] dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item"
+                            className="flex items-start gap-3.5 p-3 rounded-lg dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item hover:brightness-95"
                           >
-                            <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 group-hover/item:bg-[#C6112F] group-hover/item:text-white group-hover/item:border-[#C6112F] transition-all duration-200 shrink-0 mt-0.5">
+                            <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 transition-all duration-200 shrink-0 mt-0.5 group-hover/item:brightness-95">
                               {item.icon}
                             </div>
                             <div className="flex flex-col">
@@ -403,9 +403,9 @@ export default function Navbar() {
                               href={item.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-start gap-3.5 p-3 rounded-lg hover:bg-[#fef2f2] dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item"
+                              className="flex items-start gap-3.5 p-3 rounded-lg dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item hover:brightness-95"
                             >
-                              <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 group-hover/item:bg-[#C6112F] group-hover/item:text-white group-hover/item:border-[#C6112F] transition-all duration-200 shrink-0 mt-0.5">
+                              <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 transition-all duration-200 shrink-0 mt-0.5 group-hover/item:brightness-95">
                                 {item.icon}
                               </div>
                               <div className="flex flex-col">
@@ -426,9 +426,9 @@ export default function Navbar() {
                           <Link
                             key={item.titleKey}
                             href={item.href}
-                            className="flex items-start gap-3.5 p-3 rounded-lg hover:bg-[#fef2f2] dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item"
+                            className="flex items-start gap-3.5 p-3 rounded-lg dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item hover:brightness-95"
                           >
-                            <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 group-hover/item:bg-[#C6112F] group-hover/item:text-white group-hover/item:border-[#C6112F] transition-all duration-200 shrink-0 mt-0.5">
+                            <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 transition-all duration-200 shrink-0 mt-0.5 group-hover/item:brightness-95">
                               {item.icon}
                             </div>
                             <div className="flex flex-col">
@@ -461,9 +461,9 @@ export default function Navbar() {
                               href={item.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-start gap-3.5 p-3 rounded-lg hover:bg-[#fef2f2] dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item"
+                              className="flex items-start gap-3.5 p-3 rounded-lg dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item hover:brightness-95"
                             >
-                              <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 group-hover/item:bg-[#C6112F] group-hover/item:text-white group-hover/item:border-[#C6112F] transition-all duration-200 shrink-0 mt-0.5">
+                              <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 transition-all duration-200 shrink-0 mt-0.5 group-hover/item:brightness-95">
                                 {item.icon}
                               </div>
                               <div className="flex flex-col">
@@ -481,9 +481,9 @@ export default function Navbar() {
                           <Link
                             key={item.titleKey}
                             href={item.href}
-                            className="flex items-start gap-3.5 p-3 rounded-lg hover:bg-[#fef2f2] dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item"
+                            className="flex items-start gap-3.5 p-3 rounded-lg dark:hover:bg-zinc-800/80 transition-colors duration-200 group/item hover:brightness-95"
                           >
-                            <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 group-hover/item:bg-[#C6112F] group-hover/item:text-white group-hover/item:border-[#C6112F] transition-all duration-200 shrink-0 mt-0.5">
+                            <div className="w-10 h-10 rounded-lg bg-[#f4f7fa] dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center text-neutral-600 dark:text-zinc-300 transition-all duration-200 shrink-0 mt-0.5 group-hover/item:brightness-95">
                               {item.icon}
                             </div>
                             <div className="flex flex-col">
@@ -513,7 +513,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             title="THE NOBLE MINING INVESTMENT CONFERENCE"
-            className="inline-flex px-2 py-1.5 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-neutral-900 hover:bg-[#C6112F] dark:bg-zinc-800 dark:hover:bg-[#C6112F] text-white text-[9.5px] sm:text-[10px] md:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap"
+            className="inline-flex px-2 py-1.5 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-neutral-900 dark:bg-zinc-800 text-white text-[9.5px] sm:text-[10px] md:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap hover:brightness-95"
           >
             <span className="hidden 2xl:inline">{t("nav-noble-btn", "THE NOBLE MINING INVESTMENT CONFERENCE")}</span>
             <span className="hidden md:inline 2xl:hidden">NOBLE CONFERENCE</span>
@@ -544,7 +544,7 @@ export default function Navbar() {
               onClick={() => setLang("EN")}
               className={`px-2 sm:px-2.5 xl:px-2.5 2xl:px-3 h-full rounded-full text-[10px] sm:text-[11px] xl:text-[11.5px] 2xl:text-xs font-extrabold tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center ${lang === "EN"
                 ? "bg-[#C6112F] text-white shadow-xs"
-                : "text-neutral-700 dark:text-slate-300 hover:text-[#C6112F] dark:hover:text-[#C6112F]"
+                : "text-neutral-700 dark:text-slate-300"
                 }`}
               aria-label="Switch to English"
               title="English"
@@ -556,7 +556,7 @@ export default function Navbar() {
               onClick={() => setLang("FR")}
               className={`px-2 sm:px-2.5 xl:px-2.5 2xl:px-3 h-full rounded-full text-[10px] sm:text-[11px] xl:text-[11.5px] 2xl:text-xs font-extrabold tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center ${lang === "FR"
                 ? "bg-[#C6112F] text-white shadow-xs"
-                : "text-neutral-700 dark:text-slate-300 hover:text-[#C6112F] dark:hover:text-[#C6112F]"
+                : "text-neutral-700 dark:text-slate-300"
                 }`}
               aria-label="Passer en Français"
               title="Français"
@@ -568,7 +568,7 @@ export default function Navbar() {
           {/* Mobile Menu Hamburger Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden w-10 h-10 rounded-xl flex items-center justify-center text-neutral-800 dark:text-slate-100 hover:text-[#C6112F] hover:bg-neutral-100 dark:hover:bg-slate-800 border border-neutral-200/80 dark:border-slate-700/80 focus:outline-none transition-all cursor-pointer shrink-0 shadow-2xs"
+            className="lg:hidden w-10 h-10 rounded-xl flex items-center justify-center text-neutral-800 dark:text-slate-100 hover:bg-neutral-100 dark:hover:bg-slate-800 border border-neutral-200/80 dark:border-slate-700/80 focus:outline-none transition-all cursor-pointer shrink-0 shadow-2xs"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
@@ -616,7 +616,7 @@ export default function Navbar() {
                   onClick={() => setLang("EN")}
                   className={`px-3 py-1 rounded-full text-xs font-extrabold tracking-wider transition-all cursor-pointer ${lang === "EN"
                     ? "bg-[#C6112F] text-white shadow-xs"
-                    : "text-neutral-700 dark:text-slate-300 hover:text-[#C6112F]"
+                    : "text-neutral-700 dark:text-slate-300"
                     }`}
                 >
                   English
@@ -626,7 +626,7 @@ export default function Navbar() {
                   onClick={() => setLang("FR")}
                   className={`px-3 py-1 rounded-full text-xs font-extrabold tracking-wider transition-all cursor-pointer ${lang === "FR"
                     ? "bg-[#C6112F] text-white shadow-xs"
-                    : "text-neutral-700 dark:text-slate-300 hover:text-[#C6112F]"
+                    : "text-neutral-700 dark:text-slate-300"
                     }`}
                 >
                   Français
@@ -649,7 +649,7 @@ export default function Navbar() {
                           }}
                           className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-extrabold tracking-wider uppercase transition-colors cursor-pointer ${active
                             ? "text-[#C6112F] bg-[#C6112F]/5"
-                            : "text-neutral-800 dark:text-slate-100 hover:text-[#C6112F] hover:bg-neutral-100 dark:hover:bg-slate-800/60"
+                            : "text-neutral-800 dark:text-slate-100 hover:bg-neutral-100 dark:hover:bg-slate-800/60"
                             }`}
                         >
                           <span>{link.name}</span>
@@ -682,7 +682,7 @@ export default function Navbar() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => setIsOpen(false)}
-                                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#fef2f2] dark:hover:bg-slate-800/80 transition-colors"
+                                    className="flex items-start gap-3 p-2.5 rounded-xl dark:hover:bg-slate-800/80 transition-colors hover:brightness-95"
                                   >
                                     <div className="w-8 h-8 rounded-lg bg-[#f4f7fa] dark:bg-slate-800 text-[#C6112F] flex items-center justify-center shrink-0 mt-0.5">
                                       {item.icon}
@@ -705,7 +705,7 @@ export default function Navbar() {
                                   onClick={() => setIsOpen(false)}
                                   className={`flex items-start gap-3 p-2.5 rounded-xl transition-colors ${isSubActive
                                     ? "bg-[#C6112F]/10 text-[#C6112F]"
-                                    : "hover:bg-[#fef2f2] dark:hover:bg-slate-800/80"
+                                    : "dark:hover:bg-slate-800/80 hover:brightness-95"
                                     }`}
                                 >
                                   <div className="w-8 h-8 rounded-lg bg-[#f4f7fa] dark:bg-slate-800 text-[#C6112F] flex items-center justify-center shrink-0 mt-0.5">
@@ -738,7 +738,7 @@ export default function Navbar() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => setIsOpen(false)}
-                                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#fef2f2] dark:hover:bg-slate-800/80 transition-colors"
+                                    className="flex items-start gap-3 p-2.5 rounded-xl dark:hover:bg-slate-800/80 transition-colors hover:brightness-95"
                                   >
                                     <div className="w-8 h-8 rounded-lg bg-[#f4f7fa] dark:bg-slate-800 text-[#C6112F] flex items-center justify-center shrink-0 mt-0.5">
                                       {item.icon}
@@ -764,7 +764,7 @@ export default function Navbar() {
                                   onClick={() => setIsOpen(false)}
                                   className={`flex items-start gap-3 p-2.5 rounded-xl transition-colors ${isSubActive
                                     ? "bg-[#C6112F]/10 text-[#C6112F]"
-                                    : "hover:bg-[#fef2f2] dark:hover:bg-slate-800/80"
+                                    : "dark:hover:bg-slate-800/80 hover:brightness-95"
                                     }`}
                                 >
                                   <div className="w-8 h-8 rounded-lg bg-[#f4f7fa] dark:bg-slate-800 text-[#C6112F] flex items-center justify-center shrink-0 mt-0.5">
@@ -790,7 +790,7 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setIsOpen(false)}
-                        className="px-3.5 py-3 rounded-xl text-sm font-extrabold tracking-wider uppercase transition-colors flex items-center justify-between text-neutral-800 dark:text-slate-100 hover:text-[#C6112F] hover:bg-neutral-100 dark:hover:bg-slate-800/60"
+                        className="px-3.5 py-3 rounded-xl text-sm font-extrabold tracking-wider uppercase transition-colors flex items-center justify-between text-neutral-800 dark:text-slate-100 hover:bg-neutral-100 dark:hover:bg-slate-800/60"
                       >
                         <span>{link.name}</span>
                         <svg
@@ -808,7 +808,7 @@ export default function Navbar() {
                         onClick={() => setIsOpen(false)}
                         className={`px-3.5 py-3 rounded-xl text-sm font-extrabold tracking-wider uppercase transition-colors block ${active
                           ? "text-[#C6112F] bg-[#C6112F]/10"
-                          : "text-neutral-800 dark:text-slate-100 hover:text-[#C6112F] hover:bg-neutral-100 dark:hover:bg-slate-800/60"
+                          : "text-neutral-800 dark:text-slate-100 hover:bg-neutral-100 dark:hover:bg-slate-800/60"
                           }`}
                       >
                         {link.name}
@@ -827,7 +827,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
-                  className="w-full sm:w-1/2 py-3 px-3 rounded-xl bg-neutral-900 hover:bg-[#C6112F] dark:bg-zinc-800 dark:hover:bg-[#C6112F] text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-center flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer whitespace-nowrap overflow-hidden"
+                  className="w-full sm:w-1/2 py-3 px-3 rounded-xl bg-neutral-900 dark:bg-zinc-800 text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-center flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer whitespace-nowrap overflow-hidden hover:brightness-95"
                 >
                   <span className="truncate">THE NOBLE MINING INVESTMENT CONFERENCE</span>
                   <svg className="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

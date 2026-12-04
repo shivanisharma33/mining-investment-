@@ -517,7 +517,7 @@ figcaption {
 .dark .card-shimmer::before {
   background: linear-gradient(60deg,
       transparent 30%,
-      rgba(198, 17, 47, 0.18) 50%,
+      rgba(255, 255, 255, 0.08) 50%,
       transparent 70%);
 }
 
@@ -531,13 +531,11 @@ figcaption {
 
 .interactive-card:hover {
   transform: translateY(-6px) scale(1.015);
-  box-shadow: 0 20px 35px -8px rgba(198, 17, 47, 0.18), 0 10px 15px -5px rgba(0, 0, 0, 0.08);
-  border-color: rgba(198, 17, 47, 0.7);
+  box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.14), 0 10px 15px -5px rgba(0, 0, 0, 0.08);
 }
 
 .dark .interactive-card:hover {
-  box-shadow: 0 20px 40px -8px rgba(198, 17, 47, 0.3), 0 10px 20px -5px rgba(0, 0, 0, 0.6);
-  border-color: rgba(198, 17, 47, 0.8);
+  box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.55), 0 10px 20px -5px rgba(0, 0, 0, 0.6);
 }
 
 /* Pulsing Red Glow */

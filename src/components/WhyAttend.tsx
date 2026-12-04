@@ -149,7 +149,7 @@ export default function WhyAttend() {
               {steps.map((step, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] hover:border-[#C6112F] shadow-2xs hover:shadow-[0_12px_28px_rgba(198,17,47,0.14)] dark:hover:shadow-[0_12px_28px_rgba(198,17,47,0.25)] hover:-translate-y-1 transition-all duration-300 card-shimmer group cursor-pointer"
+                  className="flex items-start gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] shadow-2xs hover:shadow-[0_12px_28px_rgba(198,17,47,0.14)] dark:hover:shadow-[0_12px_28px_rgba(198,17,47,0.25)] hover:-translate-y-1 transition-all duration-300 card-shimmer group cursor-pointer"
                 >
                   <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#C6112F] text-white flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#a80d26] group-hover:shadow-[0_0_15px_rgba(198,17,47,0.5)] mt-0.5">
                     {step.number}

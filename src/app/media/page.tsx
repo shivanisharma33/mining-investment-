@@ -814,13 +814,13 @@ export default function MediaPage() {
                       <div className="mt-2.5 flex items-center gap-2">
                         <button
                           onClick={() => setShowMoreDesc(!showMoreDesc)}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#C6112F]/10 hover:bg-[#C6112F] text-[#C6112F] hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-2xs group"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#C6112F]/10 text-[#C6112F] hover:brightness-95 font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-2xs group"
                           title={showMoreDesc ? (isFr ? "Réduire la description" : "Collapse description") : (isFr ? "Afficher toute la description" : "Show full description")}
                         >
                           {showMoreDesc ? (
                             <>
                               <span>{isFr ? "AFFICHER MOINS" : "SHOW LESS"}</span>
-                              <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#C6112F] group-hover:bg-white text-white group-hover:text-[#C6112F] text-[10px] font-black leading-none transition-colors">✕</span>
+                              <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#C6112F] group-hover:bg-white text-white text-[10px] font-black leading-none transition-colors">✕</span>
                             </>
                           ) : (
                             <>
@@ -909,7 +909,7 @@ export default function MediaPage() {
                     href="https://www.youtube.com/@VIDCONFERENCES"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2 px-4 rounded-lg border border-[#C6112F] text-[#C6112F] hover:bg-[#C6112F] hover:text-white font-bold text-xs uppercase tracking-wider text-center transition-colors block"
+                    className="w-full py-2 px-4 rounded-lg border border-[#C6112F] text-[#C6112F] font-bold text-xs uppercase tracking-wider text-center transition-colors block hover:brightness-95"
                   >
                     VIEW FULL PLAYLIST
                   </a>
@@ -958,14 +958,14 @@ export default function MediaPage() {
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); prevImage(); }}
-            className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-[#C6112F]/80 text-white flex items-center justify-center text-2xl transition-all z-10 cursor-pointer"
+            className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center text-2xl transition-all z-10 cursor-pointer hover:brightness-95"
             aria-label="Previous image"
           >
             ‹
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); nextImage(); }}
-            className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-[#C6112F]/80 text-white flex items-center justify-center text-2xl transition-all z-10 cursor-pointer"
+            className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center text-2xl transition-all z-10 cursor-pointer hover:brightness-95"
             aria-label="Next image"
           >
             ›

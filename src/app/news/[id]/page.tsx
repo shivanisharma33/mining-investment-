@@ -402,9 +402,9 @@ export default function SingleNewsDetailPage() {
 
             {/* Breadcrumb Navigation */}
             <nav className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-zinc-400 flex-wrap">
-              <a href="/" className="hover:text-[#C6112F] transition-colors">{t("nav-home", "Home")}</a>
+              <a href="/" className="transition-colors">{t("nav-home", "Home")}</a>
               <span>&lt;</span>
-              <a href="/news" className="hover:text-[#C6112F] transition-colors">News & Media</a>
+              <a href="/news" className="transition-colors">News & Media</a>
               <span>&lt;</span>
               <span className="text-neutral-900 dark:text-white font-extrabold truncate max-w-[200px]">{headline}</span>
             </nav>
@@ -560,7 +560,7 @@ export default function SingleNewsDetailPage() {
                       <span className="text-[10px] font-bold text-[#C6112F] uppercase tracking-wider block mb-1">
                         {rel.tagCategory}
                       </span>
-                      <h4 className="text-sm font-extrabold text-neutral-900 dark:text-white group-hover:text-[#C6112F] transition-colors leading-snug line-clamp-2 mb-2">
+                      <h4 className="text-sm font-extrabold text-neutral-900 dark:text-white transition-colors leading-snug line-clamp-2 mb-2">
                         {relTitle}
                       </h4>
                     </div>

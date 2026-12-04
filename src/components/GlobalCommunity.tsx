@@ -103,7 +103,7 @@ export default function GlobalCommunity() {
                 {stat.icon}
               </div>
               <div className="flex flex-col text-left leading-none">
-                <span className="text-xl xs:text-2xl sm:text-3xl font-black text-neutral-900 dark:text-slate-100 leading-none mb-1 group-hover:text-[#C6112F] transition-colors duration-300">
+                <span className="text-xl xs:text-2xl sm:text-3xl font-black text-neutral-900 dark:text-slate-100 leading-none mb-1 transition-colors duration-300">
                   {stat.number}
                 </span>
                 <span className="text-[#C6112F] font-bold text-[10px] sm:text-xs tracking-wider uppercase leading-tight">

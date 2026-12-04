@@ -312,7 +312,7 @@ export default function FlipbookViewer({
             <button
               onClick={onBack}
               aria-label={isFr ? "Retour" : "Back"}
-              className="shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] text-neutral-700 dark:text-slate-300 hover:bg-[#C6112F] hover:text-white hover:border-[#C6112F] flex items-center justify-center transition-all cursor-pointer"
+              className="shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] text-neutral-700 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer hover:brightness-95"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
@@ -343,7 +343,7 @@ export default function FlipbookViewer({
             <button
               onClick={onClose}
               aria-label={isFr ? "Fermer" : "Close"}
-              className="w-9 h-9 rounded-xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] text-neutral-700 dark:text-slate-300 hover:bg-[#C6112F] hover:text-white hover:border-[#C6112F] flex items-center justify-center transition-all cursor-pointer"
+              className="w-9 h-9 rounded-xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] text-neutral-700 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer hover:brightness-95"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -441,7 +441,7 @@ export default function FlipbookViewer({
               <button
                 onClick={goPrev}
                 disabled={atStart}
-                className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] text-neutral-800 dark:text-slate-200 text-[11px] font-black uppercase tracking-wider transition-all shadow-2xs hover:bg-[#C6112F] hover:text-white hover:border-[#C6112F] disabled:opacity-40 disabled:pointer-events-none cursor-pointer inline-flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#0e1626] border border-neutral-200/90 dark:border-[#233049] text-neutral-800 dark:text-slate-200 text-[11px] font-black uppercase tracking-wider transition-all shadow-2xs disabled:opacity-40 disabled:pointer-events-none cursor-pointer inline-flex items-center gap-2 hover:brightness-95"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />

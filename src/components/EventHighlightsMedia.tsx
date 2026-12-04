@@ -71,7 +71,7 @@ export default function EventHighlightsMedia() {
           {/* Main Featured Photo (PHOTO2) */}
           <div
             onClick={() => setActiveIndex(0)}
-            className="lg:col-span-8 group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_15px_35px_rgba(198,17,47,0.25)] hover:border-[#C6112F] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+            className="lg:col-span-8 group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_15px_35px_rgba(198,17,47,0.25)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
           >
             <img
               src={photos[0].src}
@@ -86,7 +86,7 @@ export default function EventHighlightsMedia() {
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-4 sm:gap-5 justify-between">
             <div
               onClick={() => setActiveIndex(1)}
-              className="flex-1 group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_12px_28px_rgba(198,17,47,0.2)] hover:border-[#C6112F] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+              className="flex-1 group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_12px_28px_rgba(198,17,47,0.2)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >
               <img
                 src={photos[1].src}
@@ -99,7 +99,7 @@ export default function EventHighlightsMedia() {
 
             <div
               onClick={() => setActiveIndex(2)}
-              className="flex-1 group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_12px_28px_rgba(198,17,47,0.2)] hover:border-[#C6112F] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+              className="flex-1 group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_12px_28px_rgba(198,17,47,0.2)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >
               <img
                 src={photos[2].src}
@@ -119,7 +119,7 @@ export default function EventHighlightsMedia() {
             <div
               key={i}
               onClick={() => setActiveIndex(i + 3)}
-              className="group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_12px_28px_rgba(198,17,47,0.2)] hover:border-[#C6112F] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+              className="group relative w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-[#233049] bg-neutral-900 shadow-md hover:shadow-[0_12px_28px_rgba(198,17,47,0.2)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >
               <img
                 src={photo.src}
@@ -144,7 +144,7 @@ export default function EventHighlightsMedia() {
           {/* Close Button */}
           <button
             onClick={handleClose}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C6112F] text-white flex items-center justify-center transition-colors z-20 cursor-pointer"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center transition-colors z-20 cursor-pointer hover:brightness-95"
             aria-label="Close photo view"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -158,7 +158,7 @@ export default function EventHighlightsMedia() {
               e.stopPropagation();
               handlePrev();
             }}
-            className="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C6112F] text-white flex items-center justify-center transition-colors z-20 cursor-pointer"
+            className="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center transition-colors z-20 cursor-pointer hover:brightness-95"
             aria-label="Previous photo"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -172,7 +172,7 @@ export default function EventHighlightsMedia() {
               e.stopPropagation();
               handleNext();
             }}
-            className="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C6112F] text-white flex items-center justify-center transition-colors z-20 cursor-pointer"
+            className="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center transition-colors z-20 cursor-pointer hover:brightness-95"
             aria-label="Next photo"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">

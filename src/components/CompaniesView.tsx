@@ -497,7 +497,7 @@ export default function CompaniesView({
                 className={`w-full sm:w-auto bg-white dark:bg-zinc-800/90 border rounded-xl py-2.5 px-3 pr-7 text-xs sm:text-[13px] font-extrabold focus:outline-none focus:border-[#C6112F] focus:ring-2 focus:ring-[#C6112F]/15 cursor-pointer shadow-2xs transition-all appearance-none ${
                   sortField
                     ? "border-[#C6112F] text-[#C6112F] dark:text-[#ff4d6d]"
-                    : "border-neutral-300/90 dark:border-zinc-700 text-neutral-900 dark:text-white hover:border-[#C6112F]"
+                    : "border-neutral-300/90 dark:border-zinc-700 text-neutral-900 dark:text-white"
                 }`}
               >
                 <option value="default">{isFr ? "Trier : Par défaut" : "Sort: Default Order"}</option>
@@ -532,7 +532,7 @@ export default function CompaniesView({
                 className={`w-full sm:w-auto bg-white dark:bg-zinc-800/90 border rounded-xl py-2.5 px-3 pr-7 text-xs sm:text-[13px] font-extrabold focus:outline-none focus:border-[#C6112F] focus:ring-2 focus:ring-[#C6112F]/15 cursor-pointer shadow-2xs transition-all appearance-none ${
                   selectedExchange !== "ALL"
                     ? "border-[#C6112F] text-[#C6112F] dark:text-[#ff4d6d]"
-                    : "border-neutral-300/90 dark:border-zinc-700 text-neutral-900 dark:text-white hover:border-[#C6112F]"
+                    : "border-neutral-300/90 dark:border-zinc-700 text-neutral-900 dark:text-white"
                 }`}
               >
                 {exchangeOptions.map((ex) => (
@@ -561,7 +561,7 @@ export default function CompaniesView({
                 className={`w-full sm:w-auto bg-white dark:bg-zinc-800/90 border rounded-xl py-2.5 px-3 pr-7 text-xs sm:text-[13px] font-extrabold focus:outline-none focus:border-[#C6112F] focus:ring-2 focus:ring-[#C6112F]/15 cursor-pointer shadow-2xs transition-all appearance-none ${
                   selectedLocation !== "ALL"
                     ? "border-[#C6112F] text-[#C6112F] dark:text-[#ff4d6d]"
-                    : "border-neutral-300/90 dark:border-zinc-700 text-neutral-900 dark:text-white hover:border-[#C6112F]"
+                    : "border-neutral-300/90 dark:border-zinc-700 text-neutral-900 dark:text-white"
                 }`}
               >
                 {regionOptions.map((rg) => (
@@ -589,7 +589,7 @@ export default function CompaniesView({
                   setSelectedYear(Number(e.target.value));
                   resetFilters();
                 }}
-                className="w-full sm:w-auto bg-white dark:bg-zinc-800/90 border border-neutral-300/90 dark:border-zinc-700 rounded-xl py-2.5 px-3 pr-7 text-xs sm:text-[13px] font-extrabold text-neutral-900 dark:text-white focus:outline-none focus:border-[#C6112F] focus:ring-2 focus:ring-[#C6112F]/15 cursor-pointer shadow-2xs transition-all hover:border-[#C6112F] appearance-none"
+                className="w-full sm:w-auto bg-white dark:bg-zinc-800/90 border border-neutral-300/90 dark:border-zinc-700 rounded-xl py-2.5 px-3 pr-7 text-xs sm:text-[13px] font-extrabold text-neutral-900 dark:text-white focus:outline-none focus:border-[#C6112F] focus:ring-2 focus:ring-[#C6112F]/15 cursor-pointer shadow-2xs transition-all appearance-none"
               >
                 {editionOptions.map((year) => (
                   <option key={year} value={year}>
@@ -611,7 +611,7 @@ export default function CompaniesView({
             {hasActiveFilters && (
               <button
                 onClick={resetFilters}
-                className="px-3 py-2.5 rounded-xl text-xs font-bold text-[#C6112F] hover:bg-[#C6112F]/10 border border-[#C6112F]/30 transition-colors whitespace-nowrap cursor-pointer shrink-0"
+                className="px-3 py-2.5 rounded-xl text-xs font-bold text-[#C6112F] border border-[#C6112F]/30 transition-colors whitespace-nowrap cursor-pointer shrink-0 hover:brightness-95"
               >
                 {isFr ? "Réinitialiser" : "Reset"}
               </button>
@@ -847,7 +847,7 @@ export default function CompaniesView({
               <button
                 type="button"
                 onClick={clearSort}
-                className="hover:bg-[#C6112F]/20 dark:hover:bg-[#C6112F]/40 rounded-full w-4 h-4 flex items-center justify-center transition-colors cursor-pointer text-[10px] leading-none"
+                className="rounded-full w-4 h-4 flex items-center justify-center transition-colors cursor-pointer text-[10px] leading-none hover:brightness-95"
                 title={isFr ? "Effacer le tri" : "Clear sort"}
                 aria-label={isFr ? "Effacer le tri" : "Clear sort"}
               >
@@ -1213,7 +1213,7 @@ export default function CompaniesView({
                 sortedCompanies.map((company: CompanyItem, idx: number) => (
                   <tr
                     key={company._id ?? idx}
-                    className="even:bg-neutral-50/50 dark:even:bg-zinc-900/40 hover:bg-[#FCDDE1]/25 dark:hover:bg-[#C6112F]/15 transition-colors duration-150 group border-b border-neutral-100 dark:border-zinc-800/80"
+                    className="even:bg-neutral-50/50 dark:even:bg-zinc-900/40 transition-colors duration-150 group border-b border-neutral-100 dark:border-zinc-800/80 hover:brightness-95"
                   >
                     {/* Column 1: Company Logo + Name */}
                     <td className="py-3.5 px-5 align-middle">
@@ -1221,7 +1221,7 @@ export default function CompaniesView({
                         <div className="shrink-0">
                           <CompanyLogoImage name={company.name} email={company.email} logo={company.logo} website={company.website} />
                         </div>
-                        <span className="text-neutral-900 dark:text-white font-extrabold text-xs sm:text-[13px] leading-snug group-hover:text-[#C6112F] dark:group-hover:text-[#ff4d6d] transition-colors">
+                        <span className="text-neutral-900 dark:text-white font-extrabold text-xs sm:text-[13px] leading-snug transition-colors">
                           {company.name}
                         </span>
                       </div>
@@ -1230,7 +1230,7 @@ export default function CompaniesView({
                     {/* Column 2: Ticker */}
                     <td className="py-3.5 px-4 align-middle">
                       {company.ticker ? (
-                        <span className="inline-block bg-neutral-100/90 dark:bg-zinc-800/90 text-neutral-800 dark:text-zinc-200 border border-neutral-200/90 dark:border-zinc-700 px-2 py-1 rounded-md font-mono text-[11px] font-bold group-hover:border-[#C6112F]/40 group-hover:text-[#C6112F] dark:group-hover:text-[#ff4d6d] transition-colors whitespace-nowrap">
+                        <span className="inline-block bg-neutral-100/90 dark:bg-zinc-800/90 text-neutral-800 dark:text-zinc-200 border border-neutral-200/90 dark:border-zinc-700 px-2 py-1 rounded-md font-mono text-[11px] font-bold transition-colors whitespace-nowrap">
                           {company.ticker}
                         </span>
                       ) : (
@@ -1295,7 +1295,7 @@ export default function CompaniesView({
                                 className={`border text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap transition-all cursor-pointer ${
                                   isSelected
                                     ? "bg-[#C6112F] text-white border-[#C6112F] shadow-2xs scale-105"
-                                    : "bg-neutral-100 dark:bg-zinc-800 border-neutral-200/90 dark:border-zinc-700 text-neutral-700 dark:text-zinc-300 hover:bg-[#C6112F]/10 hover:text-[#C6112F] hover:border-[#C6112F]/30"
+                                    : "bg-neutral-100 dark:bg-zinc-800 border-neutral-200/90 dark:border-zinc-700 text-neutral-700 dark:text-zinc-300 hover:brightness-95"
                                 }`}
                               >
                                 {trimmed}
@@ -1386,7 +1386,7 @@ export default function CompaniesView({
           sortedCompanies.map((company: CompanyItem, idx: number) => (
             <div
               key={company._id ?? idx}
-              className="bg-white dark:bg-[#141824] rounded-xl border border-neutral-200/90 dark:border-zinc-800 p-4 shadow-2xs hover:border-[#C6112F]/40 transition-colors"
+              className="bg-white dark:bg-[#141824] rounded-xl border border-neutral-200/90 dark:border-zinc-800 p-4 shadow-2xs transition-colors"
             >
               <div className="flex items-start gap-3 mb-2.5">
                 <div className="shrink-0 mt-0.5">
@@ -1441,7 +1441,7 @@ export default function CompaniesView({
                           className={`text-[10px] px-1.5 py-0.5 rounded font-semibold transition-all cursor-pointer ${
                             isSelected
                               ? "bg-[#C6112F] text-white shadow-2xs"
-                              : "bg-neutral-100 dark:bg-zinc-800 text-neutral-700 dark:text-zinc-300 hover:bg-[#C6112F]/10 hover:text-[#C6112F]"
+                              : "bg-neutral-100 dark:bg-zinc-800 text-neutral-700 dark:text-zinc-300 hover:brightness-95"
                           }`}
                         >
                           {trimmed}

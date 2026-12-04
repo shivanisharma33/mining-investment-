@@ -369,7 +369,7 @@ export default function StudentApplicationForm({
         <div className="flex flex-wrap justify-center gap-4">
           <button
             onClick={handleReset}
-            className="px-8 py-4 rounded-xl bg-[#0f1117] dark:bg-white text-white dark:text-neutral-900 text-xs font-black uppercase tracking-widest hover:bg-[#C6112F] dark:hover:bg-[#C6112F] dark:hover:text-white transition-all duration-300 cursor-pointer shadow-lg"
+            className="px-8 py-4 rounded-xl bg-[#0f1117] dark:bg-white text-white dark:text-neutral-900 text-xs font-black uppercase tracking-widest transition-all duration-300 cursor-pointer shadow-lg hover:brightness-95"
           >
             {isFr ? "Soumettre une autre candidature" : "Submit Another Application"}
           </button>
@@ -486,7 +486,7 @@ export default function StudentApplicationForm({
                     className={`py-3 px-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all text-center cursor-pointer ${
                       formData.language === opt.id
                         ? "bg-[#C6112F] text-white border-[#C6112F] shadow-md shadow-[#C6112F]/25"
-                        : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-[#C6112F]"
+                        : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700"
                     }`}
                   >
                     {isFr ? opt.labelFr : opt.labelEn}
@@ -524,7 +524,7 @@ export default function StudentApplicationForm({
               <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider mb-2">
                 {isFr ? "Curriculum Vitae (CV)" : "Resume / CV"} <span className="text-[#C6112F]">*</span>
               </label>
-              <div className="relative border-2 border-dashed border-neutral-300 dark:border-neutral-700 hover:border-[#C6112F] rounded-2xl p-6 transition-all text-center bg-white dark:bg-neutral-900 group">
+              <div className="relative border-2 border-dashed border-neutral-300 dark:border-neutral-700 rounded-2xl p-6 transition-all text-center bg-white dark:bg-neutral-900 group">
                 <input
                   type="file"
                   required={!resumeFile}
@@ -646,7 +646,7 @@ export default function StudentApplicationForm({
                     className={`py-3 px-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all text-center cursor-pointer ${
                       formData.degreeLevel === deg.id
                         ? "bg-[#C6112F] text-white border-[#C6112F] shadow-md shadow-[#C6112F]/25"
-                        : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-[#C6112F]"
+                        : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700"
                     }`}
                   >
                     {isFr ? deg.labelFr : deg.labelEn}
@@ -886,7 +886,7 @@ export default function StudentApplicationForm({
                     className={`flex items-center gap-2.5 px-5 py-2.5 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
                       formData.availableDates === opt.value
                         ? "bg-[#C6112F] text-white border-[#C6112F] shadow-sm"
-                        : "bg-neutral-50 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-[#C6112F]"
+                        : "bg-neutral-50 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700"
                     }`}
                   >
                     <input
@@ -926,7 +926,7 @@ export default function StudentApplicationForm({
                     className={`flex items-center gap-2.5 px-5 py-2.5 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
                       formData.travelManagement === opt.value
                         ? "bg-[#C6112F] text-white border-[#C6112F] shadow-sm"
-                        : "bg-neutral-50 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-[#C6112F]"
+                        : "bg-neutral-50 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700"
                     }`}
                   >
                     <input
@@ -984,7 +984,7 @@ export default function StudentApplicationForm({
                     className={`flex items-center gap-2.5 px-6 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all ${
                       formData.commitmentAgreed === opt.value
                         ? "bg-[#C6112F] text-white border-[#C6112F] shadow-md shadow-[#C6112F]/25"
-                        : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-[#C6112F]"
+                        : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700"
                     }`}
                   >
                     <input

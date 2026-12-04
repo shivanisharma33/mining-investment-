@@ -32,7 +32,7 @@ export default function InternationalMiningWeekPage() {
       href: "https://static1.squarespace.com/static/695c62b92250ae6cd2bc370f/t/69fda4c82dce4a46e87e0f4a/1778230472696/IMW+SPONSORS.pdf",
       isExternal: true,
       icon: (
-        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 group-hover:text-[#C6112F] transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="16" rx="2.5" />
           <line x1="16" y1="2" x2="16" y2="6" strokeLinecap="round" />
           <line x1="8" y1="2" x2="8" y2="6" strokeLinecap="round" />
@@ -51,7 +51,7 @@ export default function InternationalMiningWeekPage() {
       href: "https://static1.squarespace.com/static/695c62b92250ae6cd2bc370f/t/6a1d7c9e6d6a9d62f57d4e93/1780317342457/IMW+PLENNARY+SESSIONS+%283%29.pdf",
       isExternal: true,
       icon: (
-        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 group-hover:text-[#C6112F] transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="16" rx="2.5" />
           <line x1="16" y1="2" x2="16" y2="6" strokeLinecap="round" />
           <line x1="8" y1="2" x2="8" y2="6" strokeLinecap="round" />
@@ -70,7 +70,7 @@ export default function InternationalMiningWeekPage() {
         : "Explore the lineup of industry leaders and expert speakers.",
       href: "/speakers",
       icon: (
-        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 group-hover:text-[#C6112F] transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
         </svg>
       ),
@@ -83,7 +83,7 @@ export default function InternationalMiningWeekPage() {
         : "Meet our valued media & partners driving the mining industry forward.",
       href: "/sponsors",
       icon: (
-        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 group-hover:text-[#C6112F] transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M7 11.5L12 6.5L17 11.5M7 17.5L12 12.5L17 17.5" />
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
         </svg>
@@ -97,7 +97,7 @@ export default function InternationalMiningWeekPage() {
         : "Learn more about International Mining Week.",
       href: "#about-imw-section",
       icon: (
-        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 group-hover:text-[#C6112F] transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-neutral-800 dark:text-slate-200 transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9" />
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 11v5" />
           <circle cx="12" cy="8" r="0.75" fill="currentColor" />
@@ -297,15 +297,15 @@ export default function InternationalMiningWeekPage() {
                 const content = (
                   <div
                     key={card.id}
-                    className="bg-white dark:bg-[#131b2e] border border-neutral-300/90 dark:border-[#233049] rounded-2xl p-7 sm:p-9 flex flex-col items-center text-center shadow-2xs hover:shadow-xl hover:border-[#C6112F]/40 hover:-translate-y-1 transition-all duration-300 group cursor-pointer h-full"
+                    className="bg-white dark:bg-[#131b2e] border border-neutral-300/90 dark:border-[#233049] rounded-2xl p-7 sm:p-9 flex flex-col items-center text-center shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer h-full"
                   >
                     {/* Circle Icon Container */}
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-neutral-200/80 dark:bg-slate-800 flex items-center justify-center shrink-0 mb-5 text-neutral-800 dark:text-slate-200 group-hover:bg-[#fde8eb] dark:group-hover:bg-rose-950/60 group-hover:text-[#C6112F] transition-all duration-300">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-neutral-200/80 dark:bg-slate-800 flex items-center justify-center shrink-0 mb-5 text-neutral-800 dark:text-slate-200 group-hover:bg-[#fde8eb] dark:group-hover:bg-rose-950/60 transition-all duration-300">
                       {card.icon}
                     </div>
 
                     {/* Card Title */}
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#1f2430] dark:text-white group-hover:text-[#C6112F] transition-colors mb-1.5">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#1f2430] dark:text-white transition-colors mb-1.5">
                       {card.title}
                     </h3>
 

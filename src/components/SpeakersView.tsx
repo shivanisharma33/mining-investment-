@@ -297,12 +297,12 @@ function SpeakerCard({
   const hasImage = Boolean(cleanImg) && !imgError;
 
   return (
-    <article className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 text-center shadow-2xs hover:shadow-xl hover:border-[#C6112F]/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full group">
+    <article className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 text-center shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full group">
       <div>
         {/* Speaker Photo / Avatar: Generous framing & top-aligned positioning so heads aren't chopped off */}
         <div className="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-4">
           {hasImage ? (
-            <div className="w-full h-full rounded-full p-1 ring-2 ring-neutral-200/90 dark:ring-zinc-700 group-hover:ring-[#C6112F]/60 group-hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-800 shadow-sm overflow-hidden">
+            <div className="w-full h-full rounded-full p-1 ring-2 ring-neutral-200/90 dark:ring-zinc-700 group-hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-800 shadow-sm overflow-hidden">
               <img
                 src={cleanImg}
                 alt={speaker.name}
@@ -314,7 +314,7 @@ function SpeakerCard({
             </div>
           ) : (
             <div
-              className={`w-full h-full rounded-full flex items-center justify-center font-black text-2xl sm:text-3xl text-white shadow-md bg-gradient-to-br ${styles.avGrad} border-4 border-white dark:border-zinc-800 ring-2 ring-neutral-200 dark:ring-zinc-700 group-hover:ring-[#C6112F]/50 transition-all`}
+              className={`w-full h-full rounded-full flex items-center justify-center font-black text-2xl sm:text-3xl text-white shadow-md bg-gradient-to-br ${styles.avGrad} border-4 border-white dark:border-zinc-800 ring-2 ring-neutral-200 dark:ring-zinc-700 transition-all`}
             >
               {initials}
             </div>
@@ -323,7 +323,7 @@ function SpeakerCard({
 
         {/* Name - strictly balanced height for grid alignment */}
         <div className="min-h-[44px] flex items-center justify-center mb-1.5 px-1">
-          <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 dark:text-white tracking-tight leading-snug line-clamp-2 group-hover:text-[#C6112F] transition-colors">
+          <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 dark:text-white tracking-tight leading-snug line-clamp-2 transition-colors">
             {speaker.name}
           </h3>
         </div>
@@ -511,7 +511,7 @@ export default function SpeakersView({ year = 2027 }: { year?: number }) {
         <>
           {/* 3 Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md hover:border-[#C6112F]/30 transition-all">
+            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
               <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <circle cx="12" cy="8" r="3.4" />
@@ -528,7 +528,7 @@ export default function SpeakersView({ year = 2027 }: { year?: number }) {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md hover:border-[#C6112F]/30 transition-all">
+            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
               <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -545,7 +545,7 @@ export default function SpeakersView({ year = 2027 }: { year?: number }) {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md hover:border-[#C6112F]/30 transition-all">
+            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
               <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />

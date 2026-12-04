@@ -198,7 +198,7 @@ export default function AgendaView({
               className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap transition-all ${
                 categoryFilter === cat.id
                   ? "bg-[#C6112F] text-white shadow-xs"
-                  : "bg-white dark:bg-[#131b2e] text-neutral-600 dark:text-slate-300 border border-neutral-200 dark:border-[#233049] hover:border-[#C6112F]/40"
+                  : "bg-white dark:bg-[#131b2e] text-neutral-600 dark:text-slate-300 border border-neutral-200 dark:border-[#233049]"
               }`}
             >
               {cat.label}
@@ -322,7 +322,7 @@ export default function AgendaView({
                   <div className="md:col-span-8">
                     {item.type === "pres" ? (
                       <div className="text-xs sm:text-sm leading-relaxed">
-                        <strong className="text-neutral-900 dark:text-white font-black group-hover:text-[#C6112F] dark:group-hover:text-rose-400 transition-colors mr-2">
+                        <strong className="text-neutral-900 dark:text-white font-black dark:group-hover:text-rose-400 transition-colors mr-2">
                           {item.co}
                         </strong>
                         <span className="text-neutral-500 dark:text-slate-400 font-normal">

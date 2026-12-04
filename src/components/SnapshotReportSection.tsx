@@ -16,7 +16,7 @@ export default function SnapshotReportSection() {
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
           {/* Left Column: Information */}
-          <div className="max-w-3xl">
+          <div className="flex-1 min-w-0 max-w-3xl text-left">
             {/* Tag Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/10 backdrop-blur-md mb-4">
               <span className="w-2 h-2 rounded-full bg-[#C6112F] animate-pulse" />
@@ -48,7 +48,7 @@ export default function SnapshotReportSection() {
           </div>
 
           {/* Right Column: Interactive CTA Button & Book Badge */}
-          <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-4">
+          <div className="shrink-0 flex flex-col items-center justify-center gap-3 w-full sm:w-auto lg:self-center">
             <a
               href="https://online.flippingbook.com/view/213558062/"
               target="_blank"

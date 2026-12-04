@@ -97,7 +97,7 @@ export default function PastEditionsPage() {
               <div className="lg:col-span-6 flex flex-col items-start text-left">
                 {/* Breadcrumb */}
                 <nav className="flex flex-wrap items-center gap-1.5 text-[10px] xs:text-[11px] md:text-xs font-bold tracking-[0.15em] text-neutral-500 dark:text-neutral-400 uppercase mb-4">
-                  <Link href="/" className="hover:text-[#C6112F] transition-colors">
+                  <Link href="/" className="transition-colors">
                     {isFr ? "ACCUEIL" : "HOME"}
                   </Link>
                   <span>›</span>
@@ -147,8 +147,8 @@ export default function PastEditionsPage() {
                           onClick={() => setSelectedYear("ALL")}
                           className={`px-3.5 py-2 rounded-xl text-xs font-black tracking-wider transition-all duration-300 cursor-pointer ${
                             selectedYear === "ALL"
-                              ? "bg-[#C6112F] text-white shadow-md shadow-[#C6112F]/25 scale-105"
-                              : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-[#C6112F]/10 hover:text-[#C6112F]"
+                              ? "bg-[#C6112F] text-white shadow-md shadow-[#C6112F]/25 scale-105 origin-left"
+                              : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:brightness-95"
                           }`}
                         >
                           {isFr ? "TOUTES LES ANNÉES" : "ALL YEARS"}
@@ -157,7 +157,7 @@ export default function PastEditionsPage() {
                         <Link
                           key={yr}
                           href={`/past-editions/${yr}`}
-                          className="px-3.5 py-2 rounded-xl text-xs font-black tracking-wider transition-all duration-300 cursor-pointer bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-[#C6112F] hover:text-white hover:shadow-md hover:shadow-[#C6112F]/25 hover:scale-105"
+                          className="px-3.5 py-2 rounded-xl text-xs font-black tracking-wider transition-all duration-300 cursor-pointer bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:shadow-md hover:scale-105 hover:brightness-95"
                         >
                           {yr}
                         </Link>
@@ -180,7 +180,7 @@ export default function PastEditionsPage() {
                   <button
                     type="button"
                     aria-label="Search"
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-[#C6112F] transition-colors p-1"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-500 transition-colors p-1"
                   >
                     <svg
                       className="w-4 h-4 sm:w-5 sm:h-5 stroke-current"
@@ -222,7 +222,7 @@ export default function PastEditionsPage() {
               <div className="mb-12">
                 <Link
                   href="/past-editions/2027"
-                  className="group relative block bg-[#0f1117] rounded-3xl border border-neutral-800 overflow-hidden shadow-2xl transition-all duration-500 hover:border-[#C6112F] hover:shadow-2xl hover:shadow-[#C6112F]/25"
+                  className="group relative block bg-[#0f1117] rounded-3xl border border-neutral-800 overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-2xl"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     {/* Left Widescreen Media Container */}
@@ -259,7 +259,7 @@ export default function PastEditionsPage() {
                           </span>
                         </div>
 
-                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-3 group-hover:text-[#ff4d6d] transition-colors">
+                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-3 transition-colors">
                           {isFr ? "Édition à venir 2027" : "Upcoming Edition 2027"}
                         </h3>
 
@@ -312,7 +312,7 @@ export default function PastEditionsPage() {
                     <Link
                       key={card.year}
                       href={`/past-editions/${card.year}`}
-                      className="group bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-sm hover:shadow-2xl hover:border-[#C6112F] hover:-translate-y-1 relative"
+                      className="group bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-sm hover:shadow-2xl hover:-translate-y-1 relative"
                     >
                       {/* Top Photo */}
                       <div className="relative w-full h-48 sm:h-56 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
@@ -351,7 +351,7 @@ export default function PastEditionsPage() {
 
                         {/* View Archive Button */}
                         <div className="w-full pt-2">
-                          <div className="w-full rounded-xl py-3 px-4 text-xs font-extrabold uppercase tracking-wider inline-flex items-center justify-between transition-all duration-200 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-[#C6112F] group-hover:bg-[#C6112F] group-hover:text-white group-hover:border-[#C6112F] shadow-xs">
+                          <div className="w-full rounded-xl py-3 px-4 text-xs font-extrabold uppercase tracking-wider inline-flex items-center justify-between transition-all duration-200 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-[#C6112F] shadow-xs group-hover:brightness-95">
                             <span>{isFr ? "VOIR L'ARCHIVE" : "EXPLORE RECAP"}</span>
                             <svg
                               className="w-4 h-4 fill-none stroke-current transform group-hover:translate-x-1 transition-transform"

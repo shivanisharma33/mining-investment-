@@ -267,7 +267,7 @@ function BookCover({
       )}
 
       {/* ARTICLE TITLE LABEL BELOW */}
-      <span className="text-xs sm:text-sm font-extrabold text-[#1a1f2c] dark:text-slate-100 text-center mt-1 tracking-tight group-hover:text-[#C6112F] dark:group-hover:text-[#ff4d6d] transition-colors line-clamp-2">
+      <span className="text-xs sm:text-sm font-extrabold text-[#1a1f2c] dark:text-slate-100 text-center mt-1 tracking-tight transition-colors line-clamp-2">
         {article.title}
       </span>
     </div>

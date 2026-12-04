@@ -207,7 +207,7 @@ export default function StatsAndGlimpse() {
                 <button
                   type="button"
                   onClick={handleTogglePlayPause}
-                  className="font-bold text-neutral-700 dark:text-slate-300 hover:text-[#C6112F] dark:hover:text-[#C6112F] transition-colors cursor-pointer flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wider whitespace-nowrap py-1 px-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800/60"
+                  className="font-bold text-neutral-700 dark:text-slate-300 transition-colors cursor-pointer flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wider whitespace-nowrap py-1 px-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800/60"
                   title={isPlaying ? (isFr ? "Mettre en pause" : "Pause video") : (isFr ? "Lire la vidéo" : "Play video")}
                 >
                   <span className="text-xs">{isPlaying ? "⏸" : "▶"}</span>
@@ -220,7 +220,7 @@ export default function StatsAndGlimpse() {
                 <button
                   type="button"
                   onClick={handleToggleMute}
-                  className="font-bold text-neutral-700 dark:text-slate-300 hover:text-[#C6112F] dark:hover:text-[#C6112F] transition-colors cursor-pointer flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wider whitespace-nowrap py-1 px-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800/60"
+                  className="font-bold text-neutral-700 dark:text-slate-300 transition-colors cursor-pointer flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wider whitespace-nowrap py-1 px-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800/60"
                   title={isMuted ? (isFr ? "Activer le son" : "Turn sound on") : (isFr ? "Couper le son" : "Mute audio")}
                 >
                   <span className="text-xs">{isMuted ? "🔊" : "🔇"}</span>

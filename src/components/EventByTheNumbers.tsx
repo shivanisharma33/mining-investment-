@@ -88,7 +88,7 @@ export default function EventByTheNumbers() {
       <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 mb-12">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 items-stretch">
           {/* Card 1: Qualified Investors */}
-          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:border-[#C6112F]/50 hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
+          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-neutral-100 dark:bg-zinc-800/90 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
               <div className="absolute -top-[1.5px] -right-[1.5px] w-4 h-4 border-t-2 border-r-2 border-[#C6112F] rounded-tr-full pointer-events-none" />
               <i className="fi fi-rr-user-salary text-base sm:text-lg leading-none text-neutral-800 dark:text-zinc-100" />
@@ -111,7 +111,7 @@ export default function EventByTheNumbers() {
           </div>
 
           {/* Card 2: Companies Represented */}
-          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:border-[#C6112F]/50 hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
+          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-neutral-100 dark:bg-zinc-800/90 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
               <div className="absolute -top-[1.5px] -right-[1.5px] w-4 h-4 border-t-2 border-r-2 border-[#C6112F] rounded-tr-full pointer-events-none" />
               <i className="fi fi-rs-building text-base sm:text-lg leading-none text-neutral-800 dark:text-zinc-100" />
@@ -134,7 +134,7 @@ export default function EventByTheNumbers() {
           </div>
 
           {/* Card 3: Presentations */}
-          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:border-[#C6112F]/50 hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
+          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-neutral-100 dark:bg-zinc-800/90 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
               <div className="absolute -top-[1.5px] -right-[1.5px] w-4 h-4 border-t-2 border-r-2 border-[#C6112F] rounded-tr-full pointer-events-none" />
               <i className="fi fi-rr-chart-user text-base sm:text-lg leading-none text-neutral-800 dark:text-zinc-100" />
@@ -149,7 +149,7 @@ export default function EventByTheNumbers() {
           </div>
 
           {/* Card 4: Panels & Keynotes */}
-          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:border-[#C6112F]/50 hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
+          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-neutral-100 dark:bg-zinc-800/90 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
               <div className="absolute -top-[1.5px] -right-[1.5px] w-4 h-4 border-t-2 border-r-2 border-[#C6112F] rounded-tr-full pointer-events-none" />
               <i className="fi fi-rs-circle-microphone text-base sm:text-lg leading-none text-neutral-800 dark:text-zinc-100" />
@@ -172,7 +172,7 @@ export default function EventByTheNumbers() {
           </div>
 
           {/* Card 5: Media & Partners */}
-          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:border-[#C6112F]/50 hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
+          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-neutral-100 dark:bg-zinc-800/90 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
               <div className="absolute -top-[1.5px] -right-[1.5px] w-4 h-4 border-t-2 border-r-2 border-[#C6112F] rounded-tr-full pointer-events-none" />
               <i className="fi fi-rr-handshake text-base sm:text-lg leading-none text-neutral-800 dark:text-zinc-100" />
@@ -195,7 +195,7 @@ export default function EventByTheNumbers() {
           </div>
 
           {/* Card 6: 1x1 Meetings / 3 Days */}
-          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:border-[#C6112F]/50 hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
+          <div className="bg-white dark:bg-[#141824] border-2 border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden min-w-0 h-full">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-neutral-100 dark:bg-zinc-800/90 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
               <div className="absolute -top-[1.5px] -right-[1.5px] w-4 h-4 border-t-2 border-r-2 border-[#C6112F] rounded-tr-full pointer-events-none" />
               <i className="fi fi-rr-coworking text-base sm:text-lg leading-none text-neutral-800 dark:text-zinc-100" />
@@ -222,7 +222,7 @@ export default function EventByTheNumbers() {
       {/* Two-Column Lower Cards (Growth & Investor Profile) */}
       <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         {/* Left Card: Growth Profile */}
-        <div className="bg-[#f0f2f5] dark:bg-[#121215] border border-neutral-300/90 dark:border-zinc-800 hover:border-[#C6112F]/40 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left transition-all duration-300 shadow-xs hover:shadow-md">
+        <div className="bg-[#f0f2f5] dark:bg-[#121215] border border-neutral-300/90 dark:border-zinc-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left transition-all duration-300 shadow-xs hover:shadow-md">
           <div>
             <div className="flex items-center justify-between mb-1">
               <span className="text-[#C6112F] font-bold text-xs tracking-widest uppercase block">
@@ -370,7 +370,7 @@ export default function EventByTheNumbers() {
         </div>
 
         {/* Right Card: Diverse Investor Mix */}
-        <div className="bg-[#f0f2f5] dark:bg-[#121215] border border-neutral-300/90 dark:border-zinc-800 hover:border-[#C6112F]/40 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left transition-all duration-300 shadow-xs hover:shadow-md">
+        <div className="bg-[#f0f2f5] dark:bg-[#121215] border border-neutral-300/90 dark:border-zinc-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left transition-all duration-300 shadow-xs hover:shadow-md">
           <div>
             <div className="flex items-center justify-between mb-1">
               <span className="text-[#C6112F] font-bold text-xs tracking-widest uppercase block">

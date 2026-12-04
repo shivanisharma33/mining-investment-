@@ -520,7 +520,7 @@ export default function StudentPage() {
                       onClick={() => setActiveCategory(cat.id)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ${activeCategory === cat.id
                           ? "bg-[#C6112F] text-white shadow-md shadow-[#C6112F]/20"
-                          : "bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 hover:border-[#C6112F]"
+                          : "bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700"
                         }`}
                     >
                       {cat.label}
@@ -558,7 +558,7 @@ export default function StudentPage() {
                 >
                   <button
                     onClick={() => setSelectedPhotoIndex(null)}
-                    className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#C6112F] transition-colors"
+                    className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center transition-colors hover:brightness-95"
                   >
                     ✕
                   </button>
@@ -591,7 +591,7 @@ export default function StudentPage() {
                             (selectedPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length
                           )
                         }
-                        className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-[#C6112F] text-xs font-bold uppercase transition-colors"
+                        className="px-4 py-2 rounded-xl bg-neutral-800 text-xs font-bold uppercase transition-colors hover:brightness-95"
                       >
                         Prev
                       </button>
@@ -601,7 +601,7 @@ export default function StudentPage() {
                             (selectedPhotoIndex + 1) % filteredPhotos.length
                           )
                         }
-                        className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-[#C6112F] text-xs font-bold uppercase transition-colors"
+                        className="px-4 py-2 rounded-xl bg-neutral-800 text-xs font-bold uppercase transition-colors hover:brightness-95"
                       >
                         Next
                       </button>

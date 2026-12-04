@@ -346,31 +346,31 @@ export default function NewsroomPage() {
             <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 max-w-4xl mx-auto">
               <a
                 href="#breaking-news"
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 hover:border-[#C6112F] hover:text-[#C6112F] transition-all shadow-xs"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 transition-all shadow-xs"
               >
                 📢 {isFr ? "À La Une" : "Breaking News"}
               </a>
               <a
                 href="#press-releases"
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 hover:border-[#C6112F] hover:text-[#C6112F] transition-all shadow-xs"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 transition-all shadow-xs"
               >
                 📰 {isFr ? "Communiqués" : "Press Releases"}
               </a>
               <a
                 href="#video-interviews"
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 hover:border-[#C6112F] hover:text-[#C6112F] transition-all shadow-xs"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 transition-all shadow-xs"
               >
                 🎥 {isFr ? "Interviews Vidéo" : "Video Interviews"}
               </a>
               <a
                 href="#media-kit"
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 hover:border-[#C6112F] hover:text-[#C6112F] transition-all shadow-xs"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 transition-all shadow-xs"
               >
                 🗂️ {isFr ? "Kit Média & Logos" : "Media Kit & Logos"}
               </a>
               <a
                 href="#accreditation"
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 hover:border-[#C6112F] hover:text-[#C6112F] transition-all shadow-xs"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-200 transition-all shadow-xs"
               >
                 🎟️ {isFr ? "Accréditation Presse" : "Press Accreditation"}
               </a>
@@ -513,7 +513,7 @@ export default function NewsroomPage() {
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     active
                       ? "bg-[#C6112F] text-white shadow-md scale-102"
-                      : "bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-300 hover:border-[#C6112F]"
+                      : "bg-white dark:bg-[#131b2e] border border-neutral-200 dark:border-[#233049] text-neutral-700 dark:text-slate-300"
                   }`}
                 >
                   {isFr ? tab.labelFR : tab.labelEN}
@@ -543,7 +543,7 @@ export default function NewsroomPage() {
               {filteredItems.map((item) => (
                 <article
                   key={item.id}
-                  className="group bg-white dark:bg-[#131b2e] rounded-2xl border border-neutral-200 dark:border-[#233049] hover:border-[#C6112F]/60 dark:hover:border-[#C6112F]/60 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
+                  className="group bg-white dark:bg-[#131b2e] rounded-2xl border border-neutral-200 dark:border-[#233049] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
                 >
                   {/* Thumbnail */}
                   <div
@@ -614,7 +614,7 @@ export default function NewsroomPage() {
                             router.push(`/news/${item.id}`);
                           }
                         }}
-                        className="text-lg font-bold text-neutral-900 dark:text-white leading-snug group-hover:text-[#C6112F] transition-colors cursor-pointer line-clamp-2 mb-3"
+                        className="text-lg font-bold text-neutral-900 dark:text-white leading-snug transition-colors cursor-pointer line-clamp-2 mb-3"
                       >
                         {isFr ? item.titleFR : item.titleEN}
                       </h3>
@@ -644,7 +644,7 @@ export default function NewsroomPage() {
                             router.push(`/news/${item.id}`);
                           }
                         }}
-                        className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-slate-800 flex items-center justify-center text-neutral-600 dark:text-slate-300 group-hover:bg-[#C6112F] group-hover:text-white transition-all cursor-pointer"
+                        className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-slate-800 flex items-center justify-center text-neutral-600 dark:text-slate-300 transition-all cursor-pointer group-hover:brightness-95"
                         aria-label="Open story"
                       >
                         →
@@ -694,7 +694,7 @@ export default function NewsroomPage() {
                     </div>
                     <h3
                       onClick={() => setSelectedPressRelease(pr)}
-                      className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white hover:text-[#C6112F] cursor-pointer transition-colors leading-snug mb-2"
+                      className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white cursor-pointer transition-colors leading-snug mb-2"
                     >
                       {pr.title}
                     </h3>
@@ -706,7 +706,7 @@ export default function NewsroomPage() {
                   <div className="flex flex-wrap items-center gap-3 shrink-0">
                     <button
                       onClick={() => setSelectedPressRelease(pr)}
-                      className="px-4 py-2 rounded-xl bg-neutral-100 dark:bg-slate-800 hover:bg-[#C6112F] hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-neutral-100 dark:bg-slate-800 text-xs font-bold transition-colors cursor-pointer hover:brightness-95"
                     >
                       {isFr ? "Aperçu Rapide" : "Quick View"}
                     </button>
@@ -789,7 +789,7 @@ export default function NewsroomPage() {
                       <span className="text-[10px] font-black uppercase text-[#C6112F] tracking-wider block mb-1">
                         {isFr && video.categoryFR ? video.categoryFR : video.category}
                       </span>
-                      <h3 className="text-base font-bold text-neutral-900 dark:text-white leading-snug group-hover:text-[#C6112F] transition-colors line-clamp-2 mb-2">
+                      <h3 className="text-base font-bold text-neutral-900 dark:text-white leading-snug transition-colors line-clamp-2 mb-2">
                         {isFr ? video.titleFR : video.titleEN}
                       </h3>
                       <p className="text-xs text-neutral-500 dark:text-slate-400 line-clamp-2">
@@ -873,7 +873,7 @@ export default function NewsroomPage() {
                 </div>
                 <Link
                   href="/about"
-                  className="w-full text-center px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-slate-800 hover:bg-[#C6112F] hover:text-white text-neutral-800 dark:text-slate-200 text-xs font-black uppercase tracking-wider transition-all shadow-xs"
+                  className="w-full text-center px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-slate-800 text-neutral-800 dark:text-slate-200 text-xs font-black uppercase tracking-wider transition-all shadow-xs hover:brightness-95"
                 >
                   {isFr ? "Consulter la Fiche de Faits" : "View Conference Overview"}
                 </Link>
@@ -899,7 +899,7 @@ export default function NewsroomPage() {
                 </div>
                 <Link
                   href="/media"
-                  className="w-full text-center px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-slate-800 hover:bg-[#C6112F] hover:text-white text-neutral-800 dark:text-slate-200 text-xs font-black uppercase tracking-wider transition-all shadow-xs"
+                  className="w-full text-center px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-slate-800 text-neutral-800 dark:text-slate-200 text-xs font-black uppercase tracking-wider transition-all shadow-xs hover:brightness-95"
                 >
                   {isFr ? "Explorer la Galerie Photo" : "Browse Media Gallery"}
                 </Link>
@@ -974,7 +974,7 @@ export default function NewsroomPage() {
                 </button>
                 <a
                   href="mailto:info@mininginvestmentevent.com?subject=Press%20Accreditation%20Inquiry"
-                  className="text-xs sm:text-sm font-bold text-neutral-600 dark:text-slate-300 hover:text-[#C6112F] transition-colors"
+                  className="text-xs sm:text-sm font-bold text-neutral-600 dark:text-slate-300 transition-colors"
                 >
                   {isFr ? "Ou contacter info@mininginvestmentevent.com" : "Or email info@mininginvestmentevent.com"}
                 </a>
@@ -1003,7 +1003,7 @@ export default function NewsroomPage() {
                       <span className="text-[#C6112F] font-bold">✉</span>
                       <a
                         href="mailto:info@mininginvestmentevent.com"
-                        className="text-neutral-200 hover:text-[#C6112F] transition-colors font-medium"
+                        className="text-neutral-200 transition-colors font-medium"
                       >
                         info@mininginvestmentevent.com
                       </a>
@@ -1026,7 +1026,7 @@ export default function NewsroomPage() {
                 <div className="mt-8 pt-6 border-t border-neutral-800">
                   <a
                     href="mailto:info@mininginvestmentevent.com"
-                    className="inline-block w-full text-center px-4 py-3 rounded-xl bg-white/10 hover:bg-[#C6112F] text-white text-xs font-bold uppercase tracking-wider transition-all"
+                    className="inline-block w-full text-center px-4 py-3 rounded-xl bg-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all hover:brightness-95"
                   >
                     {isFr ? "Envoyer un Courriel Média" : "Send Press Inquiry"}
                   </a>
@@ -1091,7 +1091,7 @@ export default function NewsroomPage() {
               </span>
               <button
                 onClick={() => setSelectedPressRelease(null)}
-                className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-slate-800 text-neutral-700 dark:text-white flex items-center justify-center font-bold text-sm hover:bg-[#C6112F] hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-slate-800 text-neutral-700 dark:text-white flex items-center justify-center font-bold text-sm transition-colors cursor-pointer hover:brightness-95"
               >
                 ✕
               </button>
@@ -1148,7 +1148,7 @@ export default function NewsroomPage() {
               </div>
               <button
                 onClick={() => setActiveVideo(null)}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#C6112F] text-white flex items-center justify-center font-bold text-base transition-colors shrink-0 cursor-pointer ml-3"
+                className="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center font-bold text-base transition-colors shrink-0 cursor-pointer ml-3 hover:brightness-95"
               >
                 ✕
               </button>
@@ -1194,7 +1194,7 @@ export default function NewsroomPage() {
               </div>
               <button
                 onClick={() => setIsAccreditationOpen(false)}
-                className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-slate-800 text-neutral-700 dark:text-white flex items-center justify-center font-bold text-sm hover:bg-[#C6112F] hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-slate-800 text-neutral-700 dark:text-white flex items-center justify-center font-bold text-sm transition-colors cursor-pointer hover:brightness-95"
               >
                 ✕
               </button>

@@ -616,7 +616,7 @@ export default function CompanyLogoImage({
     return (
       <div
         style={{ backgroundColor: "#ffffff" }}
-        className="logo-white-bg h-11 w-11 sm:h-12 sm:w-12 flex items-center justify-center p-1.5 bg-white border border-neutral-200 rounded-xl shadow-2xs shrink-0 overflow-hidden group-hover:border-[#C6112F]/40 transition-all"
+        className="logo-white-bg h-11 w-11 sm:h-12 sm:w-12 flex items-center justify-center p-1.5 bg-white border border-neutral-200 rounded-xl shadow-2xs shrink-0 overflow-hidden transition-all"
       >
         <img
           src={currentUrl}

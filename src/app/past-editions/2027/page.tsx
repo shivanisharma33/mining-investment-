@@ -153,13 +153,13 @@ export default function PastEdition2027Page() {
             {/* Breadcrumb Header Bar */}
             <div className="px-4 sm:px-8 py-3.5 sm:py-4 border-b border-neutral-200/80 bg-white flex flex-wrap items-center justify-between gap-2">
               <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] xs:text-xs sm:text-sm font-bold tracking-wider text-neutral-500 uppercase">
-                <Link href="/" className="hover:text-[#C6112F] transition-colors">
+                <Link href="/" className="transition-colors">
                   {isFr ? "ACCUEIL" : "HOME"}
                 </Link>
                 <span>&lt;</span>
                 <Link
                   href="/past-editions"
-                  className="hover:text-[#C6112F] transition-colors uppercase cursor-pointer"
+                  className="transition-colors uppercase cursor-pointer"
                 >
                   {isFr ? "ÉDITIONS PRÉCÉDENTES" : "PAST EDITIONS"}
                 </Link>
@@ -171,7 +171,7 @@ export default function PastEdition2027Page() {
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 ml-auto">
                 <Link
                   href="/past-editions"
-                  className="px-2.5 py-1.5 rounded-lg text-xs font-bold text-neutral-600 dark:text-neutral-300 hover:text-[#C6112F] hover:bg-neutral-100 dark:hover:bg-zinc-800 transition-colors"
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-bold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-zinc-800 transition-colors"
                 >
                   &larr; {isFr ? "Toutes les éditions" : "All Editions"}
                 </Link>
@@ -182,7 +182,7 @@ export default function PastEdition2027Page() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-black tracking-wider transition-all ${
                       viewingEdition === yr
                         ? "bg-[#C6112F] text-white shadow-xs scale-105"
-                        : "bg-neutral-100 dark:bg-zinc-800 text-neutral-700 dark:text-zinc-200 hover:bg-[#C6112F]/10 hover:text-[#C6112F]"
+                        : "bg-neutral-100 dark:bg-zinc-800 text-neutral-700 dark:text-zinc-200 hover:brightness-95"
                     }`}
                   >
                     {yr}
@@ -249,10 +249,10 @@ export default function PastEdition2027Page() {
                   <div className="space-y-4 text-xs sm:text-sm font-medium text-neutral-700 dark:text-zinc-300">
                     <a
                       href="/register"
-                      className="flex items-center justify-between hover:text-[#C6112F] dark:hover:text-[#C6112F] transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
+                      className="flex items-center justify-between transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
                     >
                       <span>{isFr ? "S'inscrire maintenant" : "Register Now"}</span>
-                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 hover:text-[#C6112F] stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>
                     </a>
@@ -261,20 +261,20 @@ export default function PastEdition2027Page() {
                       href="https://online.flippingbook.com/view/213558062/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between hover:text-[#C6112F] dark:hover:text-[#C6112F] transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
+                      className="flex items-center justify-between transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
                     >
                       <span>{isFr ? "Rapport Snapshot ↗" : "THE Snapshot Report ↗"}</span>
-                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 hover:text-[#C6112F] stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>
                     </a>
 
                     <a
                       href="mailto:jchoi@irinc.ca"
-                      className="flex items-center justify-between hover:text-[#C6112F] dark:hover:text-[#C6112F] transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
+                      className="flex items-center justify-between transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
                     >
                       <span>{isFr ? "Nous contacter" : "Contact Us"}</span>
-                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 hover:text-[#C6112F] stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
                     </a>

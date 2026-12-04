@@ -181,7 +181,7 @@ export default function AboutPage() {
                   </a>
                   <a
                     href="/team"
-                    className="px-7 py-3.5 rounded-lg border-2 border-[#C6112F] text-[#C6112F] hover:bg-[#C6112F] hover:text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition-all duration-300"
+                    className="px-7 py-3.5 rounded-lg border-2 border-[#C6112F] text-[#C6112F] text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition-all duration-300 hover:brightness-95"
                   >
                     {t("about-cta-team", "Meet THE Team")}
                   </a>
@@ -202,7 +202,7 @@ export default function AboutPage() {
                         key={i}
                         className="flex items-start gap-3 group/fact"
                       >
-                        <span className="mt-1 w-5 h-5 rounded-full bg-white dark:bg-zinc-800 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0 group-hover/fact:border-[#C6112F]/30 group-hover/fact:bg-[#fef2f2] dark:group-hover/fact:bg-[#C6112F]/20 transition-all duration-300">
+                        <span className="mt-1 w-5 h-5 rounded-full bg-white dark:bg-zinc-800 border border-neutral-200 dark:border-zinc-700 flex items-center justify-center shrink-0 transition-all duration-300 group-hover/fact:brightness-95">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#C6112F]" />
                         </span>
                         <span className="text-neutral-700 dark:text-zinc-300 text-sm leading-relaxed font-medium">
@@ -231,16 +231,16 @@ export default function AboutPage() {
                   <div className="flex flex-col gap-3">
                     <a
                       href="mailto:jchoi@irinc.ca"
-                      className="group/contact flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.07] hover:bg-[#C6112F]/20 border border-white/10 hover:border-[#C6112F]/60 transition-all duration-300"
+                      className="group/contact flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.07] border border-white/10 transition-all duration-300 hover:brightness-95"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-[#C6112F]/20 border border-[#C6112F]/40 flex items-center justify-center text-[#ff4d6d] group-hover/contact:bg-[#C6112F] group-hover/contact:text-white transition-all shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-[#C6112F]/20 border border-[#C6112F]/40 flex items-center justify-center text-[#ff4d6d] transition-all shrink-0">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                         </svg>
                       </div>
                       <div className="min-w-0 flex flex-col">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Email</span>
-                        <span className="text-lg sm:text-xl font-bold text-white group-hover/contact:text-[#ff6b81] transition-colors break-all">
+                        <span className="text-lg sm:text-xl font-bold text-white transition-colors break-all">
                           jchoi@irinc.ca
                         </span>
                       </div>
@@ -248,9 +248,9 @@ export default function AboutPage() {
 
                     <a
                       href="tel:+19055153508"
-                      className="group/contact flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.07] hover:bg-[#C6112F]/20 border border-white/10 hover:border-[#C6112F]/60 transition-all duration-300"
+                      className="group/contact flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.07] border border-white/10 transition-all duration-300 hover:brightness-95"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-[#C6112F]/20 border border-[#C6112F]/40 flex items-center justify-center text-[#ff4d6d] group-hover/contact:bg-[#C6112F] group-hover/contact:text-white transition-all shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-[#C6112F]/20 border border-[#C6112F]/40 flex items-center justify-center text-[#ff4d6d] transition-all shrink-0">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
                         </svg>
@@ -259,7 +259,7 @@ export default function AboutPage() {
                         <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                           {isFr ? "Téléphone" : "Phone"}
                         </span>
-                        <span className="text-lg sm:text-xl font-bold text-white group-hover/contact:text-[#ff6b81] transition-colors whitespace-nowrap">
+                        <span className="text-lg sm:text-xl font-bold text-white transition-colors whitespace-nowrap">
                           +1-905-515-3508
                         </span>
                       </div>
@@ -300,7 +300,7 @@ export default function AboutPage() {
             {/* Launch & Vision Overview Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
               {/* Card 1: Launch & Backing */}
-              <div className="bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm flex flex-col justify-between hover:border-[#C6112F]/40 transition-all duration-300">
+              <div className="bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm flex flex-col justify-between transition-all duration-300">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <span className="w-10 h-10 rounded-xl bg-[#C6112F]/10 dark:bg-[#C6112F]/20 text-[#C6112F] dark:text-[#ff6b81] flex items-center justify-center shrink-0">
@@ -328,7 +328,7 @@ export default function AboutPage() {
               </div>
 
               {/* Card 2: Vision & Coalition Expansion */}
-              <div className="bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm flex flex-col justify-between hover:border-[#C6112F]/40 transition-all duration-300">
+              <div className="bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm flex flex-col justify-between transition-all duration-300">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <span className="w-10 h-10 rounded-xl bg-[#C6112F]/10 dark:bg-[#C6112F]/20 text-[#C6112F] dark:text-[#ff6b81] flex items-center justify-center shrink-0">
@@ -376,10 +376,10 @@ export default function AboutPage() {
             </div>
 
             {/* In-Depth Editions Grid: 2026 Recap vs 2027 Outlook */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div className="flex flex-col gap-8 mb-12">
               {/* International Mining Week 2026 Recap */}
-              <div className="relative bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm flex flex-col justify-between hover:border-[#C6112F]/40 transition-all duration-300">
-                <div>
+              <div className="relative bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-10 transition-all duration-300">
+                <div className="flex-1 min-w-0">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-zinc-800 text-[#C6112F] dark:text-[#ff6b81] text-xs font-black tracking-wider uppercase mb-4">
                     <span>{isFr ? "Édition Inaugurale 2026" : "2026 Inaugural Edition"}</span>
                   </div>
@@ -388,14 +388,15 @@ export default function AboutPage() {
                     {isFr ? "Symposium des Entreprises Autochtones" : "Indigenous Business Symposium"}
                   </h3>
 
-                  <p className="text-neutral-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                  <p className="text-neutral-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed font-normal max-w-3xl">
                     {isFr
                       ? "La Semaine Internationale de la Mine 2026 a présenté le Symposium inaugural des entreprises autochtones, dirigé par l'honorable Yvonne Rumbolt-Jones, ancienne députée du Labrador."
                       : "International Mining Week 2026 featured the inaugural Indigenous Business Symposium, led by the Hon. Yvonne Rumbolt-Jones, former Member of Parliament from Labrador."}
                   </p>
+                </div>
 
                   {/* Plenary Agenda */}
-                  <div className="pt-2">
+                  <div className="shrink-0">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-zinc-400 block mb-2">
                       {isFr ? "Ordre du jour plénier" : "Plenary Agenda"}
                     </span>
@@ -403,7 +404,7 @@ export default function AboutPage() {
                       href="https://static1.squarespace.com/static/695c62b92250ae6cd2bc370f/t/6a1d7c9e6d6a9d62f57d4e93/1780317342457/IMW+PLENNARY+SESSIONS+%283%29.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-zinc-800 hover:bg-[#C6112F] text-neutral-800 dark:text-zinc-200 hover:text-white dark:hover:text-white border border-neutral-200 dark:border-zinc-700 hover:border-[#C6112F] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-zinc-800 text-neutral-800 dark:text-zinc-200 border border-neutral-200 dark:border-zinc-700 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:brightness-95"
                     >
                       <span>{isFr ? "Consulter l'ordre du jour plénier" : "View Plenary Agenda"}</span>
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -411,12 +412,12 @@ export default function AboutPage() {
                       </svg>
                     </a>
                   </div>
-                </div>
               </div>
 
               {/* International Mining Week 2027 & Beyond */}
-              <div className="relative bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm flex flex-col justify-between hover:border-[#C6112F]/40 transition-all duration-300">
-                <div>
+              <div className="relative bg-white dark:bg-[#121622] rounded-2xl p-7 sm:p-9 border border-neutral-200/90 dark:border-zinc-800 shadow-sm transition-all duration-300">
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10 items-center">
+                <div className="lg:col-span-3">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C6112F]/10 text-[#C6112F] dark:bg-[#C6112F]/20 dark:text-[#ff6b81] text-xs font-black tracking-wider uppercase mb-4">
                     <span>{isFr ? "Vision 2027 & Au-Delà" : "2027 & Beyond Outlook"}</span>
                   </div>
@@ -437,7 +438,7 @@ export default function AboutPage() {
                     )}
                   </p>
 
-                  <p className="text-neutral-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                  <p className="text-neutral-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed font-normal">
                     {isFr ? (
                       <>
                         Ces séances plénières et d&apos;autres mettront en lumière les réalités géopolitiques actuelles et rappelleront l&apos;importance d&apos;investissements et de politiques adéquats pour garantir la durabilité et la stabilité du secteur minier.
@@ -448,9 +449,11 @@ export default function AboutPage() {
                       </>
                     )}
                   </p>
+                </div>
 
+                <div className="lg:col-span-2">
                   {/* Open Invitation Banner */}
-                  <div className="p-4 rounded-xl bg-gradient-to-r from-neutral-900 to-[#1a1f2c] text-white shadow-md">
+                  <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-neutral-900 to-[#1a1f2c] text-white shadow-md">
                     <div className="flex items-start gap-3">
                       <span className="w-8 h-8 rounded-lg bg-[#C6112F] flex items-center justify-center shrink-0 mt-0.5 text-white">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -469,6 +472,7 @@ export default function AboutPage() {
                       </div>
                     </div>
                   </div>
+                </div>
                 </div>
               </div>
             </div>
@@ -496,12 +500,12 @@ export default function AboutPage() {
               {features.map((feat, i) => (
                 <div
                   key={i}
-                  className="group relative bg-white dark:bg-[#121215] border border-neutral-200 dark:border-zinc-800 rounded-2xl p-7 sm:p-9 hover:border-[#C6112F]/30 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300"
+                  className="group relative bg-white dark:bg-[#121215] border border-neutral-200 dark:border-zinc-800 rounded-2xl p-7 sm:p-9 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300"
                 >
                   {/* Top accent bar */}
                   <div className="absolute top-0 left-8 right-8 h-[3px] bg-gradient-to-r from-transparent via-[#C6112F] to-transparent rounded-b-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                  <div className="w-14 h-14 rounded-2xl bg-[#fef2f2] dark:bg-[#C6112F]/15 border border-[#C6112F]/10 dark:border-[#C6112F]/30 flex items-center justify-center text-[#C6112F] mb-5 group-hover:bg-[#C6112F] group-hover:text-white group-hover:shadow-lg group-hover:shadow-[#C6112F]/20 transition-all duration-300">
+                  <div className="w-14 h-14 rounded-2xl bg-[#fef2f2] dark:bg-[#C6112F]/15 border border-[#C6112F]/10 dark:border-[#C6112F]/30 flex items-center justify-center text-[#C6112F] mb-5 group-hover:shadow-lg transition-all duration-300">
                     {feat.icon}
                   </div>
 

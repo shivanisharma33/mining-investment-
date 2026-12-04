@@ -176,7 +176,7 @@ export default function TravelPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {/* HILTON HOTEL */}
-              <div className="bg-white dark:bg-[#131b2e] border-2 border-neutral-200 dark:border-[#233049] hover:border-[#C6112F] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+              <div className="bg-white dark:bg-[#131b2e] border-2 border-neutral-200 dark:border-[#233049] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
                 <div>
                   <div className="w-full h-48 rounded-2xl overflow-hidden bg-neutral-900 mb-6 relative shrink-0 border border-neutral-200/80 dark:border-slate-700/80 shadow-inner group">
                     <img
@@ -271,7 +271,7 @@ export default function TravelPage() {
               </div>
 
               {/* FAIRMONT LE CHÂTEAU FRONTENAC */}
-              <div className="bg-white dark:bg-[#131b2e] border-2 border-neutral-200 dark:border-[#233049] hover:border-[#C6112F] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+              <div className="bg-white dark:bg-[#131b2e] border-2 border-neutral-200 dark:border-[#233049] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
                 <div>
                   <div className="w-full h-48 rounded-2xl overflow-hidden bg-neutral-900 mb-6 relative shrink-0 border border-neutral-200/80 dark:border-slate-700/80 shadow-inner group">
                     <img

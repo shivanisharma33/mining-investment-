@@ -214,7 +214,7 @@ function BoardCard({ member }: { member: TeamMember }) {
   const shortBio = paragraphs[0];
 
   return (
-    <div className="group bg-white dark:bg-[#121215] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-2xs hover:border-[#C6112F]/40 hover:shadow-[0_16px_36px_rgba(198,17,47,0.08)] transition-all duration-500 flex flex-col hover:-translate-y-1.5">
+    <div className="group bg-white dark:bg-[#121215] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-2xs hover:shadow-[0_16px_36px_rgba(198,17,47,0.08)] transition-all duration-500 flex flex-col hover:-translate-y-1.5">
       {/* Avatar Header */}
       <div className="flex items-start gap-4 mb-4">
         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#0f1117] to-[#1a1f2c] border-2 border-[#C6112F]/30 flex items-center justify-center text-white font-black text-xl sm:text-2xl shrink-0 group-hover:border-[#C6112F] group-hover:scale-105 transition-all duration-300 shadow-md">
@@ -273,7 +273,7 @@ function ExecutiveCard({ member }: { member: TeamMember }) {
   const shortBio = paragraphs[0];
 
   return (
-    <div className="group bg-white dark:bg-[#121215] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-2xs hover:border-[#C6112F]/40 hover:shadow-[0_16px_36px_rgba(198,17,47,0.08)] transition-all duration-500 flex flex-col hover:-translate-y-1.5">
+    <div className="group bg-white dark:bg-[#121215] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-2xs hover:shadow-[0_16px_36px_rgba(198,17,47,0.08)] transition-all duration-500 flex flex-col hover:-translate-y-1.5">
       {/* Avatar Header */}
       <div className="flex items-start gap-4 mb-4">
         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#0f1117] to-[#1a1f2c] border-2 border-[#C6112F]/30 flex items-center justify-center text-white font-black text-xl sm:text-2xl shrink-0 group-hover:border-[#C6112F] group-hover:scale-105 transition-all duration-300 shadow-md">

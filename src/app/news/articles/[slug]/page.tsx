@@ -90,9 +90,9 @@ export default async function CompanyArticlePage({
             </Link>
 
             <nav className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-slate-400 flex-wrap">
-              <Link href="/" className="hover:text-[#C6112F] transition-colors">Home</Link>
+              <Link href="/" className="transition-colors">Home</Link>
               <span className="text-[#C6112F]">›</span>
-              <Link href="/news" className="hover:text-[#C6112F] transition-colors">THE News</Link>
+              <Link href="/news" className="transition-colors">THE News</Link>
               <span className="text-[#C6112F]">›</span>
               <span className="text-neutral-900 dark:text-white font-extrabold truncate max-w-[220px]">
                 {article.title}
@@ -192,7 +192,7 @@ export default async function CompanyArticlePage({
                         <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none" />
                       </div>
 
-                      <span className="text-xs font-extrabold text-[#1a1f2c] dark:text-slate-100 mt-3 leading-snug line-clamp-2 group-hover:text-[#C6112F] dark:group-hover:text-[#ff4d6d] transition-colors">
+                      <span className="text-xs font-extrabold text-[#1a1f2c] dark:text-slate-100 mt-3 leading-snug line-clamp-2 transition-colors">
                         {item.title}
                       </span>
                       <span className="text-[11px] font-semibold text-neutral-500 dark:text-slate-400 mt-1">

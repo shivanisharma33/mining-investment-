@@ -340,7 +340,7 @@ export default function RegisterPage() {
                       setRegistrationNumber("");
                       setSubmitError("");
                     }}
-                    className="px-10 py-4.5 rounded-2xl bg-[#0f1117] text-white text-xs sm:text-sm font-black uppercase tracking-widest hover:bg-[#C6112F] transition-all shadow-lg hover:shadow-xl"
+                    className="px-10 py-4.5 rounded-2xl bg-[#0f1117] text-white text-xs sm:text-sm font-black uppercase tracking-widest transition-all shadow-lg hover:shadow-xl hover:brightness-95"
                   >
                     {isFr ? "Soumettre une autre demande" : "Submit Another Application"}
                   </button>

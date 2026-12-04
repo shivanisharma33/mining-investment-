@@ -1241,7 +1241,7 @@ function SponsorLogo({ sponsor, is2026 }: { sponsor: SponsorItem; is2026?: boole
   if (!sponsor.image || hasError) {
     return (
       <div className="w-full h-full flex items-center justify-center rounded-xl bg-gradient-to-br from-neutral-50 to-neutral-100/50 border border-neutral-100 group-hover:from-neutral-100 group-hover:to-white transition-all duration-300">
-        <span className="text-lg font-black tracking-wider text-neutral-400 group-hover:text-[#C6112F] transition-colors select-none">
+        <span className="text-lg font-black tracking-wider text-neutral-400 transition-colors select-none">
           {initials}
         </span>
       </div>

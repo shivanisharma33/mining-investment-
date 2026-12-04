@@ -473,7 +473,7 @@ function SponsorsSection() {
         <button
           onClick={handlePrev}
           aria-label="Previous partner"
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#C6112F] bg-white dark:bg-[#131b2e] flex items-center justify-center text-[#C6112F] hover:bg-[#C6112F] hover:text-white transition-all shrink-0 shadow-md cursor-pointer z-30"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#C6112F] bg-white dark:bg-[#131b2e] flex items-center justify-center text-[#C6112F] transition-all shrink-0 shadow-md cursor-pointer z-30 hover:brightness-95"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -518,7 +518,7 @@ function SponsorsSection() {
         <button
           onClick={handleNext}
           aria-label="Next partner"
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#C6112F] bg-white dark:bg-[#131b2e] flex items-center justify-center text-[#C6112F] hover:bg-[#C6112F] hover:text-white transition-all shrink-0 shadow-md cursor-pointer z-30"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#C6112F] bg-white dark:bg-[#131b2e] flex items-center justify-center text-[#C6112F] transition-all shrink-0 shadow-md cursor-pointer z-30 hover:brightness-95"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -1095,7 +1095,7 @@ function NewsSection({
                   onClick={() => setSelectedCat(cat)}
                   className={`text-xs font-extrabold tracking-wider uppercase transition-all cursor-pointer ${isSelected
                     ? "px-3.5 py-1 rounded-full text-[#C6112F] border border-[#C6112F] bg-rose-50 shadow-2xs"
-                    : "text-neutral-500 hover:text-[#C6112F] px-2 py-1"
+                    : "text-neutral-500 px-2 py-1"
                     }`}
                 >
                   {cat}
@@ -1187,7 +1187,7 @@ function NewsSection({
             {/* Right: Content details */}
             <div className="flex flex-col justify-between flex-grow min-w-0">
               <div>
-                <h4 className="text-base sm:text-lg font-extrabold text-[#1f2430] dark:text-white leading-snug mb-1.5 group-hover:text-[#C6112F] transition-colors line-clamp-2">
+                <h4 className="text-base sm:text-lg font-extrabold text-[#1f2430] dark:text-white leading-snug mb-1.5 transition-colors line-clamp-2">
                   {getItemTitle(item)}
                 </h4>
                 <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed line-clamp-2 mb-2">
@@ -1305,7 +1305,7 @@ function SectionPressReleaseView({
         <div className="relative z-10 max-w-[1240px] mx-auto text-left">
           <button
             onClick={onBack}
-            className="mb-6 px-4 py-2 rounded-full bg-white/10 hover:bg-[#C6112F] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-2 border border-white/20 w-fit"
+            className="mb-6 px-4 py-2 rounded-full bg-white/10 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-2 border border-white/20 w-fit hover:brightness-95"
           >
             <span>←</span> <span>{lang === "FR" ? "Retour à la vue d'ensemble des nouvelles" : "Back to THE News Overview"}</span>
           </button>
@@ -1466,7 +1466,7 @@ function SectionPressReleaseView({
                 {/* Right Content */}
                 <div className="flex flex-col justify-between flex-grow min-w-0">
                   <div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#1f2430] dark:text-white leading-snug mb-1.5 group-hover:text-[#C6112F] transition-colors line-clamp-2">
+                    <h3 className="text-base sm:text-lg font-extrabold text-[#1f2430] dark:text-white leading-snug mb-1.5 transition-colors line-clamp-2">
                       {getItemTitle(item)}
                     </h3>
                     <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed mb-3 line-clamp-2">
@@ -1517,7 +1517,7 @@ function SectionPressReleaseView({
               </div>
               <button
                 onClick={() => setPlayingVideo(null)}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#C6112F] text-white flex items-center justify-center font-bold text-base transition-colors shrink-0 cursor-pointer ml-3"
+                className="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center font-bold text-base transition-colors shrink-0 cursor-pointer ml-3 hover:brightness-95"
               >
                 ✕
               </button>
@@ -1663,7 +1663,7 @@ function YouTubeSection({
 
                 {/* YouTube Red Play Icon Button in Center */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#C6112F]/90 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#C6112F] transition-all">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#C6112F]/90 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all">
                     <svg className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" viewBox="0 0 24 24">
                       <path d="M8 5v14l11-7z" />
                     </svg>
@@ -1760,7 +1760,7 @@ function YouTubeSection({
                 <span className="text-[#C6112F] text-[10px] font-black uppercase tracking-wider block mb-1">
                   {getItemCategory(item)}
                 </span>
-                <h4 className="text-xs sm:text-sm font-bold text-[#1f2430] dark:text-white leading-snug group-hover:text-[#C6112F] transition-colors line-clamp-2 mb-1.5">
+                <h4 className="text-xs sm:text-sm font-bold text-[#1f2430] dark:text-white leading-snug transition-colors line-clamp-2 mb-1.5">
                   {getItemTitle(item)}
                 </h4>
                 <p className="text-neutral-500 dark:text-slate-400 text-xs font-normal leading-relaxed line-clamp-2">
@@ -1811,7 +1811,7 @@ function YouTubeSection({
               </div>
               <button
                 onClick={() => setPlayingVideo(null)}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#C6112F] text-white flex items-center justify-center font-bold text-base transition-colors shrink-0 cursor-pointer ml-3"
+                className="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center font-bold text-base transition-colors shrink-0 cursor-pointer ml-3 hover:brightness-95"
               >
                 ✕
               </button>

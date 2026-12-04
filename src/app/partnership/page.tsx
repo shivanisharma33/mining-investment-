@@ -89,7 +89,7 @@ export default function PartnershipPage() {
                   <div className="space-y-4 pt-4 border-t border-neutral-800">
                     <a
                       href="mailto:jchoi@irinc.ca"
-                      className="group flex items-center gap-4 p-4 rounded-2xl bg-neutral-900/90 hover:bg-neutral-800/90 border border-neutral-700/80 hover:border-[#C6112F] transition-all duration-300"
+                      className="group flex items-center gap-4 p-4 rounded-2xl bg-neutral-900/90 hover:bg-neutral-800/90 border border-neutral-700/80 transition-all duration-300"
                     >
                       <span className="w-12 h-12 rounded-xl bg-[#C6112F] text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
@@ -98,13 +98,13 @@ export default function PartnershipPage() {
                       </span>
                       <div className="flex flex-col">
                         <span className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400">Direct Email</span>
-                        <span className="text-white text-lg sm:text-xl font-black group-hover:text-[#ff4d6d] transition-colors break-all">jchoi@irinc.ca</span>
+                        <span className="text-white text-lg sm:text-xl font-black transition-colors break-all">jchoi@irinc.ca</span>
                       </div>
                     </a>
 
                     <a
                       href="tel:+19055153508"
-                      className="group flex items-center gap-4 p-4 rounded-2xl bg-neutral-900/90 hover:bg-neutral-800/90 border border-neutral-700/80 hover:border-[#C6112F] transition-all duration-300"
+                      className="group flex items-center gap-4 p-4 rounded-2xl bg-neutral-900/90 hover:bg-neutral-800/90 border border-neutral-700/80 transition-all duration-300"
                     >
                       <span className="w-12 h-12 rounded-xl bg-[#C6112F] text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
@@ -113,7 +113,7 @@ export default function PartnershipPage() {
                       </span>
                       <div className="flex flex-col">
                         <span className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400">Direct Phone</span>
-                        <span className="text-white text-lg sm:text-xl font-black group-hover:text-[#ff4d6d] transition-colors">+1-905-515-3508</span>
+                        <span className="text-white text-lg sm:text-xl font-black transition-colors">+1-905-515-3508</span>
                       </div>
                     </a>
                   </div>
