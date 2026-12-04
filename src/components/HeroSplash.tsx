@@ -94,7 +94,7 @@ export default function HeroSplash() {
         }`}
       >
         {/* Logo — as large as the screen allows, leaving room for the tagline */}
-        <div className="relative aspect-square w-[min(88vw,calc(100svh-260px))] sm:w-[min(80vw,calc(100svh-280px))] lg:w-[min(70vw,calc(100svh-300px))] drop-shadow-[0_0_90px_rgba(198,17,47,0.3)]">
+        <div className="relative aspect-square w-[min(70vw,calc(100svh-320px))] sm:w-[min(60vw,calc(100svh-360px))] lg:w-[min(50vw,calc(100svh-400px))] drop-shadow-[0_0_90px_rgba(198,17,47,0.3)]">
           <Image
             src="/MainPageLogo.webp"
             alt="THE Mining Investment Event"

@@ -261,8 +261,8 @@ export default function Navbar() {
             priority
             className={`object-contain transition-all duration-300 w-auto group-hover:scale-105 dark:brightness-110 drop-shadow-md ${
               scrolled
-                ? "h-[64px] sm:h-[76px] md:h-[82px] lg:h-[80px] xl:h-[84px] 2xl:h-[96px]"
-                : "h-[78px] sm:h-[92px] md:h-[102px] lg:h-[98px] xl:h-[104px] 2xl:h-[120px]"
+                ? "h-[52px] sm:h-[62px] md:h-[66px] lg:h-[64px] xl:h-[68px] 2xl:h-[78px]"
+                : "h-[64px] sm:h-[74px] md:h-[82px] lg:h-[80px] xl:h-[84px] 2xl:h-[96px]"
             }`}
           />
         </Link>
