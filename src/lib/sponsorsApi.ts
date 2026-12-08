@@ -81,6 +81,40 @@ export function mapSponsor(entry: StrapiMediaPartner): SponsorItem {
   };
 }
 
+/**
+ * Partners confirmed before they were entered in Strapi. Each one is added to
+ * its tier (at the end) unless Strapi already has an entry with the same name,
+ * so it drops out on its own once it is entered in the CMS.
+ */
+const EXTRA_SPONSORS: Record<number, SponsorItem[]> = {
+  2027: [
+    {
+      name: "Canadian Mining Games",
+      website: "https://canadianmininggames.org/",
+      image: "/sponsors/trimmed/canadian_mining_games.png",
+      tier: "copper",
+    },
+  ],
+};
+
+function withExtraSponsors(
+  sponsors: SponsorItem[],
+  year: number | string,
+  tier?: string
+): SponsorItem[] {
+  const extras = EXTRA_SPONSORS[parseYear(String(year)) ?? NaN] ?? [];
+  const have = new Set(sponsors.map((s) => s.name.trim().toLowerCase()));
+  const wanted = tier && !tier.toUpperCase().includes("ALL") ? tier.toLowerCase() : "";
+  const missing = extras.filter(
+    (e) => !have.has(e.name.toLowerCase()) && (!wanted || wanted.includes(e.tier))
+  );
+  if (missing.length === 0) return sponsors;
+  // Stable sort: extras land after the Strapi entries of the same tier.
+  return [...sponsors, ...missing].sort(
+    (a, b) => TIER_RANK.indexOf(a.tier) - TIER_RANK.indexOf(b.tier)
+  );
+}
+
 export interface FetchSponsorsOptions {
   year?: number | string;
   tier?: string;
@@ -152,7 +186,7 @@ export async function fetchSponsors(
     allEntries.push(...nextData);
   }
 
-  return allEntries
+  const sponsors = allEntries
     .filter((entry) => {
       // Exclude records belonging to other events (e.g., Noble Mining Conference)
       if (entry.publishTo && typeof entry.publishTo === "string" && entry.publishTo.includes("Noble")) {
@@ -173,6 +207,8 @@ export async function fetchSponsors(
       return a.sponsor.name.localeCompare(b.sponsor.name);
     })
     .map(({ sponsor }) => sponsor);
+
+  return withExtraSponsors(sponsors, year, tier);
 }
 
 /**

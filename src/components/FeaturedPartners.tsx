@@ -56,6 +56,7 @@ const partnerData: Record<Exclude<TierKey, "ALL">, PartnerItem[]> = {
     { name: "Velocity Trade", logo: "/sponsors/trimmed/velocity_trade.png", aspect: "standard", isTbd: true },
     { name: "Independent Trading Group (ITG)", logo: "/sponsors/trimmed/independent_trading_group_itg_.png", aspect: "wide", isTbd: true },
     { name: "Mercury Group", logo: "/sponsors/trimmed/mercury_group.png", aspect: "standard" },
+    { name: "Canadian Mining Games", logo: "/sponsors/trimmed/canadian_mining_games.png", aspect: "wide" },
   ],
   MEDIA: [
     { name: "Newsfile", logo: "/sponsors/trimmed/newsfile.png", aspect: "square" },
