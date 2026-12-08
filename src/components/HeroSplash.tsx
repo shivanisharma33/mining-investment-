@@ -28,6 +28,27 @@ export default function HeroSplash() {
   const logoWrapRef = useRef<HTMLDivElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
 
+  // Remove the splash for good. Marking <html> keeps it hidden when the visitor
+  // navigates away and back to the home page without a full reload (the inline
+  // script in app/layout.tsx only runs on full page loads).
+  const finish = useCallback(() => {
+    document.documentElement.classList.add("splash-seen");
+    setVisible(false);
+  }, []);
+
+  // Already seen this session: make sure <html> carries the marker, so the CSS
+  // rule (.splash-seen .home-splash { display: none }) hides it and the effect
+  // below never locks scroll or starts the timer.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(SPLASH_SEEN_KEY)) {
+        document.documentElement.classList.add("splash-seen");
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
   const dismiss = useCallback(() => {
     if (exitingRef.current) return;
     exitingRef.current = true;
@@ -41,7 +62,7 @@ export default function HeroSplash() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fadeOut = () => {
       setFading(true);
-      window.setTimeout(() => setVisible(false), FADE_FALLBACK_MS);
+      window.setTimeout(finish, FADE_FALLBACK_MS);
     };
     if (reduceMotion) return fadeOut();
 
@@ -50,12 +71,12 @@ export default function HeroSplash() {
         logo: logoWrapRef.current?.querySelector("img") ?? null,
         tagline: taglineRef.current,
         onReady: () => setHidden(true),
-        onDone: () => setVisible(false),
+        onDone: finish,
       });
     } catch {
       fadeOut();
     }
-  }, []);
+  }, [finish]);
 
   useEffect(() => () => cancelRef.current?.(), []);
 
