@@ -240,46 +240,6 @@ export default function PastEdition2027Page() {
                     })}
                   </div>
                 </div>
-
-                {/* Quick Links Card */}
-                <div className="mt-2 bg-[#f8f9fa] dark:bg-[#121215] border border-neutral-300/80 dark:border-zinc-800 rounded-2xl p-6 text-left shadow-xs">
-                  <h4 className="text-lg sm:text-xl font-extrabold text-[#C6112F] tracking-tight mb-6">
-                    {isFr ? "LIENS RAPIDES" : "QUICK LINKS"}
-                  </h4>
-                  <div className="space-y-4 text-xs sm:text-sm font-medium text-neutral-700 dark:text-zinc-300">
-                    <a
-                      href="/register"
-                      className="flex items-center justify-between transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
-                    >
-                      <span>{isFr ? "S'inscrire maintenant" : "Register Now"}</span>
-                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    </a>
-
-                    <a
-                      href="https://online.flippingbook.com/view/213558062/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
-                    >
-                      <span>{isFr ? "Rapport Snapshot ↗" : "THE Snapshot Report ↗"}</span>
-                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    </a>
-
-                    <a
-                      href="mailto:jchoi@irinc.ca"
-                      className="flex items-center justify-between transition-colors pb-3 border-b border-[#F5C2C7] dark:border-zinc-800"
-                    >
-                      <span>{isFr ? "Nous contacter" : "Contact Us"}</span>
-                      <svg className="w-5 h-5 text-neutral-500 dark:text-zinc-400 stroke-current shrink-0 ml-2 transition-colors" fill="none" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
               </div>
 
               {/* ═══════════════ RIGHT MAIN CONTENT AREA ═══════════════ */}

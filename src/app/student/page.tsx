@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import GetInTouchCTA from "@/components/GetInTouchCTA";
@@ -133,6 +133,18 @@ export default function StudentPage() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  // Kick off muted autoplay explicitly — React does not always render the
+  // `muted` attribute in server HTML, which makes some browsers block autoplay.
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => {
+      /* autoplay blocked (e.g. iOS Low Power Mode) — poster + controls remain */
+    });
+  }, []);
 
   const filteredPhotos =
     activeCategory === "All"
@@ -306,10 +318,17 @@ export default function StudentPage() {
             {/* Video Section — Directly below Sponsor Logos */}
             <div className="max-w-4xl mx-auto mb-14">
               <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black border border-neutral-200/80 dark:border-neutral-800 shadow-2xl">
+                {/* Autoplays muted (browsers only allow muted autoplay); controls let visitors unmute.
+                    Poster shows the title card instead of a black frame until playback starts. */}
                 <video
+                  ref={videoRef}
+                  autoPlay
+                  muted
+                  loop
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="auto"
+                  poster="/student-video-poster.jpg"
                   className="w-full h-full object-cover"
                 >
                   <source

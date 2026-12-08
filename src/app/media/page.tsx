@@ -6,18 +6,50 @@ import GetInTouchCTA from "@/components/GetInTouchCTA";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
 
-/* ─── Gallery photos — THE Mining Investment Event 2026 (source: public/Gallery Photos copy, in folder order) ─── */
+/* ─── Gallery photos — THE Mining Investment Event 2026 ───
+   Order set by the client. New photos live in public/gallery-2026
+   (web-optimized copies of public/Photos For Gallery; "1.2" is saved as 1-2). */
 const galleryTiles: { img: string; featured?: boolean }[] = [
+  { img: "/gallery-2026/0.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_GOLF-7.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_GOLF-13.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_GOLF-16.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_MAIN EVENT-4.jpg" },
+  { img: "/gallery-2026/1.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_MAIN EVENT-20.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 1_MAIN EVENT-39.jpg" },
+  { img: "/gallery-2026/1-2.jpg" },
+  { img: "/gallery-2026/2.jpg" },
+  { img: "/gallery-2026/3.jpg" },
+  { img: "/gallery-2026/4.jpg" },
+  { img: "/gallery-2026/5.jpg" },
+  { img: "/gallery-2026/6.jpg" },
+  { img: "/gallery-2026/7.jpg" },
+  { img: "/gallery-2026/8.jpg" },
+  { img: "/gallery-2026/9.jpg" },
+  { img: "/gallery-2026/10.jpg" },
+  { img: "/gallery-2026/11.jpg" },
+  { img: "/gallery-2026/12.jpg" },
+  { img: "/gallery-2026/13.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 3_MAIN EVENT-91.jpg" },
+  { img: "/gallery-2026/14.jpg" },
+  { img: "/gallery-2026/15.jpg" },
+  { img: "/gallery-2026/16.jpg" },
+  { img: "/gallery-2026/17.jpg" },
+  { img: "/gallery-2026/18.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 3_STUDENTS-6.jpg" },
+  { img: "/gallery-2026/19.jpg" },
+  { img: "/gallery-2026/20.jpg" },
+  { img: "/gallery-2026/21.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 4_MAIN EVENT-10.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 4_MAIN EVENT-58.jpg" },
+  { img: "/gallery-2026/22.jpg" },
+  { img: "/gallery-2026/23.jpg" },
+  { img: "/gallery-2026/24.jpg" },
+  { img: "/gallery-2026/25.jpg" },
+  { img: "/gallery-2026/26.jpg" },
+  { img: "/gallery-2026/27.jpg" },
+  { img: "/gallery-2026/28.jpg" },
 ];
 
 /* ─── Day 1 to Day 3 Playlists Data matching YouTube Shelf Interface ─── */

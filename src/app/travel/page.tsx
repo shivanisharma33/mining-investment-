@@ -76,25 +76,9 @@ export default function TravelPage() {
                   <h3 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
                     {t(
                       "travel-event-welcome",
-                      "Welcome to THE Mining Investment EVENT, taking place Tuesday, June 1 to Thursday, June 3, 2027 at the Centre des congrès de Québec (“QCC”)"
+                      "Welcome to THE Mining Investment EVENT, taking place Tuesday, June 1 to Thursday, June 3, 2027 at the Centre des congrès de Québec (“QCC”)."
                     )}
                   </h3>
-                  <p className="text-neutral-700 dark:text-slate-300 text-sm sm:text-base font-medium leading-relaxed">
-                    {t(
-                      "travel-convention-desc",
-                      "Welcome to the Centre des congrès de Québec, where elegance meets innovation. Nestled within the charming historic district of Old Quebec, this world-class facility seamlessly blends modern amenities with the rich tapestry of Quebecois culture."
-                    )}
-                  </p>
-
-                  {/* Important Block Code & Lodging Notice */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-[#C6112F]/10 dark:bg-[#C6112F]/15 border border-[#C6112F]/30 text-neutral-900 dark:text-white">
-                    <p className="text-xs sm:text-sm font-semibold text-neutral-800 dark:text-slate-200 leading-relaxed">
-                      {t(
-                        "travel-block-policy",
-                        "Discounted block rates available for registered participants only. Block Codes can only be received directly from THE Mining Investment Event after registration. Please book directly with partner hotels using our official codes. We do NOT use any third party booking agents."
-                      )}
-                    </p>
-                  </div>
 
                   <div className="pt-2 flex flex-wrap items-center gap-4">
                     <a
@@ -194,17 +178,10 @@ export default function TravelPage() {
                   </h3>
                   <div className="w-10 h-[2.5px] bg-[#C6112F] rounded-full mb-4" />
 
-                  <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed mb-4">
+                  <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed mb-6">
                     {t(
                       "travel-hilton-desc",
-                      "Experience luxury and convenience at the Hilton Hotel in Quebec City, perfectly positioned just steps away from the Quebec City Convention Centre. Indulge in exquisite dining, unwind with a cocktail at the lounge, or rejuvenate in the state-of-the-art fitness centre."
-                    )}
-                  </p>
-
-                  <p className="text-[#C6112F] text-xs font-semibold mb-6">
-                    {t(
-                      "travel-hilton-note",
-                      "Discounted block rates available for registered participants only. You are responsible for coordinating all your own travel and lodging arrangements."
+                      "Steps from the Québec City Convention Centre, with refined dining, a lounge and a state-of-the-art fitness centre."
                     )}
                   </p>
                 </div>
@@ -219,12 +196,8 @@ export default function TravelPage() {
                 </a>
               </div>
 
-              {/* DELTA HOTEL (RECOMMENDED PARTNER HOTEL) */}
-              <div className="bg-white dark:bg-[#131b2e] border-2 border-[#C6112F] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden">
-                <div className="absolute top-0 right-0 bg-[#C6112F] text-white text-[9.5px] font-black uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl shadow-md z-10">
-                  RECOMMENDED PARTNER HOTEL
-                </div>
-
+              {/* DELTA HOTEL */}
+              <div className="bg-white dark:bg-[#131b2e] border-2 border-neutral-200 dark:border-[#233049] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
                 <div>
                   <div className="w-full h-48 rounded-2xl overflow-hidden bg-neutral-900 mb-6 relative shrink-0 border border-neutral-200/80 dark:border-slate-700/80 shadow-inner group">
                     <img
@@ -232,30 +205,20 @@ export default function TravelPage() {
                       alt="Delta Hotels by Marriott Québec"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3 bg-[#C6112F]/90 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20">
-                      RECOMMENDED HOTEL
+                    <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20">
+                      NEAR THE VENUE
                     </div>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white mb-2">
                     {t("travel-delta-title", "Delta Hotels by Marriott Québec")}
                   </h3>
-                  <span className="inline-block text-[#C6112F] text-xs font-extrabold uppercase tracking-wider mb-2">
-                    (Recommended Partner Hotel)
-                  </span>
                   <div className="w-10 h-[2.5px] bg-[#C6112F] rounded-full mb-4" />
 
-                  <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed mb-4">
+                  <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed mb-6">
                     {t(
                       "travel-delta-desc",
-                      "Conveniently located near the Québec City Convention Centre (QCC), Delta Hotels Québec offers premium guest rooms, modern amenities, on-site dining and exclusive group rates for conference delegates."
-                    )}
-                  </p>
-
-                  <p className="text-[#C6112F] text-xs font-semibold mb-6">
-                    {t(
-                      "travel-delta-note",
-                      "Recommended partner hotel with special delegate rates available for registered participants."
+                      "Close to the Québec City Convention Centre, with premium guest rooms, modern amenities and on-site dining."
                     )}
                   </p>
                 </div>
@@ -279,7 +242,7 @@ export default function TravelPage() {
                       alt="Fairmont Le Château Frontenac"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3 bg-[#C6112F]/90 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20">
+                    <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20">
                       HISTORIC LUXURY HOTEL
                     </div>
                   </div>
@@ -289,17 +252,10 @@ export default function TravelPage() {
                   </h3>
                   <div className="w-10 h-[2.5px] bg-[#C6112F] rounded-full mb-4" />
 
-                  <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed mb-4">
+                  <p className="text-neutral-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed mb-6">
                     {t(
                       "travel-fairmont-desc",
-                      "Perched high above Old Québec, Fairmont Le Château Frontenac is one of Canada's most iconic luxury landmark hotels. Enjoy world-class hospitality, gourmet dining and breathtaking views of the St. Lawrence River, located just minutes from the Québec City Convention Centre."
-                    )}
-                  </p>
-
-                  <p className="text-[#C6112F] text-xs font-semibold mb-6">
-                    {t(
-                      "travel-fairmont-note",
-                      "Iconic luxury accommodations in historic Old Québec for conference attendees. You are responsible for coordinating all your own travel and lodging arrangements."
+                      "Iconic landmark hotel in historic Old Québec overlooking the St. Lawrence River, minutes from the Convention Centre."
                     )}
                   </p>
                 </div>

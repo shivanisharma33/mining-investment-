@@ -3,15 +3,17 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
+import { runCrumble } from "./splashCrumble";
 
 export const SPLASH_SEEN_KEY = "tmie-splash-seen";
-const EXIT_DURATION_MS = 1100;
+const HOLD_MS = 8000; // how long the intro stays up before it crumbles away
+const FADE_FALLBACK_MS = 700; // reduced-motion / no-canvas exit
 
 /**
  * Full-screen intro shown when a visitor first lands on the home page.
- * Video plays in the background, the logo sits front-and-centre with the
- * tagline underneath. Click / scroll / any key "melts" it away to reveal
- * the regular home page. Shown once per browser session.
+ * Plain black screen with the logo and tagline. After ~8 seconds the screen
+ * cracks and crumbles away to reveal the regular home page. Click / scroll /
+ * any key skips straight to the crumble. Shown once per browser session.
  *
  * Visitors who already saw it this session are hidden before paint by the
  * inline script in app/layout.tsx (adds `splash-seen` to <html>).
@@ -19,24 +21,48 @@ const EXIT_DURATION_MS = 1100;
 export default function HeroSplash() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(true);
-  const [isExiting, setIsExiting] = useState(false);
+  const [hidden, setHidden] = useState(false); // DOM splash hidden, canvas takes over
+  const [fading, setFading] = useState(false);
   const exitingRef = useRef(false);
+  const cancelRef = useRef<(() => void) | null>(null);
+  const logoWrapRef = useRef<HTMLDivElement>(null);
+  const taglineRef = useRef<HTMLParagraphElement>(null);
 
   const dismiss = useCallback(() => {
     if (exitingRef.current) return;
     exitingRef.current = true;
-    setIsExiting(true);
     try {
       sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
     } catch {
       /* storage unavailable — splash simply shows again next load */
     }
-    window.setTimeout(() => setVisible(false), EXIT_DURATION_MS);
+    document.body.style.overflow = "";
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fadeOut = () => {
+      setFading(true);
+      window.setTimeout(() => setVisible(false), FADE_FALLBACK_MS);
+    };
+    if (reduceMotion) return fadeOut();
+
+    try {
+      cancelRef.current = runCrumble({
+        logo: logoWrapRef.current?.querySelector("img") ?? null,
+        tagline: taglineRef.current,
+        onReady: () => setHidden(true),
+        onDone: () => setVisible(false),
+      });
+    } catch {
+      fadeOut();
+    }
   }, []);
 
-  // Lock page scroll while the splash is up; any scroll / swipe / key dismisses it.
+  useEffect(() => () => cancelRef.current?.(), []);
+
+  // Lock page scroll while the splash is up; auto-dismiss after HOLD_MS.
+  // Any scroll / swipe / key skips ahead.
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || exitingRef.current) return;
     const html = document.documentElement;
     if (html.classList.contains("splash-seen")) return;
 
@@ -44,6 +70,7 @@ export default function HeroSplash() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const timer = window.setTimeout(dismiss, HOLD_MS);
     const onWheel = () => dismiss();
     const onTouchMove = () => dismiss();
     const onKeyDown = (e: KeyboardEvent) => {
@@ -55,7 +82,8 @@ export default function HeroSplash() {
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      window.clearTimeout(timer);
+      if (!exitingRef.current) document.body.style.overflow = prevOverflow;
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKeyDown);
@@ -67,73 +95,40 @@ export default function HeroSplash() {
   return (
     <div
       className={`home-splash fixed inset-0 z-[100] flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden bg-black ${
-        isExiting ? "splash-exit" : ""
+        fading ? "splash-exit" : ""
       }`}
+      style={hidden ? { visibility: "hidden" } : undefined}
       onClick={dismiss}
       role="button"
       tabIndex={0}
       aria-label={t("splash-enter", "Click anywhere to enter")}
     >
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source src="/fwdboardmemberphotos/hero-bg.mp4" type="video/mp4" />
-      </video>
-
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/65 z-10" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(198,17,47,0.22)_0%,rgba(198,17,47,0.06)_40%,transparent_65%)] z-10 pointer-events-none" />
-
-      <div
-        className={`relative z-20 flex flex-col items-center justify-center px-6 w-full h-full ${
-          isExiting ? "splash-logo-exit" : "splash-logo-enter"
-        }`}
-      >
+      <div className="splash-logo-enter relative flex flex-col items-center justify-center px-6 w-full h-full">
         {/* Logo — as large as the screen allows, leaving room for the tagline */}
-        <div className="relative aspect-square w-[min(70vw,calc(100svh-320px))] sm:w-[min(60vw,calc(100svh-360px))] lg:w-[min(50vw,calc(100svh-400px))] drop-shadow-[0_0_90px_rgba(198,17,47,0.3)]">
+        <div
+          ref={logoWrapRef}
+          className="relative aspect-square w-[min(70vw,calc(100svh-320px))] sm:w-[min(60vw,calc(100svh-360px))] lg:w-[min(50vw,calc(100svh-400px))]"
+        >
           <Image
             src="/MainPageLogo.webp"
             alt="THE Mining Investment Event"
             fill
             priority
             sizes="(max-width: 640px) 88vw, 80vh"
-            className="object-contain drop-shadow-[0_10px_40px_rgba(0,0,0,0.65)]"
+            className="object-contain"
           />
         </div>
 
-        <p className="splash-tagline mt-5 sm:mt-7 text-white text-sm xs:text-base sm:text-xl md:text-2xl lg:text-[28px] font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-center max-w-5xl leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+        <p
+          ref={taglineRef}
+          className="splash-tagline mt-5 sm:mt-7 text-white text-sm xs:text-base sm:text-xl md:text-2xl lg:text-[28px] font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-center max-w-5xl leading-snug"
+        >
           {t(
             "hero-eyebrow",
             "Canada's Only Tier 1 Independent Global Mining Investment Conference"
           )}
         </p>
       </div>
-
-      {/* Enter hint */}
-      <div
-        className={`absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center transition-opacity duration-500 ${
-          isExiting ? "opacity-0" : "splash-hint"
-        }`}
-      >
-        <span className="text-white/70 text-[11px] sm:text-xs font-semibold tracking-[0.25em] uppercase mb-1.5">
-          {t("splash-enter", "Click anywhere to enter")}
-        </span>
-        <svg
-          className="w-5 h-5 text-white/60 animate-bounce"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-        </svg>
-      </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C6112F] z-20" />
     </div>
   );
 }

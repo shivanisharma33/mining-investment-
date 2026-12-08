@@ -19,6 +19,8 @@ interface TeamMember {
   expandable: boolean;
   image?: string;
   category: "executive" | "board";
+  /** Show the "Executive Leadership" badge (Jo & Jen only) */
+  leadership?: boolean;
 }
 
 const coreTeam: TeamMember[] = [
@@ -33,6 +35,7 @@ const coreTeam: TeamMember[] = [
     bioFr: "Joanne est une dirigeante chevronnée des marchés des capitaux et des communications avec plus de 25 ans d'expérience dédiée. Elle est la dirigeante et fondatrice d'IR.INC, Capital Markets Advisory, VID Media Incorporated et THE Mining Investment Event of the North. Elle a débuté sa carrière dans l'industrie émergente des relations avec les investisseurs en 1987 chez Barrick Gold, où elle a contribué au développement de ses premiers programmes de relations avec les investisseurs et de marketing.\n\nDepuis lors, elle a travaillé dans le secteur des ressources naturelles et a géré les programmes de relations avec les investisseurs, d'affaires corporatives et de communications pour plusieurs sociétés cotées en bourse, notamment J.P. Morgan & Co. (Canada), Canadian Tire Corporation et Meridian Credit Union. Mme Jobin a occupé des postes de direction en RI au sein de plusieurs entreprises, dont IAMGOLD, Yamana Gold, Noront Resources, Excellon Resources, Schwazze et Jaguar Mining.\n\nIR.INC est un cabinet de conseil dédié à fournir des conseils en marchés des capitaux et RI à des clients sélectionnés des secteurs des ressources naturelles et de la finance. VID Media se concentre sur la fourniture d'une expérience d'investisseur direct inégalée grâce à ses produits phares uniques, dont les forums VID Town Hall. THE Mining Investment Event of the North est la seule conférence d'investissement minier de Niveau 1 au Canada, tenue annuellement à la ville de Québec, accueillant plus de 800 participants, y compris des émetteurs, des investisseurs, des institutions financières, des commanditaires et des gouvernements de tous niveaux.",
     expandable: true,
     category: "executive",
+    leadership: true,
   },
   {
     initials: "JC",
@@ -45,6 +48,7 @@ const coreTeam: TeamMember[] = [
     bioFr: "Jennifer Choi occupe le poste de vice-présidente des opérations chez THE Mining Investment Event, supervisant tous les aspects opérationnels de la plus importante conférence d'investissement minier au Canada. Pour toute question d'inscription ou d'événement, Jennifer peut être contactée directement à jchoi@irinc.ca ou au +1-905-515-3508.",
     expandable: false,
     category: "executive",
+    leadership: true,
   },
   {
     initials: "SS",
@@ -280,9 +284,11 @@ function ExecutiveCard({ member }: { member: TeamMember }) {
           {member.initials}
         </div>
         <div className="pt-1">
-          <span className="text-[10px] font-black uppercase tracking-wider text-[#C6112F] bg-[#fef2f2] dark:bg-[#C6112F]/15 px-2.5 py-0.5 rounded-full border border-[#C6112F]/15 dark:border-[#C6112F]/30 mb-1.5 inline-block">
-            {isFr ? "DIRECTION EXÉCUTIVE" : "EXECUTIVE LEADERSHIP"}
-          </span>
+          {member.leadership && (
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#C6112F] bg-[#fef2f2] dark:bg-[#C6112F]/15 px-2.5 py-0.5 rounded-full border border-[#C6112F]/15 dark:border-[#C6112F]/30 mb-1.5 inline-block">
+              {isFr ? "DIRECTION EXÉCUTIVE" : "EXECUTIVE LEADERSHIP"}
+            </span>
+          )}
           <h3 className="text-lg sm:text-xl font-black text-[#1a1f2c] dark:text-white tracking-tight leading-tight">
             {member.name}
           </h3>
