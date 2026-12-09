@@ -52,6 +52,15 @@ const galleryTiles: { img: string; featured?: boolean }[] = [
   { img: "/gallery-2026/28.jpg" },
 ];
 
+/* ─── Recent Media: the interviews listed on themininginvestmentevent.com/media, same order ─── */
+const recentInterviews: { id: string; title: string; channel: string }[] = [
+  { id: "wdJzlqxdszo", title: "US Mining Investment Conference Attracts Record Number of Investors", channel: "Crux Investor" },
+  { id: "dWFnebV81DM", title: "Quebec’s Hidden Gem 💎 | Exclusive Interview with Joanne Jobin ✨", channel: "Invercio" },
+  { id: "_3XTqjB4zo8", title: "THE Mining Investment Event of North Returns June 2024", channel: "Crux Investor" },
+  { id: "38Ec5J0viaU", title: "Don't Miss The Mining Investment Event of the North | June 3 - 5, 2025, Quebec City", channel: "Crux Investor" },
+  { id: "7PHjDzBZcac", title: "THE Mining Event of the North 2024: Connecting Investors with Vetted Mining Companies", channel: "Crux Investor" },
+];
+
 /* ─── Day 1 to Day 3 Playlists Data matching YouTube Shelf Interface ─── */
 const playlistsData = [
   {
@@ -635,6 +644,8 @@ export default function MediaPage() {
   const [sortBy, setSortBy] = useState<string>("newest");
   const [showMoreDesc, setShowMoreDesc] = useState<boolean>(true);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  // Recent Media: a video's player only loads once its thumbnail is clicked.
+  const [playingInterview, setPlayingInterview] = useState<string | null>(null);
 
   /* All videos flattened */
   const allVideos = useMemo(() => {
@@ -742,6 +753,71 @@ export default function MediaPage() {
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════ RECENT MEDIA (INTERVIEWS) ═══════════════ */}
+        <section id="recent-media" className="relative w-full bg-white dark:bg-[#09090b] pb-12 sm:pb-14 md:pb-16 scroll-mt-28">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8">
+            <div className="mb-8">
+              <span className="text-[#C6112F] text-xs font-bold tracking-[0.25em] uppercase mb-2 block">
+                {isFr ? "ENTREVUES" : "INTERVIEWS"}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#1a1f2c] dark:text-white tracking-tight mb-2">
+                {isFr ? "Médias récents" : "Recent Media"}
+              </h2>
+              <div className="w-16 h-[3.5px] bg-[#C6112F] rounded-full" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {recentInterviews.map((video) => (
+                <article
+                  key={video.id}
+                  className="flex flex-col rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#131b2e] shadow-[0_8px_25px_rgba(0,0,0,0.06)] transition-all duration-500 hover:border-[#C6112F]/50 hover:-translate-y-1"
+                >
+                  <div className="relative w-full aspect-video bg-black">
+                    {playingInterview === video.id ? (
+                      <iframe
+                        src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="absolute inset-0 w-full h-full border-0"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPlayingInterview(video.id)}
+                        aria-label={`${isFr ? "Lire" : "Play"}: ${video.title}`}
+                        className="group absolute inset-0 w-full h-full cursor-pointer"
+                      >
+                        <img
+                          src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                          alt=""
+                          loading="lazy"
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <span className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors duration-300" />
+                        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#C6112F] text-white flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                          <svg className="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                  <div className="p-4 sm:p-5 flex flex-col gap-2 flex-1">
+                    <span className="text-[#C6112F] text-[10px] font-black tracking-[0.2em] uppercase">
+                      {video.channel}
+                    </span>
+                    <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 dark:text-white leading-snug">
+                      {video.title}
+                    </h3>
+                  </div>
+                </article>
               ))}
             </div>
           </div>

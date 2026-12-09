@@ -600,7 +600,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav-noble": "Conférence d'Investissement Minier THE Noble",
     "nav-noble-btn": "THE NOBLE MINING INVESTMENT CONFERENCE",
     "nav-noble-desc": "Découvrez la Conférence d'Investissement Minier THE Noble",
-    "nav-imw-btn": "Semaine Internationale des Mines",
+    "nav-imw-btn": "International Mining Week",
     "nav-programs": "Programmes",
     "nav-student": "Programme de Partenariat Étudiant",
     "nav-sheco": "Initiative SHE-Co",
