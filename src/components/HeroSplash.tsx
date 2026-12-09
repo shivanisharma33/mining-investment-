@@ -6,12 +6,12 @@ import { useLanguage } from "@/context/LanguageContext";
 import { runCrumble } from "./splashCrumble";
 
 export const SPLASH_SEEN_KEY = "tmie-splash-seen";
-const HOLD_MS = 8000; // how long the intro stays up before it crumbles away
+const HOLD_MS = 5000; // how long the intro stays up before it crumbles away
 const FADE_FALLBACK_MS = 700; // reduced-motion / no-canvas exit
 
 /**
  * Full-screen intro shown when a visitor first lands on the home page.
- * Plain black screen with the logo and tagline. After ~8 seconds the screen
+ * Plain black screen with the logo and tagline. After ~5 seconds the screen
  * cracks and crumbles away to reveal the regular home page. Click / scroll /
  * any key skips straight to the crumble. Shown once per browser session.
  *

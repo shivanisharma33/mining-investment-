@@ -61,44 +61,56 @@ export default function TravelPage() {
               <span className="text-[#C6112F] text-xs font-bold tracking-[0.25em] uppercase mb-2 block">
                 {isFr ? "LIEU DE L'ÉVÉNEMENT" : "EVENT VENUE"}
               </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#1a1f2c] dark:text-white tracking-tight mb-2">
-                {isFr ? "Centre des congrès de Québec (QCC)" : "Québec City Convention Centre (QCC)"}
-              </h2>
               <div className="w-16 h-[3.5px] bg-[#C6112F] rounded-full" />
             </div>
 
-            <div className="bg-slate-50 dark:bg-[#131b2e] border border-neutral-200/90 dark:border-[#233049] rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-8 space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C6112F]/10 border border-[#C6112F]/30 text-[#C6112F] text-xs font-extrabold tracking-wider uppercase">
-                    <span>OFFICIAL CONFERENCE VENUE</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
-                    {t(
-                      "travel-event-welcome",
-                      "Welcome to THE Mining Investment EVENT, taking place Tuesday, June 1 to Thursday, June 3, 2027 at the Centre des congrès de Québec (“QCC”)."
-                    )}
-                  </h3>
+            {/* Introductory text, outside the venue box */}
+            <p className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white leading-relaxed mb-6 sm:mb-8 max-w-4xl">
+              {t(
+                "travel-event-welcome",
+                "Welcome to THE Mining Investment EVENT, taking place Tuesday, June 1 to Thursday, June 3, 2027 at the Centre des congrès de Québec (“QCC”)."
+              )}
+            </p>
 
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
-                    <a
-                      href="https://www.convention.qc.ca/en/about/ceo-message/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C6112F] hover:bg-[#a80d26] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-md hover:shadow-lg transition-all"
-                    >
-                      <span>{t("travel-about-qcc", "About the Centre des congrès de Québec")} ↗</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right Photo Preview */}
-                <div className="lg:col-span-4 relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] border-2 border-[#C6112F]/40 shadow-lg group">
+            {/* Venue information box: photo left, details right */}
+            <div className="bg-slate-50 dark:bg-[#131b2e] border border-neutral-200/90 dark:border-[#233049] rounded-3xl overflow-hidden shadow-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto lg:min-h-full overflow-hidden group">
                   <img
                     src="/Centre-des-congres-Quebec-Mines-1%20(1).webp"
                     alt="Centre des congrès de Québec (QCC)"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
+                </div>
+
+                <div className="lg:col-span-7 p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col">
+                  <h3 className="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tight mb-5">
+                    {t("travel-qcc-title", "Quebec City Convention Centre")}
+                  </h3>
+                  <div className="space-y-4 text-sm sm:text-base text-neutral-700 dark:text-slate-300 leading-relaxed">
+                    <p>
+                      {t(
+                        "travel-qcc-p1",
+                        "Welcome to the Quebec City Convention Centre, where elegance meets innovation. Nestled within the charming historic district of Old Quebec, this world-class facility seamlessly blends modern amenities with the rich tapestry of Quebecois culture."
+                      )}
+                    </p>
+                    <p>
+                      {t(
+                        "travel-qcc-p2",
+                        "With its sleek architectural design, versatile event spaces, and cutting-edge technology, the Convention Centre stands as a beacon of excellence. Immerse yourself in the unique ambiance of Quebec City while enjoying seamless connectivity and state-of-the-art facilities at the Quebec City Convention Centre - your gateway to THE Mining Investment EVENT."
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 text-xs sm:text-sm italic text-neutral-600 dark:text-slate-400">
+                    <p className="font-bold">{t("travel-qcc-note-label", "Please Note*")}</p>
+                    <p>
+                      {t(
+                        "travel-qcc-note",
+                        "Entry into THE Event and special hotel discount rates are restricted to registered participants only."
+                      )}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -238,7 +250,7 @@ export default function TravelPage() {
                 <div>
                   <div className="w-full h-48 rounded-2xl overflow-hidden bg-neutral-900 mb-6 relative shrink-0 border border-neutral-200/80 dark:border-slate-700/80 shadow-inner group">
                     <img
-                      src="/hotel-fairmont-quebec.jpg"
+                      src="/hotel-fairmont-frontenac.jpg"
                       alt="Fairmont Le Château Frontenac"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />

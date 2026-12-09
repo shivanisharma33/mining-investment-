@@ -15,7 +15,6 @@ function translateSpeakerTitle(title: string, isFr: boolean): string {
     "Minister of Mining and Critical Minerals": "Ministre des Mines et des Minéraux critiques",
     "Minister of Natural Resources and Forests, Quebec": "Ministre des Ressources naturelles et des Forêts du Québec",
     "U.S. Ambassador to Canada": "Ambassadeur des États-Unis au Canada",
-    "Speaker & Industry Expert": "Conférencier & Expert de l'industrie",
     "Speaker": "Conférencier",
     "Chief Financial Officer": "Directeur financier (CFO)",
     "President & CEO": "Président et PDG",
@@ -292,7 +291,10 @@ function SpeakerCard({
   const cleanImg = getCleanSpeakerImage(speaker.name, speaker.image);
   const orgName = cleanOrgName(speaker.organization);
   const displayOrg = translateSpeakerOrg(orgName, lang === "FR");
-  const displayTitle = translateSpeakerTitle(speaker.title, lang === "FR");
+  // "Speaker & Industry Expert" is shown simply as "Speaker" (also covers Strapi entries).
+  const baseTitle =
+    speaker.title?.trim() === "Speaker & Industry Expert" ? "Speaker" : speaker.title;
+  const displayTitle = translateSpeakerTitle(baseTitle, lang === "FR");
 
   const hasImage = Boolean(cleanImg) && !imgError;
 
@@ -509,58 +511,60 @@ export default function SpeakersView({ year = 2027 }: { year?: number }) {
         </div>
       ) : (
         <>
-          {/* 3 Stats Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
-              <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="8" r="3.4" />
-                  <path d="M5.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5" />
-                </svg>
+          {/* 3 Stats Grid: hidden on past editions, shown for the current year only */}
+          {selectedYear >= 2027 && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+              <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
+                <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="3.4" />
+                    <path d="M5.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5" />
+                  </svg>
+                </div>
+                <div>
+                  <span className="text-2xl font-black text-neutral-900 dark:text-white block leading-tight">
+                    {speakersList.length}
+                  </span>
+                  <span className="text-xs text-neutral-500 dark:text-zinc-400 font-semibold">
+                    {t("spk-stat-featured", "Featured Speakers")}
+                  </span>
+                </div>
               </div>
-              <div>
-                <span className="text-2xl font-black text-neutral-900 dark:text-white block leading-tight">
-                  {speakersList.length}
-                </span>
-                <span className="text-xs text-neutral-500 dark:text-zinc-400 font-semibold">
-                  {t("spk-stat-featured", "Featured Speakers")}
-                </span>
-              </div>
-            </div>
 
-            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
-              <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <rect x="3" y="4" width="18" height="16" rx="2" />
-                  <path d="M16 2v4M8 2v4M3 9h18" />
-                </svg>
+              <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
+                <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 9h18" />
+                  </svg>
+                </div>
+                <div>
+                  <span className="text-2xl font-black text-neutral-900 dark:text-white block leading-tight">
+                    4 {t("spk-stat-days", "Days")}
+                  </span>
+                  <span className="text-xs text-neutral-500 dark:text-zinc-400 font-semibold">
+                    {t("spk-stat-sessions", "Keynotes & Panels")}
+                  </span>
+                </div>
               </div>
-              <div>
-                <span className="text-2xl font-black text-neutral-900 dark:text-white block leading-tight">
-                  4 {t("spk-stat-days", "Days")}
-                </span>
-                <span className="text-xs text-neutral-500 dark:text-zinc-400 font-semibold">
-                  {t("spk-stat-sessions", "Keynotes & Panels")}
-                </span>
-              </div>
-            </div>
 
-            <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
-              <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
-                </svg>
-              </div>
-              <div>
-                <span className="text-2xl font-black text-neutral-900 dark:text-white block leading-tight">
-                  {uniqueOrgs}+
-                </span>
-                <span className="text-xs text-neutral-500 dark:text-zinc-400 font-semibold">
-                  {t("spk-stat-[#orgs]", "Represented Orgs")}
-                </span>
+              <div className="bg-white dark:bg-[#18181b] border border-neutral-200/90 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 shadow-2xs hover:shadow-md transition-all">
+                <div className="w-12 h-12 rounded-xl bg-[#C6112F]/10 text-[#C6112F] flex items-center justify-center shrink-0">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+                  </svg>
+                </div>
+                <div>
+                  <span className="text-2xl font-black text-neutral-900 dark:text-white block leading-tight">
+                    {uniqueOrgs}+
+                  </span>
+                  <span className="text-xs text-neutral-500 dark:text-zinc-400 font-semibold">
+                    {t("spk-stat-[#orgs]", "Represented Orgs")}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Search & Filter Bar */}
           <div className="flex flex-col sm:flex-row gap-3 mb-8">

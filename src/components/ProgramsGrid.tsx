@@ -67,6 +67,8 @@ export default function ProgramsGrid() {
       imageAlt: "SHE-Co Initiative cheque presentation on stage to Moisson Rive-Sud",
       imagePosition: "object-[center_35%]",
       imageOnLeft: false,
+      // Only this card is shortened with a "Read More" toggle; the others always show in full.
+      collapsible: true,
     },
     {
       id: "dialogue",
@@ -84,10 +86,18 @@ export default function ProgramsGrid() {
     },
   ];
 
-  function ProgramDescription({ text, isFr }: { text: string; isFr: boolean }) {
+  function ProgramDescription({
+    text,
+    isFr,
+    collapsible = false,
+  }: {
+    text: string;
+    isFr: boolean;
+    collapsible?: boolean;
+  }) {
     const [expanded, setExpanded] = useState(false);
     const threshold = 180;
-    const isLong = text.length > threshold;
+    const isLong = collapsible && text.length > threshold;
 
     if (!isLong) {
       return (
@@ -170,7 +180,7 @@ export default function ProgramsGrid() {
                       {item.title}
                     </h3>
                     <div className="w-12 group-hover:w-20 h-[2.5px] bg-[#C6112F] rounded-full mb-3 transition-all duration-300" />
-                    <ProgramDescription text={item.description} isFr={isFr} />
+                    <ProgramDescription text={item.description} isFr={isFr} collapsible={item.collapsible} />
                   </div>
 
                   {/* Red Text Link / CTA with Arrow */}
@@ -223,7 +233,7 @@ export default function ProgramsGrid() {
                       {item.title}
                     </h3>
                     <div className="w-12 group-hover:w-20 h-[2.5px] bg-[#C6112F] rounded-full mb-3 transition-all duration-300" />
-                    <ProgramDescription text={item.description} isFr={isFr} />
+                    <ProgramDescription text={item.description} isFr={isFr} collapsible={item.collapsible} />
                   </div>
 
                   {/* Red Text Link / CTA with Arrow */}

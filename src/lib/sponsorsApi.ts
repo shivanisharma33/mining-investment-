@@ -94,7 +94,21 @@ const EXTRA_SPONSORS: Record<number, SponsorItem[]> = {
       image: "/sponsors/trimmed/canadian_mining_games.png",
       tier: "copper",
     },
+    {
+      name: "WorldOils",
+      website: "",
+      image: "/sponsors/trimmed/worldoils.jpeg",
+      tier: "media",
+    },
   ],
+};
+
+/**
+ * Partners removed from a year's list even though Strapi still has them.
+ * Matched case-insensitively against the start of the Strapi name.
+ */
+const HIDDEN_SPONSORS: Record<number, string[]> = {
+  2027: ["faulkner"],
 };
 
 function withExtraSponsors(
@@ -102,7 +116,15 @@ function withExtraSponsors(
   year: number | string,
   tier?: string
 ): SponsorItem[] {
-  const extras = EXTRA_SPONSORS[parseYear(String(year)) ?? NaN] ?? [];
+  const y = parseYear(String(year)) ?? NaN;
+  const hidden = HIDDEN_SPONSORS[y] ?? [];
+  if (hidden.length) {
+    sponsors = sponsors.filter((s) => {
+      const name = s.name.trim().toLowerCase();
+      return !hidden.some((h) => name.startsWith(h));
+    });
+  }
+  const extras = EXTRA_SPONSORS[y] ?? [];
   const have = new Set(sponsors.map((s) => s.name.trim().toLowerCase()));
   const wanted = tier && !tier.toUpperCase().includes("ALL") ? tier.toLowerCase() : "";
   const missing = extras.filter(

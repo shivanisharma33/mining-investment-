@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -69,6 +69,16 @@ const partnerData: Record<Exclude<TierKey, "ALL">, PartnerItem[]> = {
   ],
 };
 
+/** Filter tabs above the carousel, in display order. */
+const TIER_TABS: { key: TierKey; en: string; fr: string }[] = [
+  { key: "ALL", en: "All", fr: "Tous" },
+  { key: "GOLD", en: "Gold", fr: "Or" },
+  { key: "PLATINUM", en: "Platinum", fr: "Platine" },
+  { key: "SILVER", en: "Silver", fr: "Argent" },
+  { key: "COPPER", en: "Copper", fr: "Cuivre" },
+  { key: "MEDIA", en: "Media & Partners", fr: "Médias & Partenaires" },
+];
+
 // Uniform identical dimensions across ALL logo cards
 const UNIFORM_CARD_CLASS =
   "shrink-0 w-48 sm:w-52 md:w-56 h-24 sm:h-[104px] md:h-28 !bg-white rounded-2xl flex items-center justify-center p-3 sm:p-3.5 md:p-4 border border-neutral-200/90 dark:border-neutral-300/40 shadow-xs hover:shadow-xl hover:scale-105 transition-all duration-300 relative group cursor-pointer";
@@ -87,9 +97,13 @@ const getLogoClass = (aspect?: "wide" | "square" | "standard", name?: string) =>
 };
 
 export default function FeaturedPartners() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const isFr = lang === "FR";
+
+  const [activeTier, setActiveTier] = useState<TierKey>("ALL");
 
   const currentLogos = useMemo(() => {
+    if (activeTier !== "ALL") return partnerData[activeTier];
     // All partners for the continuous loop
     return [
       ...partnerData.GOLD,
@@ -98,7 +112,7 @@ export default function FeaturedPartners() {
       ...partnerData.COPPER,
       ...partnerData.MEDIA,
     ];
-  }, []);
+  }, [activeTier]);
 
   /** Build an infinite seamless sliding loop track in ONE single row */
   const { marqueeTrack, duration } = useMemo(() => {
@@ -139,6 +153,33 @@ export default function FeaturedPartners() {
             )}
           </p>
         </div>
+
+        {/* Tier filter tabs */}
+        <div
+          role="tablist"
+          aria-label={isFr ? "Filtrer par niveau" : "Filter by tier"}
+          className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-10"
+        >
+          {TIER_TABS.map((tab) => {
+            const active = activeTier === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTier(tab.key)}
+                className={`px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-black tracking-[0.15em] uppercase border transition-all duration-300 cursor-pointer ${
+                  active
+                    ? "bg-[#C6112F] border-[#C6112F] text-white shadow-md shadow-[#C6112F]/25"
+                    : "bg-white dark:bg-white/5 border-neutral-300 dark:border-white/15 text-neutral-700 dark:text-slate-300 hover:border-[#C6112F] hover:text-[#C6112F] dark:hover:text-white"
+                }`}
+              >
+                {isFr ? tab.fr : tab.en}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* ═══════════════ ONE SINGLE SLIDER ROW (KEEP SCROLLING BAR WHERE IT IS) ═══════════════ */}
@@ -149,6 +190,7 @@ export default function FeaturedPartners() {
           <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 md:w-36 bg-gradient-to-l from-[#f0f4f8] dark:from-[#090d16] to-transparent z-10" />
 
           <div
+            key={activeTier}
             className="animate-sponsor-roll flex items-center gap-4 sm:gap-5 md:gap-6"
             style={{ "--marquee-duration": `${duration}s` } as React.CSSProperties}
           >

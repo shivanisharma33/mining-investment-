@@ -482,7 +482,7 @@ const rawSpeakersData: [string, string, string, "gov" | "exec" | "fin" | "mod", 
   ["Neil B. Jacobson", "Speaker", "Mining Industry Executive", "exec", [2], "/fwdboardmemberphotos/neil.jpg"],
   ["The Hon. Jagrup Brar", "Minister of Mining and Critical Minerals", "Government of British Columbia", "gov", [2], "https://www2.gov.bc.ca/assets/gov/government/ministries-organizations/premier-cabinet-mlas/minister-large/Jagrup_Brar_large.jpg"],
   ["Anthony Vaccaro", "Speaker", "Mining Industry Executive", "exec", [2], "/fwdboardmemberphotos/anthony.jpg"],
-  ["Matt Gordon", "Speaker & Industry Expert", "Crux Investor", "fin", [2], "/fwdboardmemberphotos/matt.jpg"],
+  ["Matt Gordon", "Speaker", "Crux Investor", "fin", [2], "/fwdboardmemberphotos/matt.jpg"],
   ["Erhen Cory", "Speaker", "Mining Industry Executive", "exec", [2], "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/1779152570884-7IWX1PCRB0WV89P0V5WN/Ehren+Cory.png?format=1000w"],
   ["Melanie Lalonde", "Fireside Speaker", "HATCH", "exec", [2], "https://images.squarespace-cdn.com/content/v1/6488de5c81dc1f389b3b26bd/1779152588562-WBBCXU8B07GDRSMOJ5VB/Melanie+Lalonde.jpeg?format=1000w"],
   ["Alain Zubinsky", "Fireside Speaker", "CAUR Technologies", "exec", [2]],
@@ -637,7 +637,7 @@ export const SPEAKERS = deduplicateAndCleanSpeakers(
 export const SPEAKERS_2025: RawSpeaker[] = [
   {
     "name": "Nichole Adshead-Bell",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Cupel Advisory",
     "category": "mod",
     "days": [
@@ -649,7 +649,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Neil Adshead",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Commodity Discovery Fund",
     "category": "fin",
     "days": [
@@ -661,7 +661,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Phillips S. Baker",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Mining Executive",
     "category": "exec",
     "days": [
@@ -673,7 +673,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Rob Curtis",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "EMR Capital",
     "category": "fin",
     "days": [
@@ -685,7 +685,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Daniella Dimitrov",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Calibre Mining",
     "category": "exec",
     "days": [
@@ -697,7 +697,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Lisa Davis",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "PearTree Securities",
     "category": "fin",
     "days": [
@@ -709,7 +709,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "David Garofalo",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Gold Royalty Corp.",
     "category": "exec",
     "days": [
@@ -721,7 +721,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Matt Gordon",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Crux Investor",
     "category": "fin",
     "days": [
@@ -733,7 +733,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Michael Gentile",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Bastion Asset Management",
     "category": "fin",
     "days": [
@@ -746,7 +746,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Peter Grandich",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Trinity Financial Sports & Management",
     "category": "fin",
     "days": [
@@ -758,7 +758,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Ed Ho",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Energy Transition",
     "category": "exec",
     "days": [
@@ -770,7 +770,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Armand MacKenzie",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "First Phosphate",
     "category": "exec",
     "days": [
@@ -782,7 +782,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Angelina Mehta",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Rio Tinto",
     "category": "exec",
     "days": [
@@ -794,7 +794,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "David Rhodes",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Endeavour Financial",
     "category": "fin",
     "days": [
@@ -806,7 +806,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Sean Roosen",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Osisko Development Corp.",
     "category": "exec",
     "days": [
@@ -818,7 +818,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Alexis Segal",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Glencore Canada",
     "category": "exec",
     "days": [
@@ -830,7 +830,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Elian Terner",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "National Bank Financial Markets",
     "category": "fin",
     "days": [
@@ -842,7 +842,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Keith Spence",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Global Mining Capital",
     "category": "fin",
     "days": [
@@ -855,7 +855,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Jamie Strauss",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Digbee Limited",
     "category": "exec",
     "days": [
@@ -866,7 +866,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Anthony Vaccaro",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Northern Miner Group",
     "category": "mod",
     "days": [
@@ -878,7 +878,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Maria Smirnova",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Sprott Asset Management",
     "category": "fin",
     "days": [
@@ -890,7 +890,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Gary Stanley",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Former Director Critical Metals US Government",
     "category": "gov",
     "days": [
@@ -902,7 +902,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Heather Taylor",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Osisko Gold Royalties",
     "category": "exec",
     "days": [
@@ -914,7 +914,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Michael F. White",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "IBK Capital Corp.",
     "category": "fin",
     "days": [
@@ -927,7 +927,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Rob Weir",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Lithium Royalty Corp",
     "category": "exec",
     "days": [
@@ -939,7 +939,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Alexandra Woodyer Sherron",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Empress Royalty Corp.",
     "category": "exec",
     "days": [
@@ -951,7 +951,7 @@ export const SPEAKERS_2025: RawSpeaker[] = [
   },
   {
     "name": "Matthew Zolnowski",
-    "title": "Speaker & Industry Expert",
+    "title": "Speaker",
     "organization": "Greyfriars LLC",
     "category": "exec",
     "days": [
