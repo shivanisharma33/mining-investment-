@@ -10,6 +10,7 @@ interface AnimatedHeadingProps {
 }
 
 
+
 export default function AnimatedHeading({
   text,
   tag = "h2",
