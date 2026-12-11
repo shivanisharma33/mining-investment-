@@ -254,12 +254,12 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 flex items-center group py-0.5 sm:py-1 mr-2 sm:mr-3 lg:mr-3 xl:mr-5 2xl:mr-8">
           <Image
-            src="/MainPageLogo.webp"
+            src="/navbar-logo.png"
             alt="THE Mining Investment Event"
             width={252}
             height={252}
             priority
-            className={`object-contain transition-all duration-300 w-auto group-hover:scale-105 dark:brightness-110 drop-shadow-md ${
+            className={`object-contain rounded-full transition-all duration-300 w-auto group-hover:scale-105 drop-shadow-md ${
               scrolled
                 ? "h-[52px] sm:h-[62px] md:h-[66px] lg:h-[64px] xl:h-[68px] 2xl:h-[78px]"
                 : "h-[64px] sm:h-[74px] md:h-[82px] lg:h-[80px] xl:h-[84px] 2xl:h-[96px]"
