@@ -56,8 +56,9 @@ function drawSnapshot(
     ctx.drawImage(logo, r.left + (r.width - dw) / 2, r.top + (r.height - dh) / 2, dw, dh);
   }
 
-  const textNode = tagline?.firstChild;
-  if (tagline && textNode && textNode.nodeType === Node.TEXT_NODE) {
+  // The tagline may be plain text or split into per-word <span>s (for the
+  // word-by-word intro), so walk every text node inside it.
+  if (tagline) {
     const cs = getComputedStyle(tagline);
     ctx.fillStyle = cs.color || "#fff";
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -67,16 +68,20 @@ function drawSnapshot(
       (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${ls}px`;
     }
     const upper = cs.textTransform === "uppercase";
-    const text = textNode.textContent ?? "";
     const range = document.createRange();
-    const re = /\S+/g;
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(text))) {
-      range.setStart(textNode, m.index);
-      range.setEnd(textNode, m.index + m[0].length);
-      const rect = range.getClientRects()[0];
-      if (!rect) continue;
-      ctx.fillText(upper ? m[0].toUpperCase() : m[0], rect.left, rect.top + rect.height / 2);
+    const walker = document.createTreeWalker(tagline, NodeFilter.SHOW_TEXT);
+    let textNode: Node | null;
+    while ((textNode = walker.nextNode())) {
+      const text = textNode.textContent ?? "";
+      const re = /\S+/g;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(text))) {
+        range.setStart(textNode, m.index);
+        range.setEnd(textNode, m.index + m[0].length);
+        const rect = range.getClientRects()[0];
+        if (!rect) continue;
+        ctx.fillText(upper ? m[0].toUpperCase() : m[0], rect.left, rect.top + rect.height / 2);
+      }
     }
   }
 }

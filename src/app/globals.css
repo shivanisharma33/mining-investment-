@@ -288,17 +288,22 @@ i.fi-rr-golf-hole:before {
   animation: fadeInUp 0.6s ease-out forwards;
 }
 
-/* ═══════════ HOME INTRO SPLASH (logo front & centre, melts away) ═══════════ */
+/* ═══════════ HOME INTRO SPLASH (logo builds in, then crumbles away) ═══════════ */
 /* Returning visitors in the same session: hide before first paint */
 .splash-seen .home-splash {
   display: none !important;
 }
 
-@keyframes splashLogoEnter {
+/* Intro build, in the style of an animated logo reveal:
+   1. the logo fades in and gently settles to full size (no rotation),
+   2. a soft sheen sweeps across it,
+   3. the tagline words drop in one after another from a slight tilt.
+   Word delays are set inline in components/HeroSplash.tsx. */
+@keyframes splashLogoBuild {
   0% {
     opacity: 0;
-    transform: scale(0.9);
-    filter: blur(10px);
+    transform: scale(0.92);
+    filter: blur(8px);
   }
   100% {
     opacity: 1;
@@ -307,9 +312,35 @@ i.fi-rr-golf-hole:before {
   }
 }
 
-@keyframes splashFadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes splashSheen {
+  0% {
+    background-position: 160% 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -60% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes splashWordIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.55em) rotate(-9deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
 }
 
 /* Fallback exit (reduced motion / no canvas): simple fade.
@@ -321,12 +352,32 @@ i.fi-rr-golf-hole:before {
   }
 }
 
-.splash-logo-enter {
-  animation: splashLogoEnter 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+.splash-logo-build {
+  animation: splashLogoBuild 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.splash-logo-enter .splash-tagline {
-  animation: splashFadeIn 1.1s ease-out 0.8s both;
+/* Sheen: a light band clipped to the logo's own shape */
+.splash-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
+  -webkit-mask: url("/MainPageLogo-inverted.webp") center / contain no-repeat;
+  mask: url("/MainPageLogo-inverted.webp") center / contain no-repeat;
+  opacity: 0;
+  animation: splashSheen 1.1s ease-in-out 1.15s both;
+}
+
+.splash-word {
+  display: inline-block;
+  transform-origin: 0% 100%;
+  animation: splashWordIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-exit {
@@ -335,9 +386,12 @@ i.fi-rr-golf-hole:before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-logo-enter,
-  .splash-logo-enter .splash-tagline {
+  .splash-logo-build,
+  .splash-word {
     animation: none;
+  }
+  .splash-sheen {
+    display: none;
   }
 }
 

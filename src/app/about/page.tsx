@@ -85,14 +85,14 @@ export default function AboutPage() {
                   {isFr ? (
                     <>
                       <strong className="font-extrabold text-neutral-900 dark:text-white">
-                        THE Mining Investment Event—La seule conférence mondiale de niveau 1 sur l&apos;investissement minier au Canada© se tient annuellement à Québec, Canada.
+                        THE Mining Investment Event—La seule conférence mondiale indépendante de niveau 1 sur l&apos;investissement minier au Canada© se tient annuellement à Québec, Canada.
                       </strong>{" "}
                       Il est détenu et associé de manière indépendante pour faciliter les réunions privées entre les sociétés minières, les investisseurs internationaux et diverses autorités minières et gouvernementales. La conférence offre une plate-forme pour entendre certains des leaders d&apos;opinion les plus influents du secteur. THE Event s&apos;engage à promouvoir la diversité, l&apos;égalité et la durabilité dans l&apos;industrie minière par l&apos;éducation et l&apos;innovation, soutenue par son programme unique de partenariat étudiant et l&apos;initiative THE SHE-Co.
                     </>
                   ) : (
                     <>
                       <strong className="font-extrabold text-neutral-900 dark:text-white">
-                        THE Mining Investment Event—Canada’s Only Tier 1 Global Mining Investment Conference© is held annually in Québec City, Canada.
+                        THE Mining Investment Event—Canada’s Only Independent Tier 1 Global Mining Investment Conference© is held annually in Québec City, Canada.
                       </strong>{" "}
                       It is independently owned and partnered to facilitate privately arranged meetings among mining companies, international investors and various mining and government authorities. The conference provides a platform to hear from some of the most influential thought leaders in the sector. THE Event is committed to promoting diversity, equality and sustainability in the mining industry through education and innovation, supported by its unique Student Partnership Program and THE SHE-Co Initiative.
                     </>

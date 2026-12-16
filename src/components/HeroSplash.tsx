@@ -8,11 +8,15 @@ import { runCrumble } from "./splashCrumble";
 export const SPLASH_SEEN_KEY = "tmie-splash-seen";
 const HOLD_MS = 5000; // how long the intro stays up before it crumbles away
 const FADE_FALLBACK_MS = 700; // reduced-motion / no-canvas exit
+const WORD_START_S = 1.15; // first tagline word starts as the logo settles
+const WORD_STEP_S = 0.12; // gap between consecutive words
 
 /**
  * Full-screen intro shown when a visitor first lands on the home page.
- * Plain black screen with the logo and tagline. After ~5 seconds the screen
- * cracks and crumbles away to reveal the regular home page. Click / scroll /
+ * Plain black screen with the white-ring (inverted) logo and the tagline. The
+ * logo fades in and gently settles (no rotation), a sheen sweeps across it, and the
+ * tagline words drop in one after another (see .splash-* rules in globals.css).
+ * After ~5 seconds the screen cracks and crumbles away to reveal the home page. Click / scroll /
  * any key skips straight to the crumble. Shown once per browser session.
  *
  * Visitors who already saw it this session are hidden before paint by the
@@ -113,6 +117,11 @@ export default function HeroSplash() {
 
   if (!visible) return null;
 
+  const tagline = t(
+    "hero-eyebrow",
+    "Canada's Only Tier 1 Independent Global Mining Investment Conference"
+  );
+
   return (
     <div
       className={`home-splash fixed inset-0 z-[100] flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden bg-black ${
@@ -124,30 +133,41 @@ export default function HeroSplash() {
       tabIndex={0}
       aria-label={t("splash-enter", "Click anywhere to enter")}
     >
-      <div className="splash-logo-enter relative flex flex-col items-center justify-center px-6 w-full h-full">
+      <div className="relative flex flex-col items-center justify-center px-6 w-full h-full">
         {/* Logo — as large as the screen allows, leaving room for the tagline */}
         <div
           ref={logoWrapRef}
-          className="relative aspect-square w-[min(70vw,calc(100svh-320px))] sm:w-[min(60vw,calc(100svh-360px))] lg:w-[min(50vw,calc(100svh-400px))]"
+          className="splash-logo-build relative aspect-square w-[min(70vw,calc(100svh-320px))] sm:w-[min(60vw,calc(100svh-360px))] lg:w-[min(50vw,calc(100svh-400px))]"
         >
+          {/* White-ring version so the outer ring stays visible on black */}
           <Image
-            src="/MainPageLogo.webp"
+            src="/MainPageLogo-inverted.webp"
             alt="THE Mining Investment Event"
             fill
             priority
             sizes="(max-width: 640px) 88vw, 80vh"
             className="object-contain"
           />
+          <span className="splash-sheen" aria-hidden="true" />
         </div>
 
         <p
           ref={taglineRef}
+          aria-label={tagline}
           className="splash-tagline mt-5 sm:mt-7 text-white text-sm xs:text-base sm:text-xl md:text-2xl lg:text-[28px] font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-center max-w-5xl leading-snug"
         >
-          {t(
-            "hero-eyebrow",
-            "Canada's Only Tier 1 Independent Global Mining Investment Conference"
-          )}
+          {tagline.split(" ").map((word, i, words) => (
+            <React.Fragment key={`${word}-${i}`}>
+              <span
+                className="splash-word"
+                aria-hidden="true"
+                style={{ animationDelay: `${WORD_START_S + i * WORD_STEP_S}s` }}
+              >
+                {word}
+              </span>
+              {i < words.length - 1 ? " " : null}
+            </React.Fragment>
+          ))}
         </p>
       </div>
     </div>

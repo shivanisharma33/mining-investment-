@@ -111,6 +111,18 @@ export default function TravelPage() {
                       )}
                     </p>
                   </div>
+
+                  {/* Same button style as the hotel cards below */}
+                  <div className="pt-8 mt-auto">
+                    <a
+                      href="https://www.convention.qc.ca/en/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C6112F] hover:bg-[#a80d26] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-md hover:shadow-lg transition-all w-full sm:w-auto text-center"
+                    >
+                      <span>{t("travel-qcc-link", "View QCC Website ↗")}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
