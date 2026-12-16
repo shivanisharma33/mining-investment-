@@ -79,7 +79,7 @@ const aboutDropdown = [
     titleKey: "nav-newsflash",
     titleDefault: "THE Press Release",
     descKey: "nav-newsflash-desc",
-    descDefault: "Press release and official announcements",
+    descDefault: "Media and Industry Updates",
     href: "/newsflash",
     isExternal: false,
     icon: (
@@ -513,7 +513,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             title="THE NOBLE MINING INVESTMENT CONFERENCE"
-            className="inline-flex px-2 py-1.5 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-neutral-900 dark:bg-zinc-800 text-white text-[9.5px] sm:text-[10px] md:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap hover:brightness-95"
+            className="inline-flex px-2 py-1.5 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 xl:px-3.5 xl:py-2 2xl:px-4 2xl:py-2.5 rounded-lg bg-[#C6112F] hover:bg-[#a80d26] text-white text-[9.5px] sm:text-[10px] md:text-[11px] 2xl:text-[12px] font-extrabold tracking-wider uppercase items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shrink-0 cursor-pointer whitespace-nowrap"
           >
             <span className="hidden 2xl:inline">{t("nav-noble-btn", "THE NOBLE MINING INVESTMENT CONFERENCE")}</span>
             <span className="hidden md:inline 2xl:hidden">NOBLE CONFERENCE</span>
@@ -827,10 +827,10 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
-                  className="w-full sm:w-1/2 py-3 px-3 rounded-xl bg-neutral-900 dark:bg-zinc-800 text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-center flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer whitespace-nowrap overflow-hidden hover:brightness-95"
+                  className="w-full sm:w-1/2 py-3 px-3 rounded-xl bg-[#C6112F] hover:bg-[#a80d26] text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-center flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer whitespace-nowrap overflow-hidden"
                 >
                   <span className="truncate">THE NOBLE MINING INVESTMENT CONFERENCE</span>
-                  <svg className="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <svg className="w-3.5 h-3.5 text-white/80 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                   </svg>
                 </a>

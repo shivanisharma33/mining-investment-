@@ -138,7 +138,7 @@ export default function SheCoPage() {
               </h1>
 
               <p className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#C6112F] mb-4 tracking-tight">
-                &ldquo;{isFr ? "Habiliter les communautés" : "Empowering communities"}&rdquo;
+                &ldquo;{isFr ? "Habiliter les communautés" : "Empowering Communities"}&rdquo;
               </p>
 
               <p className="text-neutral-300 text-base sm:text-lg md:text-xl font-semibold leading-relaxed max-w-3xl">

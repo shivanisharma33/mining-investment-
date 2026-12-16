@@ -3,21 +3,20 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { runCrumble } from "./splashCrumble";
 
 export const SPLASH_SEEN_KEY = "tmie-splash-seen";
-const HOLD_MS = 5000; // how long the intro stays up before it crumbles away
-const FADE_FALLBACK_MS = 700; // reduced-motion / no-canvas exit
+const HOLD_MS = 5000; // how long the intro stays up before it fades away
+const FADE_MS = 1100; // exit fade length; keep in step with .splash-exit in globals.css
 const WORD_START_S = 1.15; // first tagline word starts as the logo settles
 const WORD_STEP_S = 0.12; // gap between consecutive words
 
 /**
  * Full-screen intro shown when a visitor first lands on the home page.
- * Plain black screen with the white-ring (inverted) logo and the tagline. The
+ * Blurred, lightly darkened view of the home page behind the white-ring logo and the tagline. The
  * logo fades in and gently settles (no rotation), a sheen sweeps across it, and the
  * tagline words drop in one after another (see .splash-* rules in globals.css).
- * After ~5 seconds the screen cracks and crumbles away to reveal the home page. Click / scroll /
- * any key skips straight to the crumble. Shown once per browser session.
+ * After ~5 seconds the intro fades out to reveal the home page. Click / scroll /
+ * any key skips straight to the fade. Shown once per browser session.
  *
  * Visitors who already saw it this session are hidden before paint by the
  * inline script in app/layout.tsx (adds `splash-seen` to <html>).
@@ -25,12 +24,8 @@ const WORD_STEP_S = 0.12; // gap between consecutive words
 export default function HeroSplash() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(true);
-  const [hidden, setHidden] = useState(false); // DOM splash hidden, canvas takes over
   const [fading, setFading] = useState(false);
   const exitingRef = useRef(false);
-  const cancelRef = useRef<(() => void) | null>(null);
-  const logoWrapRef = useRef<HTMLDivElement>(null);
-  const taglineRef = useRef<HTMLParagraphElement>(null);
 
   // Remove the splash for good. Marking <html> keeps it hidden when the visitor
   // navigates away and back to the home page without a full reload (the inline
@@ -63,26 +58,9 @@ export default function HeroSplash() {
     }
     document.body.style.overflow = "";
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fadeOut = () => {
-      setFading(true);
-      window.setTimeout(finish, FADE_FALLBACK_MS);
-    };
-    if (reduceMotion) return fadeOut();
-
-    try {
-      cancelRef.current = runCrumble({
-        logo: logoWrapRef.current?.querySelector("img") ?? null,
-        tagline: taglineRef.current,
-        onReady: () => setHidden(true),
-        onDone: finish,
-      });
-    } catch {
-      fadeOut();
-    }
+    setFading(true);
+    window.setTimeout(finish, FADE_MS);
   }, [finish]);
-
-  useEffect(() => () => cancelRef.current?.(), []);
 
   // Lock page scroll while the splash is up; auto-dismiss after HOLD_MS.
   // Any scroll / swipe / key skips ahead.
@@ -124,10 +102,9 @@ export default function HeroSplash() {
 
   return (
     <div
-      className={`home-splash fixed inset-0 z-[100] flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden bg-black ${
+      className={`home-splash fixed inset-0 z-[100] flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden bg-black/40 backdrop-blur-xl ${
         fading ? "splash-exit" : ""
       }`}
-      style={hidden ? { visibility: "hidden" } : undefined}
       onClick={dismiss}
       role="button"
       tabIndex={0}
@@ -136,7 +113,6 @@ export default function HeroSplash() {
       <div className="relative flex flex-col items-center justify-center px-6 w-full h-full">
         {/* Logo — as large as the screen allows, leaving room for the tagline */}
         <div
-          ref={logoWrapRef}
           className="splash-logo-build relative aspect-square w-[min(70vw,calc(100svh-320px))] sm:w-[min(60vw,calc(100svh-360px))] lg:w-[min(50vw,calc(100svh-400px))]"
         >
           {/* White-ring version so the outer ring stays visible on black */}
@@ -152,7 +128,6 @@ export default function HeroSplash() {
         </div>
 
         <p
-          ref={taglineRef}
           aria-label={tagline}
           className="splash-tagline mt-5 sm:mt-7 text-white text-sm xs:text-base sm:text-xl md:text-2xl lg:text-[28px] font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-center max-w-5xl leading-snug"
         >

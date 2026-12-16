@@ -40,6 +40,8 @@ const galleryTiles: { img: string; featured?: boolean }[] = [
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 3_STUDENTS-6.jpg" },
   { img: "/gallery-2026/19.jpg" },
   { img: "/gallery-2026/20.jpg" },
+  { img: "/gallery-2026/galaxy-lounge-2.jpg" },
+  { img: "/gallery-2026/galaxy-lounge-3.jpg" },
   { img: "/gallery-2026/21.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 4_MAIN EVENT-10.jpg" },
   { img: "/Gallery Photos copy/MINING INVESTMENT EVENT 2026_DAY 4_MAIN EVENT-58.jpg" },

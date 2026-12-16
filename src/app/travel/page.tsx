@@ -193,7 +193,7 @@ export default function TravelPage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20">
-                      WALKING DISTANCE
+                      {isFr ? "À DISTANCE DE MARCHE" : "WALKING DISTANCE"}
                     </div>
                   </div>
 
@@ -230,7 +230,7 @@ export default function TravelPage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-white/20">
-                      NEAR THE VENUE
+                      {isFr ? "À DISTANCE DE MARCHE" : "WALKING DISTANCE"}
                     </div>
                   </div>
 

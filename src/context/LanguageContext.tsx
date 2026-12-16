@@ -208,7 +208,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav-team-desc": "Meet the people behind THE Event",
     "nav-travel-desc": "Venue, hotels and travel information",
     "nav-media-desc": "Latest media coverage and press",
-    "nav-newsflash-desc": "Newsletter and industry updates",
+    "nav-newsflash-desc": "Media and Industry Updates",
 
     // Hotel Scam Warning
     "travel-scam-alert-tag": "Security & Fraud Advisory",
@@ -822,7 +822,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav-team-desc": "Rencontrez les personnes derrière L'Événement",
     "nav-travel-desc": "Lieu, hôtels et informations de voyage",
     "nav-media-desc": "Dernière couverture médiatique et presse",
-    "nav-newsflash-desc": "Bulletin d'information et actualités de l'industrie",
+    "nav-newsflash-desc": "Médias et actualités de l'industrie",
 
     // Hotel Scam Warning
     "travel-scam-alert-tag": "Avis de Sécurité et Prévention des Fraudes",
