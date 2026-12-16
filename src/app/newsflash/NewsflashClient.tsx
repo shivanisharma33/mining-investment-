@@ -24,6 +24,7 @@ const fallbackData: PressRelease[] = [
     summary: "THE Mining Investment Event announces its keynote speakers and panel line-up for the 2026 conference in Quebec City.",
     body: "THE Mining Investment Event of the North is pleased to announce its distinguished keynote speakers and executive panel line-up for the upcoming 2026 conference at the Centre des congrès de Québec.",
   },
+
   {
     id: "2",
     title: "THE Mining Investment Event Announces 2026 Issuers and Welcomes Partners",
