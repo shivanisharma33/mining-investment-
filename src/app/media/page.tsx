@@ -73,6 +73,7 @@ const playlistsData = [
     description: "Exclusive 1-on-1 interviews from THE Mining Investment Event 2026, presented by VID. Hear directly from industry leaders, CEOs and innovators shaping the future of mining, critical metals and resource investment.",
     descriptionFR: "Entretiens exclusifs individuels de THE Mining Investment Event 2026, présentés par VID. Écoutez directement les leaders de l'industrie, les PDG et les innovateurs...",
     videos: [
+
       {
         id: "oYmuaZ96KhA",
         title: "Nuvau Minerals Advances the Matagami Mining District Project in Québec",
